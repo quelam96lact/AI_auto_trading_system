@@ -36,7 +36,7 @@ from scripts.research245_core import (
 
 DEFAULT_DATA_DIR = Path("data/research244/is")
 DEFAULT_OUT_DIR = Path("docs/research/dot245")
-IS_UNLOCK_DATE = date(2026, 12, 1)
+IS_UNLOCK_DATE = date(2026, 11, 28)  # chu du an doi moc 28/11, commit 3a7bbc0
 
 
 def summarize_events(events: list[CeilingEvent]) -> dict[str, Any]:
