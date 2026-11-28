@@ -295,7 +295,7 @@ def test_main_end_to_end_synthetic_produces_all_report_files(
 
 
 def test_evaluate_is_gates_249_n_trials_override() -> None:
-    """Explicit n_trials=36 matches 245; n_trials=37 lowers DSR while keeping stats/PBO/plateau."""
+    """Explicit n_trials=37 matches 245 after ledger 34; n_trials=36 is pinned 249 default."""
     base_xs = {
         3: [0.010 + 0.005 * (i % 3) for i in range(20)],
         5: [0.025 + 0.004 * (i % 4) for i in range(20)],
@@ -331,12 +331,14 @@ def test_evaluate_is_gates_249_n_trials_override() -> None:
     gate_36 = evaluate_is_gates_249(sims_by_h, n_boot=200, seed=BOOT_SEED_249, n_trials=36)
     gate_37 = evaluate_is_gates_249(sims_by_h, n_boot=200, seed=BOOT_SEED_249, n_trials=37)
 
+    assert gate_245["n_trials"] == 37
     assert gate_36["n_trials"] == 36
-    assert gate_36["dsr"] == pytest.approx(gate_245["dsr"], rel=1e-12)
-    assert gate_36["is_pass"] == gate_245["is_pass"]
-    assert gate_36["best_h"] == gate_245["best_h"]
 
     assert gate_37["n_trials"] == 37
+    assert gate_37["dsr"] == pytest.approx(gate_245["dsr"], rel=1e-12)
+    assert gate_37["is_pass"] == gate_245["is_pass"]
+    assert gate_37["best_h"] == gate_245["best_h"]
+
     assert gate_37["dsr"] < gate_36["dsr"]
     assert gate_37["stats_by_h"] == gate_36["stats_by_h"]
     assert gate_37["best_h"] == gate_36["best_h"]

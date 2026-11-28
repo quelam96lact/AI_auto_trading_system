@@ -39,7 +39,6 @@ from scripts.research245_core import (
     load_is_data,
     simulate_horizon,
 )
-from scripts.trial_ledger import PRIOR_NEGATIVE_FAMILIES
 from trading.stock_study import limit_rate
 
 MIN_TURNOVER_249 = MIN_TURNOVER_245
@@ -47,8 +46,8 @@ FLOOR_LOWER_TOL = 0.02
 FLOOR_UPPER_TOL = 0.005
 RECOVERY_UPPER_TOL = 0.02
 BOOT_SEED_249 = 249
-# Explicit n_trials = 3 horizons + PRIOR_NEGATIVE_FAMILIES (33, includes Dot 245) = 36.
-DEFAULT_N_TRIALS_249 = len(HOLDING_HORIZONS) + PRIOR_NEGATIVE_FAMILIES
+# Pinned at 36 (= 3 horizons + 33 prior negative families before Dot 249) for reproducibility.
+DEFAULT_N_TRIALS_249 = 36
 _FLOAT_EPS = 1e-12
 
 

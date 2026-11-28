@@ -12,8 +12,9 @@ from scripts.overfit_core import pbo_cscv
 # - Dot 238 (high-attention portfolio, reverse direction of 237): #31.
 # - Dot 240 (short-term reversal, 0 candidates): #32 (log entry 15/11/2026 in spec above).
 # - Dot 245 (ceiling-lock continuation): #33 (+ dot 245 cham tran khoa (28/11, 04466be)).
+# - Dot 249 (intraday floor-touch reversal D1): #34 (+ dot 249 cham san roi hoi (29/11)).
 # Older constants in research195_core.py, research227_core.py, research237_explore.py are preserved untouched.
-PRIOR_NEGATIVE_FAMILIES: int = 33
+PRIOR_NEGATIVE_FAMILIES: int = 34
 
 
 def pbo_for_exploration(matrix: np.ndarray) -> float:
