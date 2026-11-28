@@ -43,6 +43,8 @@ Tại phiên `t` của mã `m` (không phải chứng chỉ quỹ; mã có nến
 - **Đạt IS:** `n ≥ 100`, `mean_X > 0`, p Holm < 0,05, cao nguyên đạt, **DSR ≥ 0,95** với `n_trials = 3 + PRIOR_NEGATIVE_FAMILIES` (= 35, import từ `scripts/trial_ledger`). Không đạt → phép đo âm thứ 33, không mở niêm phong.
 - **Niêm phong (một lần, ghi `docs/holdout-unlock-log.md` trước):** cấu hình đã chọn, `mean_X > 0` và p < 0,05 một phía. Đạt → ứng viên paper forward (spec mục E), kèm cảnh báo: thống kê theo lệnh chưa phải danh mục — MDD danh mục ≤ 4,7% phải đo riêng trước paper.
 
+**Dời mốc 28/11 (chủ dự án quyết):** phép đo IS chạy từ **28/11/2026** thay vì 01/12. Chỉ đổi ngày; §2–§4 giữ nguyên, chưa ai tính lợi nhuận sau sự kiện trước quyết định này, niêm phong vẫn đóng. Vẫn tính là giả thuyết #1 tháng 12 trong ngân sách.
+
 **Bổ sung 28/11 (trước khi đo; chỉ bước danh mục, không đổi cổng theo lệnh ở trên):** khi đo danh mục trước paper, tiền mặt nhàn rỗi tính **4%/năm** (SSI sinh lời tự động trên tiền mặt, chủ dự án 28/11), theo ngày lịch / 365, cộng dồn mỗi ngày; báo kèm phương án 0%.
 
 ## 5. Các bước
