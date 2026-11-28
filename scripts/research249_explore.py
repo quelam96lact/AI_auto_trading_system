@@ -6,8 +6,8 @@ Modes:
   Step 2 Researcher oracle).
 - Full IS exploration (default): Run §2-§4 on IS data and write outputs to
   docs/research/dot249/. Guarded against running on real IS data while
-  IS_UNLOCK is None (or today < IS_UNLOCK). Lead will set IS_UNLOCK after
-  Dot 245 has its IS conclusion (and not before 2026-12-01).
+  IS_UNLOCK is None (or today < IS_UNLOCK). Lead set IS_UNLOCK = 2026-11-29
+  after Dot 245's IS conclusion (owner moved the date from 2026-12-01).
 """
 
 from __future__ import annotations
