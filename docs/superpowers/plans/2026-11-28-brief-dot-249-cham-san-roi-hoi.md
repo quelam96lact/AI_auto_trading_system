@@ -46,6 +46,8 @@ Tại phiên `t` của mã `m` (không phải chứng chỉ quỹ theo `research
 - Thống kê theo lệnh chưa phải danh mục: phải đo MDD danh mục ≤ 4,7% và lợi suất năm so với mốc ETF + tiền gửi trước paper.
 - **Tiền mặt nhàn rỗi** (chủ dự án 28/11: SSI sinh lời tự động trên tiền mặt): tính **4%/năm**, theo ngày lịch / 365, cộng dồn mỗi ngày. Báo **kèm phương án 0%** để thấy phần lợi nhuận đến từ tiền nhàn rỗi. Quy tắc này **không** thay đổi cổng theo lệnh ở §4.
 
+**Dời mốc 29/11 (chủ dự án quyết):** phép đo IS chạy từ **29/11/2026** thay vì 01/12. Điều kiện "245 đã có kết luận IS" đã thoả (04466be, âm thứ 33; `n_trials` = 36, 93428f3). Chỉ đổi ngày; §2–§4 giữ nguyên, chưa ai tính lợi nhuận sau sự kiện D1 trước quyết định này, niêm phong vẫn đóng. Vẫn là giả thuyết #2 tháng 12.
+
 ## 5. Các bước
 
 1. **Builder:** `scripts/research249_core.py` (bộ dò D1 §2, nối vào hàm 245), `scripts/research249_explore.py` (IS → `docs/research/dot249/`, chế độ `--events-only`, chặn chạy lợi nhuận trên dữ liệu thật khi chưa mở khoá), `tests/test_research249_core.py` trên dữ liệu giả. Test bắt buộc:

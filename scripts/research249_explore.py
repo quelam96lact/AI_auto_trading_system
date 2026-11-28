@@ -42,8 +42,8 @@ from scripts.research249_core import (
 
 DEFAULT_DATA_DIR = Path("data/research244/is")
 DEFAULT_OUT_DIR = Path("docs/research/dot249")
-# Locked until Lead sets IS_UNLOCK after Dot 245 IS conclusion (>= 2026-12-01).
-IS_UNLOCK: date | None = None
+# Lead dat sau khi 245 co ket luan IS (04466be); chu du an doi moc 01/12 -> 29/11.
+IS_UNLOCK: date | None = date(2026, 11, 29)
 
 
 def summarize_events(events: list[FloorTouchEvent]) -> dict[str, Any]:

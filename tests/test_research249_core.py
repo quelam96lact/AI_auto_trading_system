@@ -205,8 +205,9 @@ def test_is_loader_rejects_dates_after_2022_12_30(tmp_path: Path) -> None:
 
 
 def test_unlock_guard_blocks_real_is_when_locked(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    # Default IS_UNLOCK is None -> blocks even if today >= 2026-12-01
-    assert research249_explore.IS_UNLOCK is None
+    # Gia tri that: Lead dat 29/11 (chu du an doi moc); nhanh None van duoc kiem
+    assert research249_explore.IS_UNLOCK == date(2026, 11, 29)
+    monkeypatch.setattr(research249_explore, "IS_UNLOCK", None)
     with pytest.raises(RuntimeError, match="Refusing full IS profit run"):
         run_exploration(
             DEFAULT_DATA_DIR,
@@ -215,8 +216,8 @@ def test_unlock_guard_blocks_real_is_when_locked(tmp_path: Path, monkeypatch: py
             today=date(2026, 12, 5),
         )
 
-    # When IS_UNLOCK is set to 2026-12-01, dates before it are still blocked
-    monkeypatch.setattr(research249_explore, "IS_UNLOCK", date(2026, 12, 1))
+    # Khi IS_UNLOCK = 29/11, ngay truoc moc van bi chan
+    monkeypatch.setattr(research249_explore, "IS_UNLOCK", date(2026, 11, 29))
     with pytest.raises(RuntimeError, match="Refusing full IS profit run"):
         run_exploration(
             DEFAULT_DATA_DIR,
