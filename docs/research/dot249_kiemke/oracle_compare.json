@@ -1,0 +1,15 @@
+{
+  "builder_total": 1886,
+  "researcher_total": 1886,
+  "builder_duplicates": 0,
+  "researcher_duplicates": 0,
+  "matched_count": 1886,
+  "builder_only_count": 0,
+  "researcher_only_count": 0,
+  "exchange_mismatch_count": 0,
+  "counts_d1_v2_json_match": true,
+  "builder_events_summary_json_match": true,
+  "builder_only_samples_max20": [],
+  "researcher_only_samples_max20": [],
+  "exchange_mismatches_max20": []
+}
