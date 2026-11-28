@@ -332,7 +332,7 @@ def test_explore_synthetic_pipeline_and_pre_dec1_guard(tmp_path: Path) -> None:
 
     full_res = run_exploration(data_dir, out_dir, events_only=False, n_boot=200)
     gate = full_res["gate_result"]
-    assert gate["n_trials"] == 35
+    assert gate["n_trials"] == 36
     assert gate["pbo"] is not None
     assert (out_dir / "is_report.md").exists()
     assert (out_dir / "is_results.json").exists()

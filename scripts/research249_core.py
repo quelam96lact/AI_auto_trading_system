@@ -7,7 +7,7 @@ Implements:
       IS window >= 2017-01-01, and Step 4b exclusion of Dot 245 E3 events).
 - §3-§4: Reuses load_is_data, build_sessions, simulate_horizon, and evaluate_is_gates
       from scripts.research245_core by import (no copy/modification of 245),
-      with seed 249 and explicit n_trials = 3 + PRIOR_NEGATIVE_FAMILIES + 1 (36).
+      with seed 249 and explicit n_trials = 3 + PRIOR_NEGATIVE_FAMILIES (36).
 """
 
 from __future__ import annotations
@@ -47,9 +47,8 @@ FLOOR_LOWER_TOL = 0.02
 FLOOR_UPPER_TOL = 0.005
 RECOVERY_UPPER_TOL = 0.02
 BOOT_SEED_249 = 249
-# Explicit n_trials = 3 horizons + PRIOR_NEGATIVE_FAMILIES (32) + 1 (Dot 245);
-# Lead will confirm final value after Dot 245 IS conclusion.
-DEFAULT_N_TRIALS_249 = len(HOLDING_HORIZONS) + PRIOR_NEGATIVE_FAMILIES + 1
+# Explicit n_trials = 3 horizons + PRIOR_NEGATIVE_FAMILIES (33, includes Dot 245) = 36.
+DEFAULT_N_TRIALS_249 = len(HOLDING_HORIZONS) + PRIOR_NEGATIVE_FAMILIES
 _FLOAT_EPS = 1e-12
 
 
