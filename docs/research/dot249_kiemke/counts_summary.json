@@ -1,0 +1,3067 @@
+{
+  "IS": {
+    "dataset": "IS",
+    "date_range": [
+      "2017-01-01",
+      "2022-12-30"
+    ],
+    "total_target_sessions": 1501,
+    "candidate_A": {
+      "1_raw": {
+        "total": 23447,
+        "by_year": {
+          "2017": 2023,
+          "2018": 3148,
+          "2019": 2779,
+          "2020": 4185,
+          "2021": 3445,
+          "2022": 7867
+        },
+        "by_exchange": {
+          "HOSE": 13168,
+          "HNX": 5662,
+          "UPCOM": 4617
+        }
+      },
+      "2_no_fund": {
+        "total": 23255,
+        "by_year": {
+          "2017": 1990,
+          "2018": 3116,
+          "2019": 2766,
+          "2020": 4153,
+          "2021": 3415,
+          "2022": 7815
+        },
+        "by_exchange": {
+          "HOSE": 12976,
+          "HNX": 5662,
+          "UPCOM": 4617
+        }
+      },
+      "3_liquid_gtgd20_1b": {
+        "total": 8859,
+        "by_year": {
+          "2017": 393,
+          "2018": 687,
+          "2019": 272,
+          "2020": 1044,
+          "2021": 1597,
+          "2022": 4866
+        },
+        "by_exchange": {
+          "HOSE": 7493,
+          "HNX": 1269,
+          "UPCOM": 97
+        }
+      },
+      "4_chain_start_prev_close_not_floor": {
+        "total": 6352,
+        "by_year": {
+          "2017": 272,
+          "2018": 542,
+          "2019": 197,
+          "2020": 782,
+          "2021": 1296,
+          "2022": 3263
+        },
+        "by_exchange": {
+          "HOSE": 5282,
+          "HNX": 982,
+          "UPCOM": 88
+        }
+      },
+      "4b_chain_start_prev_low_not_floor": {
+        "total": 5300,
+        "by_year": {
+          "2017": 224,
+          "2018": 473,
+          "2019": 159,
+          "2020": 641,
+          "2021": 1036,
+          "2022": 2767
+        },
+        "by_exchange": {
+          "HOSE": 4391,
+          "HNX": 824,
+          "UPCOM": 85
+        }
+      },
+      "4c_chain_start_prev_not_sankhoa": {
+        "total": 6440,
+        "by_year": {
+          "2017": 279,
+          "2018": 545,
+          "2019": 198,
+          "2020": 797,
+          "2021": 1317,
+          "2022": 3304
+        },
+        "by_exchange": {
+          "HOSE": 5366,
+          "HNX": 985,
+          "UPCOM": 89
+        }
+      },
+      "5_chain_start_and_consec_session": {
+        "total": 6303,
+        "by_year": {
+          "2017": 267,
+          "2018": 532,
+          "2019": 187,
+          "2020": 776,
+          "2021": 1292,
+          "2022": 3249
+        },
+        "by_exchange": {
+          "HOSE": 5276,
+          "HNX": 939,
+          "UPCOM": 88
+        }
+      },
+      "5_sub_full_lock_high_eq_low": {
+        "total": 126,
+        "by_year": {
+          "2017": 11,
+          "2018": 18,
+          "2019": 8,
+          "2020": 31,
+          "2021": 22,
+          "2022": 36
+        },
+        "by_exchange": {
+          "HOSE": 48,
+          "HNX": 48,
+          "UPCOM": 30
+        }
+      },
+      "5_sub_intraday_range_high_gt_low": {
+        "total": 6177,
+        "by_year": {
+          "2017": 256,
+          "2018": 514,
+          "2019": 179,
+          "2020": 745,
+          "2021": 1270,
+          "2022": 3213
+        },
+        "by_exchange": {
+          "HOSE": 5228,
+          "HNX": 891,
+          "UPCOM": 58
+        }
+      }
+    },
+    "candidate_B": {
+      "ALL": {
+        "X_10pct": {
+          "1_raw_close_floor": {
+            "days_total": 31,
+            "by_year": {
+              "2018": 2,
+              "2020": 5,
+              "2021": 3,
+              "2022": 21
+            },
+            "days_chain_start": 24,
+            "chain_start_by_year": {
+              "2018": 2,
+              "2020": 5,
+              "2021": 3,
+              "2022": 14
+            },
+            "days_cooldown5": 16,
+            "cooldown5_by_year": {
+              "2018": 2,
+              "2020": 3,
+              "2021": 3,
+              "2022": 8
+            }
+          },
+          "1_raw_intrabar_floor": {
+            "days_total": 77,
+            "by_year": {
+              "2018": 5,
+              "2020": 17,
+              "2021": 11,
+              "2022": 44
+            },
+            "days_chain_start": 37,
+            "chain_start_by_year": {
+              "2018": 4,
+              "2020": 9,
+              "2021": 6,
+              "2022": 18
+            },
+            "days_cooldown5": 22,
+            "cooldown5_by_year": {
+              "2018": 4,
+              "2020": 5,
+              "2021": 4,
+              "2022": 9
+            }
+          },
+          "2_nofund_close_floor": {
+            "days_total": 31,
+            "by_year": {
+              "2018": 2,
+              "2020": 5,
+              "2021": 3,
+              "2022": 21
+            },
+            "days_chain_start": 24,
+            "chain_start_by_year": {
+              "2018": 2,
+              "2020": 5,
+              "2021": 3,
+              "2022": 14
+            },
+            "days_cooldown5": 16,
+            "cooldown5_by_year": {
+              "2018": 2,
+              "2020": 3,
+              "2021": 3,
+              "2022": 8
+            }
+          },
+          "2_nofund_intrabar_floor": {
+            "days_total": 79,
+            "by_year": {
+              "2018": 5,
+              "2020": 18,
+              "2021": 12,
+              "2022": 44
+            },
+            "days_chain_start": 38,
+            "chain_start_by_year": {
+              "2018": 4,
+              "2020": 10,
+              "2021": 6,
+              "2022": 18
+            },
+            "days_cooldown5": 23,
+            "cooldown5_by_year": {
+              "2018": 4,
+              "2020": 6,
+              "2021": 4,
+              "2022": 9
+            }
+          },
+          "3_liquid_close_floor": {
+            "days_total": 72,
+            "by_year": {
+              "2018": 7,
+              "2020": 13,
+              "2021": 13,
+              "2022": 39
+            },
+            "days_chain_start": 50,
+            "chain_start_by_year": {
+              "2018": 6,
+              "2020": 10,
+              "2021": 12,
+              "2022": 22
+            },
+            "days_cooldown5": 31,
+            "cooldown5_by_year": {
+              "2018": 5,
+              "2020": 7,
+              "2021": 9,
+              "2022": 10
+            }
+          },
+          "3_liquid_sankhoa_floor": {
+            "days_total": 72,
+            "by_year": {
+              "2018": 7,
+              "2020": 13,
+              "2021": 13,
+              "2022": 39
+            },
+            "days_chain_start": 50,
+            "chain_start_by_year": {
+              "2018": 6,
+              "2020": 10,
+              "2021": 12,
+              "2022": 22
+            },
+            "days_cooldown5": 31,
+            "cooldown5_by_year": {
+              "2018": 5,
+              "2020": 7,
+              "2021": 9,
+              "2022": 10
+            }
+          },
+          "3_liquid_intrabar_floor": {
+            "days_total": 129,
+            "by_year": {
+              "2017": 1,
+              "2018": 18,
+              "2019": 1,
+              "2020": 26,
+              "2021": 24,
+              "2022": 59
+            },
+            "days_chain_start": 67,
+            "chain_start_by_year": {
+              "2017": 1,
+              "2018": 15,
+              "2019": 1,
+              "2020": 11,
+              "2021": 15,
+              "2022": 24
+            },
+            "days_cooldown5": 37,
+            "cooldown5_by_year": {
+              "2017": 1,
+              "2018": 8,
+              "2020": 8,
+              "2021": 10,
+              "2022": 10
+            }
+          }
+        },
+        "X_20pct": {
+          "1_raw_close_floor": {
+            "days_total": 6,
+            "by_year": {
+              "2020": 2,
+              "2021": 1,
+              "2022": 3
+            },
+            "days_chain_start": 6,
+            "chain_start_by_year": {
+              "2020": 2,
+              "2021": 1,
+              "2022": 3
+            },
+            "days_cooldown5": 5,
+            "cooldown5_by_year": {
+              "2020": 2,
+              "2021": 1,
+              "2022": 2
+            }
+          },
+          "1_raw_intrabar_floor": {
+            "days_total": 24,
+            "by_year": {
+              "2018": 1,
+              "2020": 6,
+              "2021": 3,
+              "2022": 14
+            },
+            "days_chain_start": 19,
+            "chain_start_by_year": {
+              "2018": 1,
+              "2020": 5,
+              "2021": 3,
+              "2022": 10
+            },
+            "days_cooldown5": 13,
+            "cooldown5_by_year": {
+              "2018": 1,
+              "2020": 3,
+              "2021": 3,
+              "2022": 6
+            }
+          },
+          "2_nofund_close_floor": {
+            "days_total": 6,
+            "by_year": {
+              "2020": 2,
+              "2021": 1,
+              "2022": 3
+            },
+            "days_chain_start": 6,
+            "chain_start_by_year": {
+              "2020": 2,
+              "2021": 1,
+              "2022": 3
+            },
+            "days_cooldown5": 5,
+            "cooldown5_by_year": {
+              "2020": 2,
+              "2021": 1,
+              "2022": 2
+            }
+          },
+          "2_nofund_intrabar_floor": {
+            "days_total": 24,
+            "by_year": {
+              "2018": 1,
+              "2020": 6,
+              "2021": 3,
+              "2022": 14
+            },
+            "days_chain_start": 19,
+            "chain_start_by_year": {
+              "2018": 1,
+              "2020": 5,
+              "2021": 3,
+              "2022": 10
+            },
+            "days_cooldown5": 13,
+            "cooldown5_by_year": {
+              "2018": 1,
+              "2020": 3,
+              "2021": 3,
+              "2022": 6
+            }
+          },
+          "3_liquid_close_floor": {
+            "days_total": 40,
+            "by_year": {
+              "2018": 5,
+              "2020": 7,
+              "2021": 6,
+              "2022": 22
+            },
+            "days_chain_start": 31,
+            "chain_start_by_year": {
+              "2018": 4,
+              "2020": 7,
+              "2021": 5,
+              "2022": 15
+            },
+            "days_cooldown5": 22,
+            "cooldown5_by_year": {
+              "2018": 4,
+              "2020": 5,
+              "2021": 4,
+              "2022": 9
+            }
+          },
+          "3_liquid_sankhoa_floor": {
+            "days_total": 33,
+            "by_year": {
+              "2018": 3,
+              "2020": 6,
+              "2021": 4,
+              "2022": 20
+            },
+            "days_chain_start": 28,
+            "chain_start_by_year": {
+              "2018": 3,
+              "2020": 6,
+              "2021": 4,
+              "2022": 15
+            },
+            "days_cooldown5": 19,
+            "cooldown5_by_year": {
+              "2018": 3,
+              "2020": 4,
+              "2021": 3,
+              "2022": 9
+            }
+          },
+          "3_liquid_intrabar_floor": {
+            "days_total": 81,
+            "by_year": {
+              "2018": 9,
+              "2020": 16,
+              "2021": 12,
+              "2022": 44
+            },
+            "days_chain_start": 45,
+            "chain_start_by_year": {
+              "2018": 8,
+              "2020": 11,
+              "2021": 6,
+              "2022": 20
+            },
+            "days_cooldown5": 27,
+            "cooldown5_by_year": {
+              "2018": 6,
+              "2020": 8,
+              "2021": 4,
+              "2022": 9
+            }
+          }
+        },
+        "daily_liquid_stocks_min_med_max": [
+          86,
+          196,
+          538
+        ]
+      },
+      "HOSE": {
+        "X_10pct": {
+          "1_raw_close_floor": {
+            "days_total": 76,
+            "by_year": {
+              "2018": 7,
+              "2020": 12,
+              "2021": 13,
+              "2022": 44
+            },
+            "days_chain_start": 50,
+            "chain_start_by_year": {
+              "2018": 6,
+              "2020": 10,
+              "2021": 12,
+              "2022": 22
+            },
+            "days_cooldown5": 32,
+            "cooldown5_by_year": {
+              "2018": 5,
+              "2020": 8,
+              "2021": 9,
+              "2022": 10
+            }
+          },
+          "1_raw_intrabar_floor": {
+            "days_total": 156,
+            "by_year": {
+              "2017": 3,
+              "2018": 19,
+              "2019": 2,
+              "2020": 33,
+              "2021": 30,
+              "2022": 69
+            },
+            "days_chain_start": 80,
+            "chain_start_by_year": {
+              "2017": 3,
+              "2018": 15,
+              "2019": 1,
+              "2020": 14,
+              "2021": 19,
+              "2022": 28
+            },
+            "days_cooldown5": 44,
+            "cooldown5_by_year": {
+              "2017": 3,
+              "2018": 9,
+              "2020": 9,
+              "2021": 11,
+              "2022": 12
+            }
+          },
+          "2_nofund_close_floor": {
+            "days_total": 76,
+            "by_year": {
+              "2018": 7,
+              "2020": 12,
+              "2021": 13,
+              "2022": 44
+            },
+            "days_chain_start": 50,
+            "chain_start_by_year": {
+              "2018": 6,
+              "2020": 10,
+              "2021": 12,
+              "2022": 22
+            },
+            "days_cooldown5": 32,
+            "cooldown5_by_year": {
+              "2018": 5,
+              "2020": 8,
+              "2021": 9,
+              "2022": 10
+            }
+          },
+          "2_nofund_intrabar_floor": {
+            "days_total": 156,
+            "by_year": {
+              "2017": 3,
+              "2018": 18,
+              "2019": 2,
+              "2020": 33,
+              "2021": 30,
+              "2022": 70
+            },
+            "days_chain_start": 80,
+            "chain_start_by_year": {
+              "2017": 3,
+              "2018": 14,
+              "2019": 1,
+              "2020": 14,
+              "2021": 19,
+              "2022": 29
+            },
+            "days_cooldown5": 44,
+            "cooldown5_by_year": {
+              "2017": 3,
+              "2018": 8,
+              "2020": 9,
+              "2021": 11,
+              "2022": 13
+            }
+          },
+          "3_liquid_close_floor": {
+            "days_total": 94,
+            "by_year": {
+              "2018": 9,
+              "2020": 19,
+              "2021": 14,
+              "2022": 52
+            },
+            "days_chain_start": 59,
+            "chain_start_by_year": {
+              "2018": 8,
+              "2020": 13,
+              "2021": 12,
+              "2022": 26
+            },
+            "days_cooldown5": 33,
+            "cooldown5_by_year": {
+              "2018": 5,
+              "2020": 7,
+              "2021": 9,
+              "2022": 12
+            }
+          },
+          "3_liquid_sankhoa_floor": {
+            "days_total": 87,
+            "by_year": {
+              "2018": 9,
+              "2020": 15,
+              "2021": 13,
+              "2022": 50
+            },
+            "days_chain_start": 56,
+            "chain_start_by_year": {
+              "2018": 8,
+              "2020": 11,
+              "2021": 12,
+              "2022": 25
+            },
+            "days_cooldown5": 33,
+            "cooldown5_by_year": {
+              "2018": 5,
+              "2020": 8,
+              "2021": 9,
+              "2022": 11
+            }
+          },
+          "3_liquid_intrabar_floor": {
+            "days_total": 164,
+            "by_year": {
+              "2017": 4,
+              "2018": 20,
+              "2019": 2,
+              "2020": 31,
+              "2021": 31,
+              "2022": 76
+            },
+            "days_chain_start": 83,
+            "chain_start_by_year": {
+              "2017": 4,
+              "2018": 15,
+              "2019": 2,
+              "2020": 13,
+              "2021": 19,
+              "2022": 30
+            },
+            "days_cooldown5": 49,
+            "cooldown5_by_year": {
+              "2017": 4,
+              "2018": 9,
+              "2019": 1,
+              "2020": 10,
+              "2021": 12,
+              "2022": 13
+            }
+          }
+        },
+        "X_20pct": {
+          "1_raw_close_floor": {
+            "days_total": 38,
+            "by_year": {
+              "2018": 2,
+              "2020": 5,
+              "2021": 5,
+              "2022": 26
+            },
+            "days_chain_start": 29,
+            "chain_start_by_year": {
+              "2018": 2,
+              "2020": 5,
+              "2021": 5,
+              "2022": 17
+            },
+            "days_cooldown5": 18,
+            "cooldown5_by_year": {
+              "2018": 2,
+              "2020": 3,
+              "2021": 4,
+              "2022": 9
+            }
+          },
+          "1_raw_intrabar_floor": {
+            "days_total": 87,
+            "by_year": {
+              "2018": 7,
+              "2020": 20,
+              "2021": 14,
+              "2022": 46
+            },
+            "days_chain_start": 46,
+            "chain_start_by_year": {
+              "2018": 6,
+              "2020": 12,
+              "2021": 8,
+              "2022": 20
+            },
+            "days_cooldown5": 28,
+            "cooldown5_by_year": {
+              "2018": 5,
+              "2020": 8,
+              "2021": 5,
+              "2022": 10
+            }
+          },
+          "2_nofund_close_floor": {
+            "days_total": 39,
+            "by_year": {
+              "2018": 2,
+              "2020": 5,
+              "2021": 6,
+              "2022": 26
+            },
+            "days_chain_start": 30,
+            "chain_start_by_year": {
+              "2018": 2,
+              "2020": 5,
+              "2021": 6,
+              "2022": 17
+            },
+            "days_cooldown5": 18,
+            "cooldown5_by_year": {
+              "2018": 2,
+              "2020": 3,
+              "2021": 4,
+              "2022": 9
+            }
+          },
+          "2_nofund_intrabar_floor": {
+            "days_total": 88,
+            "by_year": {
+              "2018": 7,
+              "2020": 20,
+              "2021": 14,
+              "2022": 47
+            },
+            "days_chain_start": 47,
+            "chain_start_by_year": {
+              "2018": 6,
+              "2020": 12,
+              "2021": 8,
+              "2022": 21
+            },
+            "days_cooldown5": 28,
+            "cooldown5_by_year": {
+              "2018": 5,
+              "2020": 8,
+              "2021": 5,
+              "2022": 10
+            }
+          },
+          "3_liquid_close_floor": {
+            "days_total": 61,
+            "by_year": {
+              "2018": 6,
+              "2020": 10,
+              "2021": 10,
+              "2022": 35
+            },
+            "days_chain_start": 44,
+            "chain_start_by_year": {
+              "2018": 5,
+              "2020": 9,
+              "2021": 9,
+              "2022": 21
+            },
+            "days_cooldown5": 26,
+            "cooldown5_by_year": {
+              "2018": 4,
+              "2020": 7,
+              "2021": 6,
+              "2022": 9
+            }
+          },
+          "3_liquid_sankhoa_floor": {
+            "days_total": 56,
+            "by_year": {
+              "2018": 5,
+              "2020": 9,
+              "2021": 9,
+              "2022": 33
+            },
+            "days_chain_start": 40,
+            "chain_start_by_year": {
+              "2018": 4,
+              "2020": 9,
+              "2021": 8,
+              "2022": 19
+            },
+            "days_cooldown5": 26,
+            "cooldown5_by_year": {
+              "2018": 4,
+              "2020": 7,
+              "2021": 5,
+              "2022": 10
+            }
+          },
+          "3_liquid_intrabar_floor": {
+            "days_total": 100,
+            "by_year": {
+              "2018": 13,
+              "2020": 19,
+              "2021": 18,
+              "2022": 50
+            },
+            "days_chain_start": 55,
+            "chain_start_by_year": {
+              "2018": 11,
+              "2020": 12,
+              "2021": 12,
+              "2022": 20
+            },
+            "days_cooldown5": 33,
+            "cooldown5_by_year": {
+              "2018": 6,
+              "2020": 9,
+              "2021": 8,
+              "2022": 10
+            }
+          }
+        },
+        "daily_liquid_stocks_min_med_max": [
+          30,
+          143,
+          280
+        ]
+      },
+      "HNX": {
+        "X_10pct": {
+          "1_raw_close_floor": {
+            "days_total": 24,
+            "by_year": {
+              "2020": 3,
+              "2021": 3,
+              "2022": 18
+            },
+            "days_chain_start": 18,
+            "chain_start_by_year": {
+              "2020": 3,
+              "2021": 2,
+              "2022": 13
+            },
+            "days_cooldown5": 12,
+            "cooldown5_by_year": {
+              "2020": 3,
+              "2021": 2,
+              "2022": 7
+            }
+          },
+          "1_raw_intrabar_floor": {
+            "days_total": 74,
+            "by_year": {
+              "2018": 3,
+              "2020": 10,
+              "2021": 10,
+              "2022": 51
+            },
+            "days_chain_start": 33,
+            "chain_start_by_year": {
+              "2018": 3,
+              "2020": 7,
+              "2021": 5,
+              "2022": 18
+            },
+            "days_cooldown5": 19,
+            "cooldown5_by_year": {
+              "2018": 3,
+              "2020": 2,
+              "2021": 5,
+              "2022": 9
+            }
+          },
+          "2_nofund_close_floor": {
+            "days_total": 24,
+            "by_year": {
+              "2020": 3,
+              "2021": 3,
+              "2022": 18
+            },
+            "days_chain_start": 18,
+            "chain_start_by_year": {
+              "2020": 3,
+              "2021": 2,
+              "2022": 13
+            },
+            "days_cooldown5": 12,
+            "cooldown5_by_year": {
+              "2020": 3,
+              "2021": 2,
+              "2022": 7
+            }
+          },
+          "2_nofund_intrabar_floor": {
+            "days_total": 74,
+            "by_year": {
+              "2018": 3,
+              "2020": 10,
+              "2021": 10,
+              "2022": 51
+            },
+            "days_chain_start": 33,
+            "chain_start_by_year": {
+              "2018": 3,
+              "2020": 7,
+              "2021": 5,
+              "2022": 18
+            },
+            "days_cooldown5": 19,
+            "cooldown5_by_year": {
+              "2018": 3,
+              "2020": 2,
+              "2021": 5,
+              "2022": 9
+            }
+          },
+          "3_liquid_close_floor": {
+            "days_total": 66,
+            "by_year": {
+              "2017": 3,
+              "2018": 5,
+              "2019": 3,
+              "2020": 11,
+              "2021": 10,
+              "2022": 34
+            },
+            "days_chain_start": 44,
+            "chain_start_by_year": {
+              "2017": 3,
+              "2018": 4,
+              "2019": 3,
+              "2020": 7,
+              "2021": 9,
+              "2022": 18
+            },
+            "days_cooldown5": 30,
+            "cooldown5_by_year": {
+              "2017": 1,
+              "2018": 4,
+              "2019": 3,
+              "2020": 4,
+              "2021": 8,
+              "2022": 10
+            }
+          },
+          "3_liquid_sankhoa_floor": {
+            "days_total": 58,
+            "by_year": {
+              "2017": 2,
+              "2018": 3,
+              "2019": 1,
+              "2020": 9,
+              "2021": 10,
+              "2022": 33
+            },
+            "days_chain_start": 38,
+            "chain_start_by_year": {
+              "2017": 2,
+              "2018": 3,
+              "2019": 1,
+              "2020": 5,
+              "2021": 9,
+              "2022": 18
+            },
+            "days_cooldown5": 27,
+            "cooldown5_by_year": {
+              "2017": 1,
+              "2018": 3,
+              "2019": 1,
+              "2020": 4,
+              "2021": 8,
+              "2022": 10
+            }
+          },
+          "3_liquid_intrabar_floor": {
+            "days_total": 156,
+            "by_year": {
+              "2017": 11,
+              "2018": 24,
+              "2019": 11,
+              "2020": 22,
+              "2021": 20,
+              "2022": 68
+            },
+            "days_chain_start": 81,
+            "chain_start_by_year": {
+              "2017": 7,
+              "2018": 18,
+              "2019": 10,
+              "2020": 11,
+              "2021": 12,
+              "2022": 23
+            },
+            "days_cooldown5": 47,
+            "cooldown5_by_year": {
+              "2017": 5,
+              "2018": 11,
+              "2019": 6,
+              "2020": 5,
+              "2021": 8,
+              "2022": 12
+            }
+          }
+        },
+        "X_20pct": {
+          "1_raw_close_floor": {
+            "days_total": 3,
+            "by_year": {
+              "2021": 1,
+              "2022": 2
+            },
+            "days_chain_start": 3,
+            "chain_start_by_year": {
+              "2021": 1,
+              "2022": 2
+            },
+            "days_cooldown5": 3,
+            "cooldown5_by_year": {
+              "2021": 1,
+              "2022": 2
+            }
+          },
+          "1_raw_intrabar_floor": {
+            "days_total": 17,
+            "by_year": {
+              "2020": 1,
+              "2021": 3,
+              "2022": 13
+            },
+            "days_chain_start": 13,
+            "chain_start_by_year": {
+              "2020": 1,
+              "2021": 2,
+              "2022": 10
+            },
+            "days_cooldown5": 9,
+            "cooldown5_by_year": {
+              "2020": 1,
+              "2021": 2,
+              "2022": 6
+            }
+          },
+          "2_nofund_close_floor": {
+            "days_total": 3,
+            "by_year": {
+              "2021": 1,
+              "2022": 2
+            },
+            "days_chain_start": 3,
+            "chain_start_by_year": {
+              "2021": 1,
+              "2022": 2
+            },
+            "days_cooldown5": 3,
+            "cooldown5_by_year": {
+              "2021": 1,
+              "2022": 2
+            }
+          },
+          "2_nofund_intrabar_floor": {
+            "days_total": 17,
+            "by_year": {
+              "2020": 1,
+              "2021": 3,
+              "2022": 13
+            },
+            "days_chain_start": 13,
+            "chain_start_by_year": {
+              "2020": 1,
+              "2021": 2,
+              "2022": 10
+            },
+            "days_cooldown5": 9,
+            "cooldown5_by_year": {
+              "2020": 1,
+              "2021": 2,
+              "2022": 6
+            }
+          },
+          "3_liquid_close_floor": {
+            "days_total": 27,
+            "by_year": {
+              "2018": 1,
+              "2020": 4,
+              "2021": 3,
+              "2022": 19
+            },
+            "days_chain_start": 21,
+            "chain_start_by_year": {
+              "2018": 1,
+              "2020": 4,
+              "2021": 2,
+              "2022": 14
+            },
+            "days_cooldown5": 15,
+            "cooldown5_by_year": {
+              "2018": 1,
+              "2020": 3,
+              "2021": 2,
+              "2022": 9
+            }
+          },
+          "3_liquid_sankhoa_floor": {
+            "days_total": 26,
+            "by_year": {
+              "2020": 4,
+              "2021": 3,
+              "2022": 19
+            },
+            "days_chain_start": 20,
+            "chain_start_by_year": {
+              "2020": 4,
+              "2021": 2,
+              "2022": 14
+            },
+            "days_cooldown5": 14,
+            "cooldown5_by_year": {
+              "2020": 3,
+              "2021": 2,
+              "2022": 9
+            }
+          },
+          "3_liquid_intrabar_floor": {
+            "days_total": 63,
+            "by_year": {
+              "2018": 5,
+              "2020": 10,
+              "2021": 7,
+              "2022": 41
+            },
+            "days_chain_start": 37,
+            "chain_start_by_year": {
+              "2018": 5,
+              "2020": 8,
+              "2021": 5,
+              "2022": 19
+            },
+            "days_cooldown5": 23,
+            "cooldown5_by_year": {
+              "2018": 4,
+              "2020": 5,
+              "2021": 5,
+              "2022": 9
+            }
+          }
+        },
+        "daily_liquid_stocks_min_med_max": [
+          12,
+          26,
+          109
+        ]
+      },
+      "UPCOM": {
+        "X_10pct": {
+          "1_raw_close_floor": {
+            "days_total": 0,
+            "by_year": {},
+            "days_chain_start": 0,
+            "chain_start_by_year": {},
+            "days_cooldown5": 0,
+            "cooldown5_by_year": {}
+          },
+          "1_raw_intrabar_floor": {
+            "days_total": 0,
+            "by_year": {},
+            "days_chain_start": 0,
+            "chain_start_by_year": {},
+            "days_cooldown5": 0,
+            "cooldown5_by_year": {}
+          },
+          "2_nofund_close_floor": {
+            "days_total": 0,
+            "by_year": {},
+            "days_chain_start": 0,
+            "chain_start_by_year": {},
+            "days_cooldown5": 0,
+            "cooldown5_by_year": {}
+          },
+          "2_nofund_intrabar_floor": {
+            "days_total": 0,
+            "by_year": {},
+            "days_chain_start": 0,
+            "chain_start_by_year": {},
+            "days_cooldown5": 0,
+            "cooldown5_by_year": {}
+          },
+          "3_liquid_close_floor": {
+            "days_total": 0,
+            "by_year": {},
+            "days_chain_start": 0,
+            "chain_start_by_year": {},
+            "days_cooldown5": 0,
+            "cooldown5_by_year": {}
+          },
+          "3_liquid_sankhoa_floor": {
+            "days_total": 0,
+            "by_year": {},
+            "days_chain_start": 0,
+            "chain_start_by_year": {},
+            "days_cooldown5": 0,
+            "cooldown5_by_year": {}
+          },
+          "3_liquid_intrabar_floor": {
+            "days_total": 5,
+            "by_year": {
+              "2020": 2,
+              "2021": 1,
+              "2022": 2
+            },
+            "days_chain_start": 5,
+            "chain_start_by_year": {
+              "2020": 2,
+              "2021": 1,
+              "2022": 2
+            },
+            "days_cooldown5": 4,
+            "cooldown5_by_year": {
+              "2020": 2,
+              "2021": 1,
+              "2022": 1
+            }
+          }
+        },
+        "X_20pct": {
+          "1_raw_close_floor": {
+            "days_total": 0,
+            "by_year": {},
+            "days_chain_start": 0,
+            "chain_start_by_year": {},
+            "days_cooldown5": 0,
+            "cooldown5_by_year": {}
+          },
+          "1_raw_intrabar_floor": {
+            "days_total": 0,
+            "by_year": {},
+            "days_chain_start": 0,
+            "chain_start_by_year": {},
+            "days_cooldown5": 0,
+            "cooldown5_by_year": {}
+          },
+          "2_nofund_close_floor": {
+            "days_total": 0,
+            "by_year": {},
+            "days_chain_start": 0,
+            "chain_start_by_year": {},
+            "days_cooldown5": 0,
+            "cooldown5_by_year": {}
+          },
+          "2_nofund_intrabar_floor": {
+            "days_total": 0,
+            "by_year": {},
+            "days_chain_start": 0,
+            "chain_start_by_year": {},
+            "days_cooldown5": 0,
+            "cooldown5_by_year": {}
+          },
+          "3_liquid_close_floor": {
+            "days_total": 0,
+            "by_year": {},
+            "days_chain_start": 0,
+            "chain_start_by_year": {},
+            "days_cooldown5": 0,
+            "cooldown5_by_year": {}
+          },
+          "3_liquid_sankhoa_floor": {
+            "days_total": 0,
+            "by_year": {},
+            "days_chain_start": 0,
+            "chain_start_by_year": {},
+            "days_cooldown5": 0,
+            "cooldown5_by_year": {}
+          },
+          "3_liquid_intrabar_floor": {
+            "days_total": 0,
+            "by_year": {},
+            "days_chain_start": 0,
+            "chain_start_by_year": {},
+            "days_cooldown5": 0,
+            "cooldown5_by_year": {}
+          }
+        },
+        "daily_liquid_stocks_min_med_max": [
+          12,
+          31,
+          153
+        ]
+      }
+    },
+    "candidate_C": {
+      "1_raw_gap_ge_band_scaled": {
+        "total": 171108,
+        "by_year": {
+          "2017": 17609,
+          "2018": 24556,
+          "2019": 27217,
+          "2020": 34839,
+          "2021": 30187,
+          "2022": 36700
+        },
+        "by_exchange": {
+          "HOSE": 50865,
+          "HNX": 43875,
+          "UPCOM": 76368
+        }
+      },
+      "2_no_fund": {
+        "total": 170298,
+        "by_year": {
+          "2017": 17478,
+          "2018": 24427,
+          "2019": 27144,
+          "2020": 34710,
+          "2021": 30058,
+          "2022": 36481
+        },
+        "by_exchange": {
+          "HOSE": 50055,
+          "HNX": 43875,
+          "UPCOM": 76368
+        }
+      },
+      "3_liquid_gtgd20_1b": {
+        "total": 16633,
+        "by_year": {
+          "2017": 1211,
+          "2018": 1620,
+          "2019": 756,
+          "2020": 2694,
+          "2021": 4467,
+          "2022": 5885
+        },
+        "by_exchange": {
+          "HOSE": 11914,
+          "HNX": 2966,
+          "UPCOM": 1753
+        }
+      },
+      "4_not_limit_at_open_005": {
+        "total": 10500,
+        "by_year": {
+          "2017": 698,
+          "2018": 1062,
+          "2019": 500,
+          "2020": 1676,
+          "2021": 2839,
+          "2022": 3725
+        },
+        "by_exchange": {
+          "HOSE": 7268,
+          "HNX": 1851,
+          "UPCOM": 1381
+        }
+      },
+      "4_alt_not_limit_at_open_001": {
+        "total": 13836,
+        "by_year": {
+          "2017": 989,
+          "2018": 1342,
+          "2019": 623,
+          "2020": 2201,
+          "2021": 3756,
+          "2022": 4925
+        },
+        "by_exchange": {
+          "HOSE": 9830,
+          "HNX": 2517,
+          "UPCOM": 1489
+        }
+      },
+      "5_consec_session": {
+        "total": 10360,
+        "by_year": {
+          "2017": 685,
+          "2018": 1038,
+          "2019": 467,
+          "2020": 1662,
+          "2021": 2820,
+          "2022": 3688
+        },
+        "by_exchange": {
+          "HOSE": 7255,
+          "HNX": 1736,
+          "UPCOM": 1369
+        }
+      },
+      "6_chain_start": {
+        "total": 7811,
+        "by_year": {
+          "2017": 493,
+          "2018": 805,
+          "2019": 364,
+          "2020": 1251,
+          "2021": 2116,
+          "2022": 2782
+        },
+        "by_exchange": {
+          "HOSE": 5731,
+          "HNX": 1252,
+          "UPCOM": 828
+        }
+      },
+      "6_sub_gap_up": {
+        "total": 3314,
+        "by_year": {
+          "2017": 257,
+          "2018": 262,
+          "2019": 163,
+          "2020": 497,
+          "2021": 1179,
+          "2022": 956
+        },
+        "by_exchange": {
+          "HOSE": 2343,
+          "HNX": 513,
+          "UPCOM": 458
+        }
+      },
+      "6_sub_gap_down": {
+        "total": 4497,
+        "by_year": {
+          "2017": 236,
+          "2018": 543,
+          "2019": 201,
+          "2020": 754,
+          "2021": 937,
+          "2022": 1826
+        },
+        "by_exchange": {
+          "HOSE": 3388,
+          "HNX": 739,
+          "UPCOM": 370
+        }
+      },
+      "4_alt_flat4pct_all_exch_not_limit_consec": {
+        "total": 17073,
+        "by_year": {
+          "2017": 1337,
+          "2018": 1603,
+          "2019": 915,
+          "2020": 2386,
+          "2021": 4837,
+          "2022": 5995
+        },
+        "by_exchange": {
+          "HOSE": 7255,
+          "HNX": 3183,
+          "UPCOM": 6635
+        }
+      }
+    },
+    "candidate_D_proposed": {
+      "D1_floor_touch_reversal_close_ge_prev": {
+        "total": 2206,
+        "by_year": {
+          "2017": 150,
+          "2018": 207,
+          "2019": 96,
+          "2020": 256,
+          "2021": 501,
+          "2022": 996
+        },
+        "by_exchange": {
+          "HOSE": 1635,
+          "HNX": 500,
+          "UPCOM": 71
+        }
+      },
+      "D1b_floor_touch_reversal_close_gt_open_upper70": {
+        "total": 2618,
+        "by_year": {
+          "2017": 158,
+          "2018": 265,
+          "2019": 120,
+          "2020": 339,
+          "2021": 552,
+          "2022": 1184
+        },
+        "by_exchange": {
+          "HOSE": 1941,
+          "HNX": 582,
+          "UPCOM": 95
+        }
+      },
+      "D2_floor_lock_release_streak2": {
+        "total": 1442,
+        "by_year": {
+          "2017": 53,
+          "2018": 90,
+          "2019": 37,
+          "2020": 143,
+          "2021": 185,
+          "2022": 934
+        },
+        "by_exchange": {
+          "HOSE": 1269,
+          "HNX": 171,
+          "UPCOM": 2
+        }
+      },
+      "D3_gap_down_absorption_close_gt_prev": {
+        "total": 2580,
+        "by_year": {
+          "2017": 141,
+          "2018": 271,
+          "2019": 88,
+          "2020": 325,
+          "2021": 610,
+          "2022": 1145
+        },
+        "by_exchange": {
+          "HOSE": 1806,
+          "HNX": 461,
+          "UPCOM": 313
+        }
+      }
+    },
+    "overlap_A_vs_240": {
+      "a_events_checked": 6303,
+      "pct_in_bottom_20_cross_section": {
+        "ret1": 35.82,
+        "ret5": 18.83,
+        "ret10": 16.04,
+        "ret20": 13.09
+      },
+      "pct_in_bottom_10pct_cross_section": {
+        "ret1": 44.3,
+        "ret5": 24.24,
+        "ret10": 20.69,
+        "ret20": 16.71
+      },
+      "mean_rank_percentile_0_to_1": {
+        "ret1": 0.1762,
+        "ret5": 0.3551,
+        "ret10": 0.4034,
+        "ret20": 0.4525
+      },
+      "a_events_on_rebal_r_minus": 350,
+      "a_on_rebal_picked_by_240_N20": {
+        "S5_N20": 66,
+        "S10_N20": 59,
+        "S20_N20": 40
+      },
+      "dot240_N20_picks_having_A_in_last_5_sessions": {
+        "ret5_N20": [
+          320,
+          1440
+        ],
+        "ret10_N20": [
+          256,
+          1440
+        ],
+        "ret20_N20": [
+          205,
+          1440
+        ]
+      }
+    }
+  },
+  "V": {
+    "dataset": "V",
+    "date_range": [
+      "2023-01-01",
+      "2026-11-13"
+    ],
+    "total_target_sessions": 962,
+    "candidate_A": {
+      "1_raw": {
+        "total": 10340,
+        "by_year": {
+          "2023": 2883,
+          "2024": 2078,
+          "2025": 2936,
+          "2026": 2443
+        },
+        "by_exchange": {
+          "HOSE": 4984,
+          "HNX": 2780,
+          "UPCOM": 2576
+        }
+      },
+      "2_no_fund": {
+        "total": 10189,
+        "by_year": {
+          "2023": 2855,
+          "2024": 2049,
+          "2025": 2880,
+          "2026": 2405
+        },
+        "by_exchange": {
+          "HOSE": 4833,
+          "HNX": 2780,
+          "UPCOM": 2576
+        }
+      },
+      "3_liquid_gtgd20_1b": {
+        "total": 3548,
+        "by_year": {
+          "2023": 1003,
+          "2024": 591,
+          "2025": 1257,
+          "2026": 697
+        },
+        "by_exchange": {
+          "HOSE": 2978,
+          "HNX": 508,
+          "UPCOM": 62
+        }
+      },
+      "4_chain_start_prev_close_not_floor": {
+        "total": 2844,
+        "by_year": {
+          "2023": 872,
+          "2024": 510,
+          "2025": 892,
+          "2026": 570
+        },
+        "by_exchange": {
+          "HOSE": 2359,
+          "HNX": 430,
+          "UPCOM": 55
+        }
+      },
+      "4b_chain_start_prev_low_not_floor": {
+        "total": 2579,
+        "by_year": {
+          "2023": 810,
+          "2024": 475,
+          "2025": 751,
+          "2026": 543
+        },
+        "by_exchange": {
+          "HOSE": 2139,
+          "HNX": 386,
+          "UPCOM": 54
+        }
+      },
+      "4c_chain_start_prev_not_sankhoa": {
+        "total": 2858,
+        "by_year": {
+          "2023": 879,
+          "2024": 510,
+          "2025": 896,
+          "2026": 573
+        },
+        "by_exchange": {
+          "HOSE": 2373,
+          "HNX": 430,
+          "UPCOM": 55
+        }
+      },
+      "5_chain_start_and_consec_session": {
+        "total": 2799,
+        "by_year": {
+          "2023": 863,
+          "2024": 504,
+          "2025": 879,
+          "2026": 553
+        },
+        "by_exchange": {
+          "HOSE": 2352,
+          "HNX": 411,
+          "UPCOM": 36
+        }
+      },
+      "5_sub_full_lock_high_eq_low": {
+        "total": 56,
+        "by_year": {
+          "2023": 17,
+          "2024": 10,
+          "2025": 12,
+          "2026": 17
+        },
+        "by_exchange": {
+          "HOSE": 31,
+          "HNX": 19,
+          "UPCOM": 6
+        }
+      },
+      "5_sub_intraday_range_high_gt_low": {
+        "total": 2743,
+        "by_year": {
+          "2023": 846,
+          "2024": 494,
+          "2025": 867,
+          "2026": 536
+        },
+        "by_exchange": {
+          "HOSE": 2321,
+          "HNX": 392,
+          "UPCOM": 30
+        }
+      }
+    },
+    "candidate_B": {
+      "ALL": {
+        "X_10pct": {
+          "1_raw_close_floor": {
+            "days_total": 11,
+            "by_year": {
+              "2023": 3,
+              "2024": 2,
+              "2025": 5,
+              "2026": 1
+            },
+            "days_chain_start": 8,
+            "chain_start_by_year": {
+              "2023": 3,
+              "2024": 2,
+              "2025": 2,
+              "2026": 1
+            },
+            "days_cooldown5": 8,
+            "cooldown5_by_year": {
+              "2023": 3,
+              "2024": 2,
+              "2025": 2,
+              "2026": 1
+            }
+          },
+          "1_raw_intrabar_floor": {
+            "days_total": 19,
+            "by_year": {
+              "2023": 6,
+              "2024": 3,
+              "2025": 7,
+              "2026": 3
+            },
+            "days_chain_start": 16,
+            "chain_start_by_year": {
+              "2023": 6,
+              "2024": 3,
+              "2025": 4,
+              "2026": 3
+            },
+            "days_cooldown5": 15,
+            "cooldown5_by_year": {
+              "2023": 5,
+              "2024": 3,
+              "2025": 4,
+              "2026": 3
+            }
+          },
+          "2_nofund_close_floor": {
+            "days_total": 11,
+            "by_year": {
+              "2023": 3,
+              "2024": 2,
+              "2025": 5,
+              "2026": 1
+            },
+            "days_chain_start": 8,
+            "chain_start_by_year": {
+              "2023": 3,
+              "2024": 2,
+              "2025": 2,
+              "2026": 1
+            },
+            "days_cooldown5": 8,
+            "cooldown5_by_year": {
+              "2023": 3,
+              "2024": 2,
+              "2025": 2,
+              "2026": 1
+            }
+          },
+          "2_nofund_intrabar_floor": {
+            "days_total": 19,
+            "by_year": {
+              "2023": 6,
+              "2024": 3,
+              "2025": 7,
+              "2026": 3
+            },
+            "days_chain_start": 16,
+            "chain_start_by_year": {
+              "2023": 6,
+              "2024": 3,
+              "2025": 4,
+              "2026": 3
+            },
+            "days_cooldown5": 15,
+            "cooldown5_by_year": {
+              "2023": 5,
+              "2024": 3,
+              "2025": 4,
+              "2026": 3
+            }
+          },
+          "3_liquid_close_floor": {
+            "days_total": 20,
+            "by_year": {
+              "2023": 9,
+              "2024": 2,
+              "2025": 6,
+              "2026": 3
+            },
+            "days_chain_start": 17,
+            "chain_start_by_year": {
+              "2023": 9,
+              "2024": 2,
+              "2025": 3,
+              "2026": 3
+            },
+            "days_cooldown5": 16,
+            "cooldown5_by_year": {
+              "2023": 8,
+              "2024": 2,
+              "2025": 3,
+              "2026": 3
+            }
+          },
+          "3_liquid_sankhoa_floor": {
+            "days_total": 18,
+            "by_year": {
+              "2023": 9,
+              "2024": 2,
+              "2025": 6,
+              "2026": 1
+            },
+            "days_chain_start": 15,
+            "chain_start_by_year": {
+              "2023": 9,
+              "2024": 2,
+              "2025": 3,
+              "2026": 1
+            },
+            "days_cooldown5": 14,
+            "cooldown5_by_year": {
+              "2023": 8,
+              "2024": 2,
+              "2025": 3,
+              "2026": 1
+            }
+          },
+          "3_liquid_intrabar_floor": {
+            "days_total": 36,
+            "by_year": {
+              "2023": 13,
+              "2024": 8,
+              "2025": 10,
+              "2026": 5
+            },
+            "days_chain_start": 28,
+            "chain_start_by_year": {
+              "2023": 9,
+              "2024": 7,
+              "2025": 7,
+              "2026": 5
+            },
+            "days_cooldown5": 22,
+            "cooldown5_by_year": {
+              "2023": 7,
+              "2024": 5,
+              "2025": 6,
+              "2026": 4
+            }
+          }
+        },
+        "X_20pct": {
+          "1_raw_close_floor": {
+            "days_total": 4,
+            "by_year": {
+              "2023": 1,
+              "2025": 2,
+              "2026": 1
+            },
+            "days_chain_start": 4,
+            "chain_start_by_year": {
+              "2023": 1,
+              "2025": 2,
+              "2026": 1
+            },
+            "days_cooldown5": 3,
+            "cooldown5_by_year": {
+              "2023": 1,
+              "2025": 1,
+              "2026": 1
+            }
+          },
+          "1_raw_intrabar_floor": {
+            "days_total": 10,
+            "by_year": {
+              "2023": 2,
+              "2024": 1,
+              "2025": 6,
+              "2026": 1
+            },
+            "days_chain_start": 7,
+            "chain_start_by_year": {
+              "2023": 2,
+              "2024": 1,
+              "2025": 3,
+              "2026": 1
+            },
+            "days_cooldown5": 7,
+            "cooldown5_by_year": {
+              "2023": 2,
+              "2024": 1,
+              "2025": 3,
+              "2026": 1
+            }
+          },
+          "2_nofund_close_floor": {
+            "days_total": 5,
+            "by_year": {
+              "2023": 1,
+              "2025": 3,
+              "2026": 1
+            },
+            "days_chain_start": 4,
+            "chain_start_by_year": {
+              "2023": 1,
+              "2025": 2,
+              "2026": 1
+            },
+            "days_cooldown5": 3,
+            "cooldown5_by_year": {
+              "2023": 1,
+              "2025": 1,
+              "2026": 1
+            }
+          },
+          "2_nofund_intrabar_floor": {
+            "days_total": 10,
+            "by_year": {
+              "2023": 2,
+              "2024": 1,
+              "2025": 6,
+              "2026": 1
+            },
+            "days_chain_start": 7,
+            "chain_start_by_year": {
+              "2023": 2,
+              "2024": 1,
+              "2025": 3,
+              "2026": 1
+            },
+            "days_cooldown5": 7,
+            "cooldown5_by_year": {
+              "2023": 2,
+              "2024": 1,
+              "2025": 3,
+              "2026": 1
+            }
+          },
+          "3_liquid_close_floor": {
+            "days_total": 11,
+            "by_year": {
+              "2023": 3,
+              "2024": 2,
+              "2025": 5,
+              "2026": 1
+            },
+            "days_chain_start": 8,
+            "chain_start_by_year": {
+              "2023": 3,
+              "2024": 2,
+              "2025": 2,
+              "2026": 1
+            },
+            "days_cooldown5": 8,
+            "cooldown5_by_year": {
+              "2023": 3,
+              "2024": 2,
+              "2025": 2,
+              "2026": 1
+            }
+          },
+          "3_liquid_sankhoa_floor": {
+            "days_total": 11,
+            "by_year": {
+              "2023": 3,
+              "2024": 2,
+              "2025": 5,
+              "2026": 1
+            },
+            "days_chain_start": 8,
+            "chain_start_by_year": {
+              "2023": 3,
+              "2024": 2,
+              "2025": 2,
+              "2026": 1
+            },
+            "days_cooldown5": 8,
+            "cooldown5_by_year": {
+              "2023": 3,
+              "2024": 2,
+              "2025": 2,
+              "2026": 1
+            }
+          },
+          "3_liquid_intrabar_floor": {
+            "days_total": 18,
+            "by_year": {
+              "2023": 7,
+              "2024": 3,
+              "2025": 7,
+              "2026": 1
+            },
+            "days_chain_start": 15,
+            "chain_start_by_year": {
+              "2023": 7,
+              "2024": 3,
+              "2025": 4,
+              "2026": 1
+            },
+            "days_cooldown5": 15,
+            "cooldown5_by_year": {
+              "2023": 7,
+              "2024": 3,
+              "2025": 4,
+              "2026": 1
+            }
+          }
+        },
+        "daily_liquid_stocks_min_med_max": [
+          264,
+          332,
+          433
+        ]
+      },
+      "HOSE": {
+        "X_10pct": {
+          "1_raw_close_floor": {
+            "days_total": 19,
+            "by_year": {
+              "2023": 8,
+              "2024": 2,
+              "2025": 6,
+              "2026": 3
+            },
+            "days_chain_start": 16,
+            "chain_start_by_year": {
+              "2023": 8,
+              "2024": 2,
+              "2025": 3,
+              "2026": 3
+            },
+            "days_cooldown5": 15,
+            "cooldown5_by_year": {
+              "2023": 7,
+              "2024": 2,
+              "2025": 3,
+              "2026": 3
+            }
+          },
+          "1_raw_intrabar_floor": {
+            "days_total": 39,
+            "by_year": {
+              "2023": 13,
+              "2024": 8,
+              "2025": 12,
+              "2026": 6
+            },
+            "days_chain_start": 29,
+            "chain_start_by_year": {
+              "2023": 8,
+              "2024": 7,
+              "2025": 8,
+              "2026": 6
+            },
+            "days_cooldown5": 19,
+            "cooldown5_by_year": {
+              "2023": 6,
+              "2024": 4,
+              "2025": 5,
+              "2026": 4
+            }
+          },
+          "2_nofund_close_floor": {
+            "days_total": 19,
+            "by_year": {
+              "2023": 8,
+              "2024": 2,
+              "2025": 6,
+              "2026": 3
+            },
+            "days_chain_start": 16,
+            "chain_start_by_year": {
+              "2023": 8,
+              "2024": 2,
+              "2025": 3,
+              "2026": 3
+            },
+            "days_cooldown5": 15,
+            "cooldown5_by_year": {
+              "2023": 7,
+              "2024": 2,
+              "2025": 3,
+              "2026": 3
+            }
+          },
+          "2_nofund_intrabar_floor": {
+            "days_total": 41,
+            "by_year": {
+              "2023": 13,
+              "2024": 9,
+              "2025": 13,
+              "2026": 6
+            },
+            "days_chain_start": 31,
+            "chain_start_by_year": {
+              "2023": 8,
+              "2024": 8,
+              "2025": 9,
+              "2026": 6
+            },
+            "days_cooldown5": 20,
+            "cooldown5_by_year": {
+              "2023": 6,
+              "2024": 5,
+              "2025": 5,
+              "2026": 4
+            }
+          },
+          "3_liquid_close_floor": {
+            "days_total": 28,
+            "by_year": {
+              "2023": 13,
+              "2024": 4,
+              "2025": 8,
+              "2026": 3
+            },
+            "days_chain_start": 21,
+            "chain_start_by_year": {
+              "2023": 9,
+              "2024": 4,
+              "2025": 5,
+              "2026": 3
+            },
+            "days_cooldown5": 18,
+            "cooldown5_by_year": {
+              "2023": 7,
+              "2024": 3,
+              "2025": 5,
+              "2026": 3
+            }
+          },
+          "3_liquid_sankhoa_floor": {
+            "days_total": 26,
+            "by_year": {
+              "2023": 13,
+              "2024": 3,
+              "2025": 7,
+              "2026": 3
+            },
+            "days_chain_start": 19,
+            "chain_start_by_year": {
+              "2023": 9,
+              "2024": 3,
+              "2025": 4,
+              "2026": 3
+            },
+            "days_cooldown5": 17,
+            "cooldown5_by_year": {
+              "2023": 7,
+              "2024": 3,
+              "2025": 4,
+              "2026": 3
+            }
+          },
+          "3_liquid_intrabar_floor": {
+            "days_total": 46,
+            "by_year": {
+              "2023": 14,
+              "2024": 10,
+              "2025": 14,
+              "2026": 8
+            },
+            "days_chain_start": 34,
+            "chain_start_by_year": {
+              "2023": 9,
+              "2024": 8,
+              "2025": 9,
+              "2026": 8
+            },
+            "days_cooldown5": 24,
+            "cooldown5_by_year": {
+              "2023": 7,
+              "2024": 5,
+              "2025": 6,
+              "2026": 6
+            }
+          }
+        },
+        "X_20pct": {
+          "1_raw_close_floor": {
+            "days_total": 11,
+            "by_year": {
+              "2023": 3,
+              "2024": 2,
+              "2025": 5,
+              "2026": 1
+            },
+            "days_chain_start": 8,
+            "chain_start_by_year": {
+              "2023": 3,
+              "2024": 2,
+              "2025": 2,
+              "2026": 1
+            },
+            "days_cooldown5": 8,
+            "cooldown5_by_year": {
+              "2023": 3,
+              "2024": 2,
+              "2025": 2,
+              "2026": 1
+            }
+          },
+          "1_raw_intrabar_floor": {
+            "days_total": 18,
+            "by_year": {
+              "2023": 6,
+              "2024": 3,
+              "2025": 7,
+              "2026": 2
+            },
+            "days_chain_start": 15,
+            "chain_start_by_year": {
+              "2023": 6,
+              "2024": 3,
+              "2025": 4,
+              "2026": 2
+            },
+            "days_cooldown5": 14,
+            "cooldown5_by_year": {
+              "2023": 5,
+              "2024": 3,
+              "2025": 4,
+              "2026": 2
+            }
+          },
+          "2_nofund_close_floor": {
+            "days_total": 12,
+            "by_year": {
+              "2023": 3,
+              "2024": 2,
+              "2025": 6,
+              "2026": 1
+            },
+            "days_chain_start": 9,
+            "chain_start_by_year": {
+              "2023": 3,
+              "2024": 2,
+              "2025": 3,
+              "2026": 1
+            },
+            "days_cooldown5": 9,
+            "cooldown5_by_year": {
+              "2023": 3,
+              "2024": 2,
+              "2025": 3,
+              "2026": 1
+            }
+          },
+          "2_nofund_intrabar_floor": {
+            "days_total": 20,
+            "by_year": {
+              "2023": 8,
+              "2024": 3,
+              "2025": 7,
+              "2026": 2
+            },
+            "days_chain_start": 17,
+            "chain_start_by_year": {
+              "2023": 8,
+              "2024": 3,
+              "2025": 4,
+              "2026": 2
+            },
+            "days_cooldown5": 16,
+            "cooldown5_by_year": {
+              "2023": 7,
+              "2024": 3,
+              "2025": 4,
+              "2026": 2
+            }
+          },
+          "3_liquid_close_floor": {
+            "days_total": 14,
+            "by_year": {
+              "2023": 5,
+              "2024": 2,
+              "2025": 6,
+              "2026": 1
+            },
+            "days_chain_start": 11,
+            "chain_start_by_year": {
+              "2023": 5,
+              "2024": 2,
+              "2025": 3,
+              "2026": 1
+            },
+            "days_cooldown5": 11,
+            "cooldown5_by_year": {
+              "2023": 5,
+              "2024": 2,
+              "2025": 3,
+              "2026": 1
+            }
+          },
+          "3_liquid_sankhoa_floor": {
+            "days_total": 14,
+            "by_year": {
+              "2023": 5,
+              "2024": 2,
+              "2025": 6,
+              "2026": 1
+            },
+            "days_chain_start": 11,
+            "chain_start_by_year": {
+              "2023": 5,
+              "2024": 2,
+              "2025": 3,
+              "2026": 1
+            },
+            "days_cooldown5": 11,
+            "cooldown5_by_year": {
+              "2023": 5,
+              "2024": 2,
+              "2025": 3,
+              "2026": 1
+            }
+          },
+          "3_liquid_intrabar_floor": {
+            "days_total": 24,
+            "by_year": {
+              "2023": 9,
+              "2024": 4,
+              "2025": 8,
+              "2026": 3
+            },
+            "days_chain_start": 20,
+            "chain_start_by_year": {
+              "2023": 8,
+              "2024": 4,
+              "2025": 5,
+              "2026": 3
+            },
+            "days_cooldown5": 19,
+            "cooldown5_by_year": {
+              "2023": 7,
+              "2024": 4,
+              "2025": 5,
+              "2026": 3
+            }
+          }
+        },
+        "daily_liquid_stocks_min_med_max": [
+          178,
+          216,
+          265
+        ]
+      },
+      "HNX": {
+        "X_10pct": {
+          "1_raw_close_floor": {
+            "days_total": 7,
+            "by_year": {
+              "2023": 2,
+              "2025": 4,
+              "2026": 1
+            },
+            "days_chain_start": 6,
+            "chain_start_by_year": {
+              "2023": 2,
+              "2025": 3,
+              "2026": 1
+            },
+            "days_cooldown5": 5,
+            "cooldown5_by_year": {
+              "2023": 2,
+              "2025": 2,
+              "2026": 1
+            }
+          },
+          "1_raw_intrabar_floor": {
+            "days_total": 12,
+            "by_year": {
+              "2023": 3,
+              "2024": 2,
+              "2025": 6,
+              "2026": 1
+            },
+            "days_chain_start": 9,
+            "chain_start_by_year": {
+              "2023": 3,
+              "2024": 2,
+              "2025": 3,
+              "2026": 1
+            },
+            "days_cooldown5": 9,
+            "cooldown5_by_year": {
+              "2023": 3,
+              "2024": 2,
+              "2025": 3,
+              "2026": 1
+            }
+          },
+          "2_nofund_close_floor": {
+            "days_total": 7,
+            "by_year": {
+              "2023": 2,
+              "2025": 4,
+              "2026": 1
+            },
+            "days_chain_start": 6,
+            "chain_start_by_year": {
+              "2023": 2,
+              "2025": 3,
+              "2026": 1
+            },
+            "days_cooldown5": 5,
+            "cooldown5_by_year": {
+              "2023": 2,
+              "2025": 2,
+              "2026": 1
+            }
+          },
+          "2_nofund_intrabar_floor": {
+            "days_total": 12,
+            "by_year": {
+              "2023": 3,
+              "2024": 2,
+              "2025": 6,
+              "2026": 1
+            },
+            "days_chain_start": 9,
+            "chain_start_by_year": {
+              "2023": 3,
+              "2024": 2,
+              "2025": 3,
+              "2026": 1
+            },
+            "days_cooldown5": 9,
+            "cooldown5_by_year": {
+              "2023": 3,
+              "2024": 2,
+              "2025": 3,
+              "2026": 1
+            }
+          },
+          "3_liquid_close_floor": {
+            "days_total": 9,
+            "by_year": {
+              "2023": 3,
+              "2024": 1,
+              "2025": 4,
+              "2026": 1
+            },
+            "days_chain_start": 8,
+            "chain_start_by_year": {
+              "2023": 3,
+              "2024": 1,
+              "2025": 3,
+              "2026": 1
+            },
+            "days_cooldown5": 7,
+            "cooldown5_by_year": {
+              "2023": 3,
+              "2024": 1,
+              "2025": 2,
+              "2026": 1
+            }
+          },
+          "3_liquid_sankhoa_floor": {
+            "days_total": 9,
+            "by_year": {
+              "2023": 3,
+              "2024": 1,
+              "2025": 4,
+              "2026": 1
+            },
+            "days_chain_start": 8,
+            "chain_start_by_year": {
+              "2023": 3,
+              "2024": 1,
+              "2025": 3,
+              "2026": 1
+            },
+            "days_cooldown5": 7,
+            "cooldown5_by_year": {
+              "2023": 3,
+              "2024": 1,
+              "2025": 2,
+              "2026": 1
+            }
+          },
+          "3_liquid_intrabar_floor": {
+            "days_total": 27,
+            "by_year": {
+              "2023": 9,
+              "2024": 6,
+              "2025": 10,
+              "2026": 2
+            },
+            "days_chain_start": 22,
+            "chain_start_by_year": {
+              "2023": 8,
+              "2024": 5,
+              "2025": 7,
+              "2026": 2
+            },
+            "days_cooldown5": 18,
+            "cooldown5_by_year": {
+              "2023": 7,
+              "2024": 4,
+              "2025": 6,
+              "2026": 1
+            }
+          }
+        },
+        "X_20pct": {
+          "1_raw_close_floor": {
+            "days_total": 3,
+            "by_year": {
+              "2025": 2,
+              "2026": 1
+            },
+            "days_chain_start": 3,
+            "chain_start_by_year": {
+              "2025": 2,
+              "2026": 1
+            },
+            "days_cooldown5": 2,
+            "cooldown5_by_year": {
+              "2025": 1,
+              "2026": 1
+            }
+          },
+          "1_raw_intrabar_floor": {
+            "days_total": 6,
+            "by_year": {
+              "2023": 1,
+              "2025": 4,
+              "2026": 1
+            },
+            "days_chain_start": 3,
+            "chain_start_by_year": {
+              "2023": 1,
+              "2025": 1,
+              "2026": 1
+            },
+            "days_cooldown5": 3,
+            "cooldown5_by_year": {
+              "2023": 1,
+              "2025": 1,
+              "2026": 1
+            }
+          },
+          "2_nofund_close_floor": {
+            "days_total": 3,
+            "by_year": {
+              "2025": 2,
+              "2026": 1
+            },
+            "days_chain_start": 3,
+            "chain_start_by_year": {
+              "2025": 2,
+              "2026": 1
+            },
+            "days_cooldown5": 2,
+            "cooldown5_by_year": {
+              "2025": 1,
+              "2026": 1
+            }
+          },
+          "2_nofund_intrabar_floor": {
+            "days_total": 6,
+            "by_year": {
+              "2023": 1,
+              "2025": 4,
+              "2026": 1
+            },
+            "days_chain_start": 3,
+            "chain_start_by_year": {
+              "2023": 1,
+              "2025": 1,
+              "2026": 1
+            },
+            "days_cooldown5": 3,
+            "cooldown5_by_year": {
+              "2023": 1,
+              "2025": 1,
+              "2026": 1
+            }
+          },
+          "3_liquid_close_floor": {
+            "days_total": 8,
+            "by_year": {
+              "2023": 2,
+              "2024": 1,
+              "2025": 4,
+              "2026": 1
+            },
+            "days_chain_start": 7,
+            "chain_start_by_year": {
+              "2023": 2,
+              "2024": 1,
+              "2025": 3,
+              "2026": 1
+            },
+            "days_cooldown5": 6,
+            "cooldown5_by_year": {
+              "2023": 2,
+              "2024": 1,
+              "2025": 2,
+              "2026": 1
+            }
+          },
+          "3_liquid_sankhoa_floor": {
+            "days_total": 8,
+            "by_year": {
+              "2023": 2,
+              "2024": 1,
+              "2025": 4,
+              "2026": 1
+            },
+            "days_chain_start": 7,
+            "chain_start_by_year": {
+              "2023": 2,
+              "2024": 1,
+              "2025": 3,
+              "2026": 1
+            },
+            "days_cooldown5": 6,
+            "cooldown5_by_year": {
+              "2023": 2,
+              "2024": 1,
+              "2025": 2,
+              "2026": 1
+            }
+          },
+          "3_liquid_intrabar_floor": {
+            "days_total": 11,
+            "by_year": {
+              "2023": 3,
+              "2024": 1,
+              "2025": 6,
+              "2026": 1
+            },
+            "days_chain_start": 8,
+            "chain_start_by_year": {
+              "2023": 3,
+              "2024": 1,
+              "2025": 3,
+              "2026": 1
+            },
+            "days_cooldown5": 8,
+            "cooldown5_by_year": {
+              "2023": 3,
+              "2024": 1,
+              "2025": 3,
+              "2026": 1
+            }
+          }
+        },
+        "daily_liquid_stocks_min_med_max": [
+          36,
+          58,
+          85
+        ]
+      },
+      "UPCOM": {
+        "X_10pct": {
+          "1_raw_close_floor": {
+            "days_total": 1,
+            "by_year": {
+              "2025": 1
+            },
+            "days_chain_start": 1,
+            "chain_start_by_year": {
+              "2025": 1
+            },
+            "days_cooldown5": 1,
+            "cooldown5_by_year": {
+              "2025": 1
+            }
+          },
+          "1_raw_intrabar_floor": {
+            "days_total": 3,
+            "by_year": {
+              "2025": 2,
+              "2026": 1
+            },
+            "days_chain_start": 3,
+            "chain_start_by_year": {
+              "2025": 2,
+              "2026": 1
+            },
+            "days_cooldown5": 2,
+            "cooldown5_by_year": {
+              "2025": 1,
+              "2026": 1
+            }
+          },
+          "2_nofund_close_floor": {
+            "days_total": 1,
+            "by_year": {
+              "2025": 1
+            },
+            "days_chain_start": 1,
+            "chain_start_by_year": {
+              "2025": 1
+            },
+            "days_cooldown5": 1,
+            "cooldown5_by_year": {
+              "2025": 1
+            }
+          },
+          "2_nofund_intrabar_floor": {
+            "days_total": 3,
+            "by_year": {
+              "2025": 2,
+              "2026": 1
+            },
+            "days_chain_start": 3,
+            "chain_start_by_year": {
+              "2025": 2,
+              "2026": 1
+            },
+            "days_cooldown5": 2,
+            "cooldown5_by_year": {
+              "2025": 1,
+              "2026": 1
+            }
+          },
+          "3_liquid_close_floor": {
+            "days_total": 3,
+            "by_year": {
+              "2025": 2,
+              "2026": 1
+            },
+            "days_chain_start": 3,
+            "chain_start_by_year": {
+              "2025": 2,
+              "2026": 1
+            },
+            "days_cooldown5": 2,
+            "cooldown5_by_year": {
+              "2025": 1,
+              "2026": 1
+            }
+          },
+          "3_liquid_sankhoa_floor": {
+            "days_total": 1,
+            "by_year": {
+              "2025": 1
+            },
+            "days_chain_start": 1,
+            "chain_start_by_year": {
+              "2025": 1
+            },
+            "days_cooldown5": 1,
+            "cooldown5_by_year": {
+              "2025": 1
+            }
+          },
+          "3_liquid_intrabar_floor": {
+            "days_total": 4,
+            "by_year": {
+              "2023": 1,
+              "2025": 2,
+              "2026": 1
+            },
+            "days_chain_start": 4,
+            "chain_start_by_year": {
+              "2023": 1,
+              "2025": 2,
+              "2026": 1
+            },
+            "days_cooldown5": 3,
+            "cooldown5_by_year": {
+              "2023": 1,
+              "2025": 1,
+              "2026": 1
+            }
+          }
+        },
+        "X_20pct": {
+          "1_raw_close_floor": {
+            "days_total": 0,
+            "by_year": {},
+            "days_chain_start": 0,
+            "chain_start_by_year": {},
+            "days_cooldown5": 0,
+            "cooldown5_by_year": {}
+          },
+          "1_raw_intrabar_floor": {
+            "days_total": 0,
+            "by_year": {},
+            "days_chain_start": 0,
+            "chain_start_by_year": {},
+            "days_cooldown5": 0,
+            "cooldown5_by_year": {}
+          },
+          "2_nofund_close_floor": {
+            "days_total": 0,
+            "by_year": {},
+            "days_chain_start": 0,
+            "chain_start_by_year": {},
+            "days_cooldown5": 0,
+            "cooldown5_by_year": {}
+          },
+          "2_nofund_intrabar_floor": {
+            "days_total": 0,
+            "by_year": {},
+            "days_chain_start": 0,
+            "chain_start_by_year": {},
+            "days_cooldown5": 0,
+            "cooldown5_by_year": {}
+          },
+          "3_liquid_close_floor": {
+            "days_total": 1,
+            "by_year": {
+              "2025": 1
+            },
+            "days_chain_start": 1,
+            "chain_start_by_year": {
+              "2025": 1
+            },
+            "days_cooldown5": 1,
+            "cooldown5_by_year": {
+              "2025": 1
+            }
+          },
+          "3_liquid_sankhoa_floor": {
+            "days_total": 0,
+            "by_year": {},
+            "days_chain_start": 0,
+            "chain_start_by_year": {},
+            "days_cooldown5": 0,
+            "cooldown5_by_year": {}
+          },
+          "3_liquid_intrabar_floor": {
+            "days_total": 2,
+            "by_year": {
+              "2025": 2
+            },
+            "days_chain_start": 2,
+            "chain_start_by_year": {
+              "2025": 2
+            },
+            "days_cooldown5": 1,
+            "cooldown5_by_year": {
+              "2025": 1
+            }
+          }
+        },
+        "daily_liquid_stocks_min_med_max": [
+          35,
+          57,
+          96
+        ]
+      }
+    },
+    "candidate_C": {
+      "1_raw_gap_ge_band_scaled": {
+        "total": 78535,
+        "by_year": {
+          "2023": 24377,
+          "2024": 18291,
+          "2025": 19102,
+          "2026": 16765
+        },
+        "by_exchange": {
+          "HOSE": 19746,
+          "HNX": 21688,
+          "UPCOM": 37101
+        }
+      },
+      "2_no_fund": {
+        "total": 77533,
+        "by_year": {
+          "2023": 24149,
+          "2024": 18080,
+          "2025": 18781,
+          "2026": 16523
+        },
+        "by_exchange": {
+          "HOSE": 18744,
+          "HNX": 21688,
+          "UPCOM": 37101
+        }
+      },
+      "3_liquid_gtgd20_1b": {
+        "total": 7234,
+        "by_year": {
+          "2023": 1539,
+          "2024": 1283,
+          "2025": 2909,
+          "2026": 1503
+        },
+        "by_exchange": {
+          "HOSE": 4624,
+          "HNX": 1659,
+          "UPCOM": 951
+        }
+      },
+      "4_not_limit_at_open_005": {
+        "total": 4313,
+        "by_year": {
+          "2023": 1036,
+          "2024": 863,
+          "2025": 1516,
+          "2026": 898
+        },
+        "by_exchange": {
+          "HOSE": 2552,
+          "HNX": 1024,
+          "UPCOM": 737
+        }
+      },
+      "4_alt_not_limit_at_open_001": {
+        "total": 5882,
+        "by_year": {
+          "2023": 1330,
+          "2024": 1101,
+          "2025": 2245,
+          "2026": 1206
+        },
+        "by_exchange": {
+          "HOSE": 3634,
+          "HNX": 1422,
+          "UPCOM": 826
+        }
+      },
+      "5_consec_session": {
+        "total": 4025,
+        "by_year": {
+          "2023": 1001,
+          "2024": 790,
+          "2025": 1418,
+          "2026": 816
+        },
+        "by_exchange": {
+          "HOSE": 2529,
+          "HNX": 944,
+          "UPCOM": 552
+        }
+      },
+      "6_chain_start": {
+        "total": 3110,
+        "by_year": {
+          "2023": 799,
+          "2024": 629,
+          "2025": 1027,
+          "2026": 655
+        },
+        "by_exchange": {
+          "HOSE": 2029,
+          "HNX": 665,
+          "UPCOM": 416
+        }
+      },
+      "6_sub_gap_up": {
+        "total": 1672,
+        "by_year": {
+          "2023": 468,
+          "2024": 330,
+          "2025": 564,
+          "2026": 310
+        },
+        "by_exchange": {
+          "HOSE": 1121,
+          "HNX": 298,
+          "UPCOM": 253
+        }
+      },
+      "6_sub_gap_down": {
+        "total": 1438,
+        "by_year": {
+          "2023": 331,
+          "2024": 299,
+          "2025": 463,
+          "2026": 345
+        },
+        "by_exchange": {
+          "HOSE": 908,
+          "HNX": 367,
+          "UPCOM": 163
+        }
+      },
+      "4_alt_flat4pct_all_exch_not_limit_consec": {
+        "total": 6737,
+        "by_year": {
+          "2023": 1849,
+          "2024": 1532,
+          "2025": 2126,
+          "2026": 1230
+        },
+        "by_exchange": {
+          "HOSE": 2529,
+          "HNX": 1659,
+          "UPCOM": 2549
+        }
+      }
+    },
+    "candidate_D_proposed": {
+      "D1_floor_touch_reversal_close_ge_prev": {
+        "total": 661,
+        "by_year": {
+          "2023": 156,
+          "2024": 148,
+          "2025": 233,
+          "2026": 124
+        },
+        "by_exchange": {
+          "HOSE": 387,
+          "HNX": 240,
+          "UPCOM": 34
+        }
+      },
+      "D1b_floor_touch_reversal_close_gt_open_upper70": {
+        "total": 956,
+        "by_year": {
+          "2023": 222,
+          "2024": 218,
+          "2025": 352,
+          "2026": 164
+        },
+        "by_exchange": {
+          "HOSE": 522,
+          "HNX": 379,
+          "UPCOM": 55
+        }
+      },
+      "D2_floor_lock_release_streak2": {
+        "total": 284,
+        "by_year": {
+          "2023": 93,
+          "2024": 49,
+          "2025": 84,
+          "2026": 58
+        },
+        "by_exchange": {
+          "HOSE": 245,
+          "HNX": 36,
+          "UPCOM": 3
+        }
+      },
+      "D3_gap_down_absorption_close_gt_prev": {
+        "total": 702,
+        "by_year": {
+          "2023": 197,
+          "2024": 127,
+          "2025": 210,
+          "2026": 168
+        },
+        "by_exchange": {
+          "HOSE": 448,
+          "HNX": 199,
+          "UPCOM": 55
+        }
+      }
+    },
+    "overlap_A_vs_240": {}
+  }
+}
