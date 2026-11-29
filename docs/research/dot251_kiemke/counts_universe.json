@@ -1,0 +1,650 @@
+{
+  "IS": {
+    "dataset": "IS",
+    "rebalance_dates": [
+      "2016-12-30",
+      "2017-12-29",
+      "2018-12-28",
+      "2019-12-31",
+      "2020-12-31",
+      "2021-12-31"
+    ],
+    "union_1b_count": 535,
+    "union_5b_count": 345,
+    "by_rebalance_date": [
+      {
+        "rebalance_date": "2016-12-30",
+        "holding_year": 2017,
+        "sessions_in_dataset_up_to_rebal": 251,
+        "non_fund_with_bar": {
+          "HOSE": 256,
+          "HNX": 167,
+          "UPCOM": 222,
+          "total": 645
+        },
+        "non_fund_ge_250_bars": {
+          "HOSE": 153,
+          "HNX": 76,
+          "UPCOM": 145,
+          "total": 374
+        },
+        "by_threshold": {
+          "1b": {
+            "all": {
+              "HOSE": 81,
+              "HNX": 15,
+              "UPCOM": 23,
+              "total": 119
+            },
+            "ge_250_bars": {
+              "HOSE": 69,
+              "HNX": 13,
+              "UPCOM": 18,
+              "total": 100
+            }
+          },
+          "5b": {
+            "all": {
+              "HOSE": 31,
+              "HNX": 7,
+              "UPCOM": 5,
+              "total": 43
+            },
+            "ge_250_bars": {
+              "HOSE": 27,
+              "HNX": 6,
+              "UPCOM": 4,
+              "total": 37
+            }
+          },
+          "10b": {
+            "all": {
+              "HOSE": 17,
+              "HNX": 3,
+              "UPCOM": 3,
+              "total": 23
+            },
+            "ge_250_bars": {
+              "HOSE": 15,
+              "HNX": 3,
+              "UPCOM": 2,
+              "total": 20
+            }
+          }
+        }
+      },
+      {
+        "rebalance_date": "2017-12-29",
+        "holding_year": 2018,
+        "sessions_in_dataset_up_to_rebal": 501,
+        "non_fund_with_bar": {
+          "HOSE": 302,
+          "HNX": 191,
+          "UPCOM": 394,
+          "total": 887
+        },
+        "non_fund_ge_250_bars": {
+          "HOSE": 267,
+          "HNX": 158,
+          "UPCOM": 216,
+          "total": 641
+        },
+        "by_threshold": {
+          "1b": {
+            "all": {
+              "HOSE": 135,
+              "HNX": 21,
+              "UPCOM": 30,
+              "total": 186
+            },
+            "ge_250_bars": {
+              "HOSE": 122,
+              "HNX": 19,
+              "UPCOM": 23,
+              "total": 164
+            }
+          },
+          "5b": {
+            "all": {
+              "HOSE": 69,
+              "HNX": 9,
+              "UPCOM": 13,
+              "total": 91
+            },
+            "ge_250_bars": {
+              "HOSE": 64,
+              "HNX": 9,
+              "UPCOM": 10,
+              "total": 83
+            }
+          },
+          "10b": {
+            "all": {
+              "HOSE": 52,
+              "HNX": 4,
+              "UPCOM": 4,
+              "total": 60
+            },
+            "ge_250_bars": {
+              "HOSE": 48,
+              "HNX": 4,
+              "UPCOM": 2,
+              "total": 54
+            }
+          }
+        }
+      },
+      {
+        "rebalance_date": "2018-12-28",
+        "holding_year": 2019,
+        "sessions_in_dataset_up_to_rebal": 751,
+        "non_fund_with_bar": {
+          "HOSE": 331,
+          "HNX": 172,
+          "UPCOM": 464,
+          "total": 967
+        },
+        "non_fund_ge_250_bars": {
+          "HOSE": 302,
+          "HNX": 163,
+          "UPCOM": 395,
+          "total": 860
+        },
+        "by_threshold": {
+          "1b": {
+            "all": {
+              "HOSE": 126,
+              "HNX": 18,
+              "UPCOM": 21,
+              "total": 165
+            },
+            "ge_250_bars": {
+              "HOSE": 112,
+              "HNX": 18,
+              "UPCOM": 16,
+              "total": 146
+            }
+          },
+          "5b": {
+            "all": {
+              "HOSE": 61,
+              "HNX": 6,
+              "UPCOM": 10,
+              "total": 77
+            },
+            "ge_250_bars": {
+              "HOSE": 56,
+              "HNX": 6,
+              "UPCOM": 8,
+              "total": 70
+            }
+          },
+          "10b": {
+            "all": {
+              "HOSE": 38,
+              "HNX": 2,
+              "UPCOM": 6,
+              "total": 46
+            },
+            "ge_250_bars": {
+              "HOSE": 35,
+              "HNX": 2,
+              "UPCOM": 4,
+              "total": 41
+            }
+          }
+        }
+      },
+      {
+        "rebalance_date": "2019-12-31",
+        "holding_year": 2020,
+        "sessions_in_dataset_up_to_rebal": 1001,
+        "non_fund_with_bar": {
+          "HOSE": 339,
+          "HNX": 185,
+          "UPCOM": 500,
+          "total": 1024
+        },
+        "non_fund_ge_250_bars": {
+          "HOSE": 332,
+          "HNX": 177,
+          "UPCOM": 465,
+          "total": 974
+        },
+        "by_threshold": {
+          "1b": {
+            "all": {
+              "HOSE": 123,
+              "HNX": 26,
+              "UPCOM": 24,
+              "total": 173
+            },
+            "ge_250_bars": {
+              "HOSE": 122,
+              "HNX": 26,
+              "UPCOM": 21,
+              "total": 169
+            }
+          },
+          "5b": {
+            "all": {
+              "HOSE": 55,
+              "HNX": 7,
+              "UPCOM": 6,
+              "total": 68
+            },
+            "ge_250_bars": {
+              "HOSE": 55,
+              "HNX": 7,
+              "UPCOM": 5,
+              "total": 67
+            }
+          },
+          "10b": {
+            "all": {
+              "HOSE": 32,
+              "HNX": 4,
+              "UPCOM": 3,
+              "total": 39
+            },
+            "ge_250_bars": {
+              "HOSE": 32,
+              "HNX": 4,
+              "UPCOM": 3,
+              "total": 39
+            }
+          }
+        }
+      },
+      {
+        "rebalance_date": "2020-12-31",
+        "holding_year": 2021,
+        "sessions_in_dataset_up_to_rebal": 1253,
+        "non_fund_with_bar": {
+          "HOSE": 352,
+          "HNX": 227,
+          "UPCOM": 521,
+          "total": 1100
+        },
+        "non_fund_ge_250_bars": {
+          "HOSE": 339,
+          "HNX": 211,
+          "UPCOM": 496,
+          "total": 1046
+        },
+        "by_threshold": {
+          "1b": {
+            "all": {
+              "HOSE": 217,
+              "HNX": 47,
+              "UPCOM": 58,
+              "total": 322
+            },
+            "ge_250_bars": {
+              "HOSE": 209,
+              "HNX": 44,
+              "UPCOM": 55,
+              "total": 308
+            }
+          },
+          "5b": {
+            "all": {
+              "HOSE": 141,
+              "HNX": 22,
+              "UPCOM": 23,
+              "total": 186
+            },
+            "ge_250_bars": {
+              "HOSE": 135,
+              "HNX": 21,
+              "UPCOM": 22,
+              "total": 178
+            }
+          },
+          "10b": {
+            "all": {
+              "HOSE": 105,
+              "HNX": 15,
+              "UPCOM": 17,
+              "total": 137
+            },
+            "ge_250_bars": {
+              "HOSE": 99,
+              "HNX": 14,
+              "UPCOM": 16,
+              "total": 129
+            }
+          }
+        }
+      },
+      {
+        "rebalance_date": "2021-12-31",
+        "holding_year": 2022,
+        "sessions_in_dataset_up_to_rebal": 1503,
+        "non_fund_with_bar": {
+          "HOSE": 362,
+          "HNX": 236,
+          "UPCOM": 552,
+          "total": 1150
+        },
+        "non_fund_ge_250_bars": {
+          "HOSE": 352,
+          "HNX": 224,
+          "UPCOM": 524,
+          "total": 1100
+        },
+        "by_threshold": {
+          "1b": {
+            "all": {
+              "HOSE": 258,
+              "HNX": 94,
+              "UPCOM": 127,
+              "total": 479
+            },
+            "ge_250_bars": {
+              "HOSE": 249,
+              "HNX": 89,
+              "UPCOM": 121,
+              "total": 459
+            }
+          },
+          "5b": {
+            "all": {
+              "HOSE": 199,
+              "HNX": 57,
+              "UPCOM": 64,
+              "total": 320
+            },
+            "ge_250_bars": {
+              "HOSE": 191,
+              "HNX": 55,
+              "UPCOM": 61,
+              "total": 307
+            }
+          },
+          "10b": {
+            "all": {
+              "HOSE": 162,
+              "HNX": 37,
+              "UPCOM": 46,
+              "total": 245
+            },
+            "ge_250_bars": {
+              "HOSE": 155,
+              "HNX": 35,
+              "UPCOM": 45,
+              "total": 235
+            }
+          }
+        }
+      }
+    ]
+  },
+  "V": {
+    "dataset": "V",
+    "rebalance_dates": [
+      "2022-12-30",
+      "2023-12-29",
+      "2024-12-31",
+      "2025-12-31"
+    ],
+    "union_1b_count": 455,
+    "union_5b_count": 273,
+    "by_rebalance_date": [
+      {
+        "rebalance_date": "2022-12-30",
+        "holding_year": 2023,
+        "sessions_in_dataset_up_to_rebal": 65,
+        "non_fund_with_bar": {
+          "HOSE": 366,
+          "HNX": 207,
+          "UPCOM": 562,
+          "total": 1135
+        },
+        "non_fund_ge_250_bars": {
+          "HOSE": 0,
+          "HNX": 0,
+          "UPCOM": 0,
+          "total": 0
+        },
+        "by_threshold": {
+          "1b": {
+            "all": {
+              "HOSE": 193,
+              "HNX": 51,
+              "UPCOM": 54,
+              "total": 298
+            },
+            "ge_250_bars": {
+              "HOSE": 0,
+              "HNX": 0,
+              "UPCOM": 0,
+              "total": 0
+            }
+          },
+          "5b": {
+            "all": {
+              "HOSE": 132,
+              "HNX": 22,
+              "UPCOM": 15,
+              "total": 169
+            },
+            "ge_250_bars": {
+              "HOSE": 0,
+              "HNX": 0,
+              "UPCOM": 0,
+              "total": 0
+            }
+          },
+          "10b": {
+            "all": {
+              "HOSE": 109,
+              "HNX": 14,
+              "UPCOM": 11,
+              "total": 134
+            },
+            "ge_250_bars": {
+              "HOSE": 0,
+              "HNX": 0,
+              "UPCOM": 0,
+              "total": 0
+            }
+          }
+        }
+      },
+      {
+        "rebalance_date": "2023-12-29",
+        "holding_year": 2024,
+        "sessions_in_dataset_up_to_rebal": 314,
+        "non_fund_with_bar": {
+          "HOSE": 367,
+          "HNX": 256,
+          "UPCOM": 578,
+          "total": 1201
+        },
+        "non_fund_ge_250_bars": {
+          "HOSE": 360,
+          "HNX": 178,
+          "UPCOM": 285,
+          "total": 823
+        },
+        "by_threshold": {
+          "1b": {
+            "all": {
+              "HOSE": 211,
+              "HNX": 53,
+              "UPCOM": 51,
+              "total": 315
+            },
+            "ge_250_bars": {
+              "HOSE": 210,
+              "HNX": 53,
+              "UPCOM": 47,
+              "total": 310
+            }
+          },
+          "5b": {
+            "all": {
+              "HOSE": 142,
+              "HNX": 21,
+              "UPCOM": 19,
+              "total": 182
+            },
+            "ge_250_bars": {
+              "HOSE": 142,
+              "HNX": 21,
+              "UPCOM": 19,
+              "total": 182
+            }
+          },
+          "10b": {
+            "all": {
+              "HOSE": 118,
+              "HNX": 16,
+              "UPCOM": 9,
+              "total": 143
+            },
+            "ge_250_bars": {
+              "HOSE": 118,
+              "HNX": 16,
+              "UPCOM": 9,
+              "total": 143
+            }
+          }
+        }
+      },
+      {
+        "rebalance_date": "2024-12-31",
+        "holding_year": 2025,
+        "sessions_in_dataset_up_to_rebal": 564,
+        "non_fund_with_bar": {
+          "HOSE": 358,
+          "HNX": 210,
+          "UPCOM": 295,
+          "total": 863
+        },
+        "non_fund_ge_250_bars": {
+          "HOSE": 351,
+          "HNX": 203,
+          "UPCOM": 280,
+          "total": 834
+        },
+        "by_threshold": {
+          "1b": {
+            "all": {
+              "HOSE": 219,
+              "HNX": 60,
+              "UPCOM": 50,
+              "total": 329
+            },
+            "ge_250_bars": {
+              "HOSE": 215,
+              "HNX": 60,
+              "UPCOM": 47,
+              "total": 322
+            }
+          },
+          "5b": {
+            "all": {
+              "HOSE": 155,
+              "HNX": 28,
+              "UPCOM": 23,
+              "total": 206
+            },
+            "ge_250_bars": {
+              "HOSE": 154,
+              "HNX": 28,
+              "UPCOM": 21,
+              "total": 203
+            }
+          },
+          "10b": {
+            "all": {
+              "HOSE": 128,
+              "HNX": 21,
+              "UPCOM": 14,
+              "total": 163
+            },
+            "ge_250_bars": {
+              "HOSE": 127,
+              "HNX": 21,
+              "UPCOM": 14,
+              "total": 162
+            }
+          }
+        }
+      },
+      {
+        "rebalance_date": "2025-12-31",
+        "holding_year": 2026,
+        "sessions_in_dataset_up_to_rebal": 813,
+        "non_fund_with_bar": {
+          "HOSE": 362,
+          "HNX": 193,
+          "UPCOM": 278,
+          "total": 833
+        },
+        "non_fund_ge_250_bars": {
+          "HOSE": 356,
+          "HNX": 190,
+          "UPCOM": 267,
+          "total": 813
+        },
+        "by_threshold": {
+          "1b": {
+            "all": {
+              "HOSE": 216,
+              "HNX": 53,
+              "UPCOM": 53,
+              "total": 322
+            },
+            "ge_250_bars": {
+              "HOSE": 215,
+              "HNX": 53,
+              "UPCOM": 52,
+              "total": 320
+            }
+          },
+          "5b": {
+            "all": {
+              "HOSE": 152,
+              "HNX": 17,
+              "UPCOM": 17,
+              "total": 186
+            },
+            "ge_250_bars": {
+              "HOSE": 151,
+              "HNX": 17,
+              "UPCOM": 17,
+              "total": 185
+            }
+          },
+          "10b": {
+            "all": {
+              "HOSE": 127,
+              "HNX": 12,
+              "UPCOM": 12,
+              "total": 151
+            },
+            "ge_250_bars": {
+              "HOSE": 126,
+              "HNX": 12,
+              "UPCOM": 12,
+              "total": 150
+            }
+          }
+        }
+      }
+    ]
+  },
+  "union_across_IS_and_V": {
+    "1b_count": 612,
+    "5b_count": 395,
+    "1b_only_in_IS": 157,
+    "1b_only_in_V": 77,
+    "1b_in_both": 378,
+    "5b_only_in_IS": 122,
+    "5b_only_in_V": 50,
+    "5b_in_both": 223
+  }
+}
