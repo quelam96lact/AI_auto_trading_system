@@ -1,0 +1,31 @@
+{
+  "direction": "down",
+  "total_events": 4213,
+  "unique_days": 987,
+  "by_year": {
+    "2017": 225,
+    "2018": 517,
+    "2019": 198,
+    "2020": 724,
+    "2021": 886,
+    "2022": 1663
+  },
+  "by_exchange": {
+    "HNX": 685,
+    "HOSE": 3166,
+    "UPCOM": 362
+  },
+  "exclusion_counts": {
+    "raw_direction_gap": 93455,
+    "excluded_fund": 417,
+    "excluded_non_consec": 5656,
+    "excluded_open_limit": 29218,
+    "excluded_illiquid": 52271,
+    "excluded_not_chain_start": 1394,
+    "candidates_chain_start": 4499,
+    "excluded_245_e3": 120,
+    "excluded_249_d1": 154,
+    "excluded_close_ceiling": 12,
+    "final_events": 4213
+  }
+}
