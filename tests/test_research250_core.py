@@ -369,7 +369,8 @@ def test_unlock_guard_blocks_real_is_when_locked(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    assert research250_explore.IS_UNLOCK is None
+    assert research250_explore.IS_UNLOCK == date(2026, 11, 29)
+    monkeypatch.setattr(research250_explore, "IS_UNLOCK", None)
     with pytest.raises(RuntimeError, match="Refusing full IS profit run"):
         run_exploration(
             DEFAULT_DATA_DIR,

@@ -44,7 +44,7 @@ from scripts.research250_core import (
 
 DEFAULT_DATA_DIR = Path("data/research244/is")
 DEFAULT_OUT_ROOT = Path("docs/research/dot250")
-IS_UNLOCK: date | None = None
+IS_UNLOCK: date | None = date(2026, 11, 29)  # Lead mo khoa sau buoc 2b (exrights_check.md)
 
 
 def summarize_events(
