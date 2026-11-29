@@ -95,7 +95,7 @@ def _run_in_dir(base_dir: Path, **kwargs: Any) -> tuple[dict[str, Any], str]:
 
 
 def test_trial_ledger_prior_negative_families_constant() -> None:
-    assert PRIOR_NEGATIVE_FAMILIES == 36
+    assert PRIOR_NEGATIVE_FAMILIES == 37
 
 
 def test_pbo_for_exploration_splits_and_validation(monkeypatch: pytest.MonkeyPatch) -> None:

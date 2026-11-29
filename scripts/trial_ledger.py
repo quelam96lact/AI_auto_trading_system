@@ -15,8 +15,9 @@ from scripts.overfit_core import pbo_cscv
 # - Dot 249 (intraday floor-touch reversal D1): #34 (+ dot 249 cham san roi hoi (29/11)).
 # - Dot 250 C-down (opening gap down, ATC entry): #35 (+ dot 250 gap mo cua giam (29/11)).
 # - Dot 250 C-up (opening gap up, ATC entry): #36 (+ dot 250 gap mo cua tang (29/11)).
+# - Dot 251 (high cash dividend yield, annual rotation): #37 (+ dot 251 co tuc tien cao (29/11)).
 # Older constants in research195_core.py, research227_core.py, research237_explore.py are preserved untouched.
-PRIOR_NEGATIVE_FAMILIES: int = 36
+PRIOR_NEGATIVE_FAMILIES: int = 37
 
 
 def pbo_for_exploration(matrix: np.ndarray) -> float:
