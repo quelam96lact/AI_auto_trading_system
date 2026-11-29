@@ -30,6 +30,7 @@ from scripts.research249_core import (
     load_is_data,
 )
 from scripts.research249_explore import DEFAULT_DATA_DIR, main, run_exploration
+from scripts.trial_ledger import PRIOR_NEGATIVE_FAMILIES
 
 
 def _make_weekdays(start: date, count: int) -> list[date]:
@@ -329,18 +330,19 @@ def test_evaluate_is_gates_249_n_trials_override() -> None:
 
     gate_245 = evaluate_is_gates(sims_by_h, n_boot=200, seed=BOOT_SEED_249)
     gate_36 = evaluate_is_gates_249(sims_by_h, n_boot=200, seed=BOOT_SEED_249, n_trials=36)
-    gate_37 = evaluate_is_gates_249(sims_by_h, n_boot=200, seed=BOOT_SEED_249, n_trials=37)
+    n_ledger = 3 + PRIOR_NEGATIVE_FAMILIES  # 245 suy ra tu so ho da thu
+    gate_ledger = evaluate_is_gates_249(sims_by_h, n_boot=200, seed=BOOT_SEED_249, n_trials=n_ledger)
 
-    assert gate_245["n_trials"] == 37
+    assert gate_245["n_trials"] == n_ledger
     assert gate_36["n_trials"] == 36
 
-    assert gate_37["n_trials"] == 37
-    assert gate_37["dsr"] == pytest.approx(gate_245["dsr"], rel=1e-12)
-    assert gate_37["is_pass"] == gate_245["is_pass"]
-    assert gate_37["best_h"] == gate_245["best_h"]
+    assert gate_ledger["n_trials"] == n_ledger
+    assert gate_ledger["dsr"] == pytest.approx(gate_245["dsr"], rel=1e-12)
+    assert gate_ledger["is_pass"] == gate_245["is_pass"]
+    assert gate_ledger["best_h"] == gate_245["best_h"]
 
-    assert gate_37["dsr"] < gate_36["dsr"]
-    assert gate_37["stats_by_h"] == gate_36["stats_by_h"]
-    assert gate_37["best_h"] == gate_36["best_h"]
-    assert gate_37["plateau_pass"] == gate_36["plateau_pass"]
-    assert gate_37["pbo"] == gate_36["pbo"]
+    assert gate_ledger["dsr"] < gate_36["dsr"]
+    assert gate_ledger["stats_by_h"] == gate_36["stats_by_h"]
+    assert gate_ledger["best_h"] == gate_36["best_h"]
+    assert gate_ledger["plateau_pass"] == gate_36["plateau_pass"]
+    assert gate_ledger["pbo"] == gate_36["pbo"]

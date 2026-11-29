@@ -13,8 +13,10 @@ from scripts.overfit_core import pbo_cscv
 # - Dot 240 (short-term reversal, 0 candidates): #32 (log entry 15/11/2026 in spec above).
 # - Dot 245 (ceiling-lock continuation): #33 (+ dot 245 cham tran khoa (28/11, 04466be)).
 # - Dot 249 (intraday floor-touch reversal D1): #34 (+ dot 249 cham san roi hoi (29/11)).
+# - Dot 250 C-down (opening gap down, ATC entry): #35 (+ dot 250 gap mo cua giam (29/11)).
+# - Dot 250 C-up (opening gap up, ATC entry): #36 (+ dot 250 gap mo cua tang (29/11)).
 # Older constants in research195_core.py, research227_core.py, research237_explore.py are preserved untouched.
-PRIOR_NEGATIVE_FAMILIES: int = 34
+PRIOR_NEGATIVE_FAMILIES: int = 36
 
 
 def pbo_for_exploration(matrix: np.ndarray) -> float:
