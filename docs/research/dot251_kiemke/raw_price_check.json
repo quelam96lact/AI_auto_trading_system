@@ -1,0 +1,495 @@
+{
+  "meta": {
+    "parquet_files_count": 612,
+    "total_ssi_rows_deduped": 1321024,
+    "ssi_vn_date_min": "2016-11-25",
+    "ssi_vn_date_max": "2026-11-23",
+    "r244_date_min": "2016-01-04",
+    "r244_date_max": "2026-11-13",
+    "ratio_change_tol": 0.0001,
+    "return_match_tol": 0.001
+  },
+  "coverage_at_rebalance": {
+    "IS": {
+      "dataset": "IS",
+      "by_rebalance_date": [
+        {
+          "rebalance_date": "2016-12-30",
+          "holding_year": 2017,
+          "by_threshold": {
+            "1b": {
+              "universe": 119,
+              "covered_raw_gt0": 119,
+              "coverage_rate": 1.0,
+              "missing_count": 0,
+              "missing_by_exchange": {},
+              "missing_symbols": []
+            },
+            "5b": {
+              "universe": 43,
+              "covered_raw_gt0": 43,
+              "coverage_rate": 1.0,
+              "missing_count": 0,
+              "missing_by_exchange": {},
+              "missing_symbols": []
+            }
+          }
+        },
+        {
+          "rebalance_date": "2017-12-29",
+          "holding_year": 2018,
+          "by_threshold": {
+            "1b": {
+              "universe": 186,
+              "covered_raw_gt0": 186,
+              "coverage_rate": 1.0,
+              "missing_count": 0,
+              "missing_by_exchange": {},
+              "missing_symbols": []
+            },
+            "5b": {
+              "universe": 91,
+              "covered_raw_gt0": 91,
+              "coverage_rate": 1.0,
+              "missing_count": 0,
+              "missing_by_exchange": {},
+              "missing_symbols": []
+            }
+          }
+        },
+        {
+          "rebalance_date": "2018-12-28",
+          "holding_year": 2019,
+          "by_threshold": {
+            "1b": {
+              "universe": 165,
+              "covered_raw_gt0": 165,
+              "coverage_rate": 1.0,
+              "missing_count": 0,
+              "missing_by_exchange": {},
+              "missing_symbols": []
+            },
+            "5b": {
+              "universe": 77,
+              "covered_raw_gt0": 77,
+              "coverage_rate": 1.0,
+              "missing_count": 0,
+              "missing_by_exchange": {},
+              "missing_symbols": []
+            }
+          }
+        },
+        {
+          "rebalance_date": "2019-12-31",
+          "holding_year": 2020,
+          "by_threshold": {
+            "1b": {
+              "universe": 173,
+              "covered_raw_gt0": 173,
+              "coverage_rate": 1.0,
+              "missing_count": 0,
+              "missing_by_exchange": {},
+              "missing_symbols": []
+            },
+            "5b": {
+              "universe": 68,
+              "covered_raw_gt0": 68,
+              "coverage_rate": 1.0,
+              "missing_count": 0,
+              "missing_by_exchange": {},
+              "missing_symbols": []
+            }
+          }
+        },
+        {
+          "rebalance_date": "2020-12-31",
+          "holding_year": 2021,
+          "by_threshold": {
+            "1b": {
+              "universe": 322,
+              "covered_raw_gt0": 322,
+              "coverage_rate": 1.0,
+              "missing_count": 0,
+              "missing_by_exchange": {},
+              "missing_symbols": []
+            },
+            "5b": {
+              "universe": 186,
+              "covered_raw_gt0": 186,
+              "coverage_rate": 1.0,
+              "missing_count": 0,
+              "missing_by_exchange": {},
+              "missing_symbols": []
+            }
+          }
+        },
+        {
+          "rebalance_date": "2021-12-31",
+          "holding_year": 2022,
+          "by_threshold": {
+            "1b": {
+              "universe": 479,
+              "covered_raw_gt0": 479,
+              "coverage_rate": 1.0,
+              "missing_count": 0,
+              "missing_by_exchange": {},
+              "missing_symbols": []
+            },
+            "5b": {
+              "universe": 320,
+              "covered_raw_gt0": 320,
+              "coverage_rate": 1.0,
+              "missing_count": 0,
+              "missing_by_exchange": {},
+              "missing_symbols": []
+            }
+          }
+        }
+      ]
+    },
+    "V": {
+      "dataset": "V",
+      "by_rebalance_date": [
+        {
+          "rebalance_date": "2022-12-30",
+          "holding_year": 2023,
+          "by_threshold": {
+            "1b": {
+              "universe": 298,
+              "covered_raw_gt0": 298,
+              "coverage_rate": 1.0,
+              "missing_count": 0,
+              "missing_by_exchange": {},
+              "missing_symbols": []
+            },
+            "5b": {
+              "universe": 169,
+              "covered_raw_gt0": 169,
+              "coverage_rate": 1.0,
+              "missing_count": 0,
+              "missing_by_exchange": {},
+              "missing_symbols": []
+            }
+          }
+        },
+        {
+          "rebalance_date": "2023-12-29",
+          "holding_year": 2024,
+          "by_threshold": {
+            "1b": {
+              "universe": 315,
+              "covered_raw_gt0": 315,
+              "coverage_rate": 1.0,
+              "missing_count": 0,
+              "missing_by_exchange": {},
+              "missing_symbols": []
+            },
+            "5b": {
+              "universe": 182,
+              "covered_raw_gt0": 182,
+              "coverage_rate": 1.0,
+              "missing_count": 0,
+              "missing_by_exchange": {},
+              "missing_symbols": []
+            }
+          }
+        },
+        {
+          "rebalance_date": "2024-12-31",
+          "holding_year": 2025,
+          "by_threshold": {
+            "1b": {
+              "universe": 329,
+              "covered_raw_gt0": 329,
+              "coverage_rate": 1.0,
+              "missing_count": 0,
+              "missing_by_exchange": {},
+              "missing_symbols": []
+            },
+            "5b": {
+              "universe": 206,
+              "covered_raw_gt0": 206,
+              "coverage_rate": 1.0,
+              "missing_count": 0,
+              "missing_by_exchange": {},
+              "missing_symbols": []
+            }
+          }
+        },
+        {
+          "rebalance_date": "2025-12-31",
+          "holding_year": 2026,
+          "by_threshold": {
+            "1b": {
+              "universe": 322,
+              "covered_raw_gt0": 322,
+              "coverage_rate": 1.0,
+              "missing_count": 0,
+              "missing_by_exchange": {},
+              "missing_symbols": []
+            },
+            "5b": {
+              "universe": 186,
+              "covered_raw_gt0": 186,
+              "coverage_rate": 1.0,
+              "missing_count": 0,
+              "missing_by_exchange": {},
+              "missing_symbols": []
+            }
+          }
+        }
+      ]
+    },
+    "missing_union_1b": {
+      "count": 0,
+      "by_exchange": {},
+      "symbols": []
+    },
+    "missing_union_5b": {
+      "count": 0,
+      "by_exchange": {},
+      "symbols": []
+    }
+  },
+  "date_alignment": {
+    "non_event_consecutive_ssi_pairs": 1267645,
+    "results": {
+      "exact_vn": {
+        "compared_pairs": 1262376,
+        "matched_pairs_lt_1e3": 1261842,
+        "match_rate": 0.999577
+      },
+      "sess_minus_1": {
+        "compared_pairs": 1235822,
+        "matched_pairs_lt_1e3": 160186,
+        "match_rate": 0.129619
+      },
+      "sess_plus_1": {
+        "compared_pairs": 1235461,
+        "matched_pairs_lt_1e3": 160370,
+        "match_rate": 0.129806
+      },
+      "cal_minus_1": {
+        "compared_pairs": 717378,
+        "matched_pairs_lt_1e3": 94992,
+        "match_rate": 0.132416
+      },
+      "cal_plus_1": {
+        "compared_pairs": 717619,
+        "matched_pairs_lt_1e3": 95138,
+        "match_rate": 0.132575
+      },
+      "raw_utc_no_shift": {
+        "compared_pairs": 717410,
+        "matched_pairs_lt_1e3": 95017,
+        "match_rate": 0.132444
+      }
+    }
+  },
+  "session_diff_by_year": {
+    "market_level": {
+      "2016": {
+        "r244_sessions": 251,
+        "ssi_dates": 26,
+        "r244_only_count": 225,
+        "r244_only_dates_if_le15": null,
+        "ssi_only_count": 0,
+        "ssi_only_within_r244_span": 0,
+        "ssi_only_after_r244_end": 0,
+        "ssi_only_dates_if_le15": []
+      },
+      "2017": {
+        "r244_sessions": 250,
+        "ssi_dates": 250,
+        "r244_only_count": 0,
+        "r244_only_dates_if_le15": [],
+        "ssi_only_count": 0,
+        "ssi_only_within_r244_span": 0,
+        "ssi_only_after_r244_end": 0,
+        "ssi_only_dates_if_le15": []
+      },
+      "2018": {
+        "r244_sessions": 250,
+        "ssi_dates": 250,
+        "r244_only_count": 0,
+        "r244_only_dates_if_le15": [],
+        "ssi_only_count": 0,
+        "ssi_only_within_r244_span": 0,
+        "ssi_only_after_r244_end": 0,
+        "ssi_only_dates_if_le15": []
+      },
+      "2019": {
+        "r244_sessions": 250,
+        "ssi_dates": 250,
+        "r244_only_count": 0,
+        "r244_only_dates_if_le15": [],
+        "ssi_only_count": 0,
+        "ssi_only_within_r244_span": 0,
+        "ssi_only_after_r244_end": 0,
+        "ssi_only_dates_if_le15": []
+      },
+      "2020": {
+        "r244_sessions": 252,
+        "ssi_dates": 252,
+        "r244_only_count": 0,
+        "r244_only_dates_if_le15": [],
+        "ssi_only_count": 0,
+        "ssi_only_within_r244_span": 0,
+        "ssi_only_after_r244_end": 0,
+        "ssi_only_dates_if_le15": []
+      },
+      "2021": {
+        "r244_sessions": 250,
+        "ssi_dates": 250,
+        "r244_only_count": 0,
+        "r244_only_dates_if_le15": [],
+        "ssi_only_count": 0,
+        "ssi_only_within_r244_span": 0,
+        "ssi_only_after_r244_end": 0,
+        "ssi_only_dates_if_le15": []
+      },
+      "2022": {
+        "r244_sessions": 249,
+        "ssi_dates": 249,
+        "r244_only_count": 0,
+        "r244_only_dates_if_le15": [],
+        "ssi_only_count": 0,
+        "ssi_only_within_r244_span": 0,
+        "ssi_only_after_r244_end": 0,
+        "ssi_only_dates_if_le15": []
+      },
+      "2023": {
+        "r244_sessions": 249,
+        "ssi_dates": 249,
+        "r244_only_count": 0,
+        "r244_only_dates_if_le15": [],
+        "ssi_only_count": 0,
+        "ssi_only_within_r244_span": 0,
+        "ssi_only_after_r244_end": 0,
+        "ssi_only_dates_if_le15": []
+      },
+      "2024": {
+        "r244_sessions": 250,
+        "ssi_dates": 250,
+        "r244_only_count": 0,
+        "r244_only_dates_if_le15": [],
+        "ssi_only_count": 0,
+        "ssi_only_within_r244_span": 0,
+        "ssi_only_after_r244_end": 0,
+        "ssi_only_dates_if_le15": []
+      },
+      "2025": {
+        "r244_sessions": 249,
+        "ssi_dates": 249,
+        "r244_only_count": 0,
+        "r244_only_dates_if_le15": [],
+        "ssi_only_count": 0,
+        "ssi_only_within_r244_span": 0,
+        "ssi_only_after_r244_end": 0,
+        "ssi_only_dates_if_le15": []
+      },
+      "2026": {
+        "r244_sessions": 214,
+        "ssi_dates": 220,
+        "r244_only_count": 0,
+        "r244_only_dates_if_le15": [],
+        "ssi_only_count": 6,
+        "ssi_only_within_r244_span": 0,
+        "ssi_only_after_r244_end": 6,
+        "ssi_only_dates_if_le15": [
+          "2026-11-16",
+          "2026-11-17",
+          "2026-11-18",
+          "2026-11-19",
+          "2026-11-20",
+          "2026-11-23"
+        ]
+      }
+    },
+    "symbol_session_level_612_syms": {
+      "2016": {
+        "both": 9468,
+        "r244_only": 81036,
+        "ssi_only": 26,
+        "ssi_only_within_r244_span": 26,
+        "ssi_only_after_r244_end": 0
+      },
+      "2017": {
+        "both": 105683,
+        "r244_only": 666,
+        "ssi_only": 324,
+        "ssi_only_within_r244_span": 324,
+        "ssi_only_after_r244_end": 0
+      },
+      "2018": {
+        "both": 119536,
+        "r244_only": 161,
+        "ssi_only": 509,
+        "ssi_only_within_r244_span": 509,
+        "ssi_only_after_r244_end": 0
+      },
+      "2019": {
+        "both": 128091,
+        "r244_only": 53,
+        "ssi_only": 262,
+        "ssi_only_within_r244_span": 262,
+        "ssi_only_after_r244_end": 0
+      },
+      "2020": {
+        "both": 133813,
+        "r244_only": 31,
+        "ssi_only": 600,
+        "ssi_only_within_r244_span": 600,
+        "ssi_only_after_r244_end": 0
+      },
+      "2021": {
+        "both": 142063,
+        "r244_only": 13,
+        "ssi_only": 2,
+        "ssi_only_within_r244_span": 2,
+        "ssi_only_after_r244_end": 0
+      },
+      "2022": {
+        "both": 144955,
+        "r244_only": 44,
+        "ssi_only": 78,
+        "ssi_only_within_r244_span": 78,
+        "ssi_only_after_r244_end": 0
+      },
+      "2023": {
+        "both": 142763,
+        "r244_only": 37,
+        "ssi_only": 14,
+        "ssi_only_within_r244_span": 14,
+        "ssi_only_after_r244_end": 0
+      },
+      "2024": {
+        "both": 138951,
+        "r244_only": 27,
+        "ssi_only": 53,
+        "ssi_only_within_r244_span": 53,
+        "ssi_only_after_r244_end": 0
+      },
+      "2025": {
+        "both": 136346,
+        "r244_only": 1,
+        "ssi_only": 61,
+        "ssi_only_within_r244_span": 61,
+        "ssi_only_after_r244_end": 0
+      },
+      "2026": {
+        "both": 114221,
+        "r244_only": 7,
+        "ssi_only": 3205,
+        "ssi_only_within_r244_span": 51,
+        "ssi_only_after_r244_end": 3154
+      }
+    }
+  },
+  "data_quality": {
+    "symbols_with_null_close_price": 0,
+    "symbols_with_close_price_le_0": 33,
+    "total_rows_close_price_le_0": 66,
+    "symbols_with_duplicate_vn_date": 1
+  }
+}

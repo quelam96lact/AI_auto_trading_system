@@ -1,0 +1,985 @@
+{
+  "coverage": {
+    "IS": {
+      "dataset": "IS",
+      "by_rebalance_date": [
+        {
+          "rebalance_date": "2016-12-30",
+          "holding_year": 2017,
+          "by_threshold": {
+            "1b": {
+              "universe": 119,
+              "has_cash_div_1y": 59,
+              "rate_1y": 0.495798,
+              "has_cash_div_3y_rolling": 0,
+              "rate_3y_rolling": 0.0,
+              "has_cash_div_3y_calendar": 0,
+              "rate_3y_calendar": 0.0,
+              "by_exchange": {
+                "HOSE": {
+                  "universe": 81,
+                  "has_cash_div_1y": 47,
+                  "rate_1y": 0.580247,
+                  "has_cash_div_3y_rolling": 0,
+                  "rate_3y_rolling": 0.0,
+                  "has_cash_div_3y_calendar": 0,
+                  "rate_3y_calendar": 0.0
+                },
+                "HNX": {
+                  "universe": 15,
+                  "has_cash_div_1y": 7,
+                  "rate_1y": 0.466667,
+                  "has_cash_div_3y_rolling": 0,
+                  "rate_3y_rolling": 0.0,
+                  "has_cash_div_3y_calendar": 0,
+                  "rate_3y_calendar": 0.0
+                },
+                "UPCOM": {
+                  "universe": 23,
+                  "has_cash_div_1y": 5,
+                  "rate_1y": 0.217391,
+                  "has_cash_div_3y_rolling": 0,
+                  "rate_3y_rolling": 0.0,
+                  "has_cash_div_3y_calendar": 0,
+                  "rate_3y_calendar": 0.0
+                }
+              }
+            },
+            "5b": {
+              "universe": 43,
+              "has_cash_div_1y": 19,
+              "rate_1y": 0.44186,
+              "has_cash_div_3y_rolling": 0,
+              "rate_3y_rolling": 0.0,
+              "has_cash_div_3y_calendar": 0,
+              "rate_3y_calendar": 0.0,
+              "by_exchange": {
+                "HOSE": {
+                  "universe": 31,
+                  "has_cash_div_1y": 14,
+                  "rate_1y": 0.451613,
+                  "has_cash_div_3y_rolling": 0,
+                  "rate_3y_rolling": 0.0,
+                  "has_cash_div_3y_calendar": 0,
+                  "rate_3y_calendar": 0.0
+                },
+                "HNX": {
+                  "universe": 7,
+                  "has_cash_div_1y": 4,
+                  "rate_1y": 0.571429,
+                  "has_cash_div_3y_rolling": 0,
+                  "rate_3y_rolling": 0.0,
+                  "has_cash_div_3y_calendar": 0,
+                  "rate_3y_calendar": 0.0
+                },
+                "UPCOM": {
+                  "universe": 5,
+                  "has_cash_div_1y": 1,
+                  "rate_1y": 0.2,
+                  "has_cash_div_3y_rolling": 0,
+                  "rate_3y_rolling": 0.0,
+                  "has_cash_div_3y_calendar": 0,
+                  "rate_3y_calendar": 0.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "rebalance_date": "2017-12-29",
+          "holding_year": 2018,
+          "by_threshold": {
+            "1b": {
+              "universe": 186,
+              "has_cash_div_1y": 102,
+              "rate_1y": 0.548387,
+              "has_cash_div_3y_rolling": 0,
+              "rate_3y_rolling": 0.0,
+              "has_cash_div_3y_calendar": 0,
+              "rate_3y_calendar": 0.0,
+              "by_exchange": {
+                "HOSE": {
+                  "universe": 135,
+                  "has_cash_div_1y": 80,
+                  "rate_1y": 0.592593,
+                  "has_cash_div_3y_rolling": 0,
+                  "rate_3y_rolling": 0.0,
+                  "has_cash_div_3y_calendar": 0,
+                  "rate_3y_calendar": 0.0
+                },
+                "HNX": {
+                  "universe": 21,
+                  "has_cash_div_1y": 12,
+                  "rate_1y": 0.571429,
+                  "has_cash_div_3y_rolling": 0,
+                  "rate_3y_rolling": 0.0,
+                  "has_cash_div_3y_calendar": 0,
+                  "rate_3y_calendar": 0.0
+                },
+                "UPCOM": {
+                  "universe": 30,
+                  "has_cash_div_1y": 10,
+                  "rate_1y": 0.333333,
+                  "has_cash_div_3y_rolling": 0,
+                  "rate_3y_rolling": 0.0,
+                  "has_cash_div_3y_calendar": 0,
+                  "rate_3y_calendar": 0.0
+                }
+              }
+            },
+            "5b": {
+              "universe": 91,
+              "has_cash_div_1y": 54,
+              "rate_1y": 0.593407,
+              "has_cash_div_3y_rolling": 0,
+              "rate_3y_rolling": 0.0,
+              "has_cash_div_3y_calendar": 0,
+              "rate_3y_calendar": 0.0,
+              "by_exchange": {
+                "HOSE": {
+                  "universe": 69,
+                  "has_cash_div_1y": 44,
+                  "rate_1y": 0.637681,
+                  "has_cash_div_3y_rolling": 0,
+                  "rate_3y_rolling": 0.0,
+                  "has_cash_div_3y_calendar": 0,
+                  "rate_3y_calendar": 0.0
+                },
+                "HNX": {
+                  "universe": 9,
+                  "has_cash_div_1y": 5,
+                  "rate_1y": 0.555556,
+                  "has_cash_div_3y_rolling": 0,
+                  "rate_3y_rolling": 0.0,
+                  "has_cash_div_3y_calendar": 0,
+                  "rate_3y_calendar": 0.0
+                },
+                "UPCOM": {
+                  "universe": 13,
+                  "has_cash_div_1y": 5,
+                  "rate_1y": 0.384615,
+                  "has_cash_div_3y_rolling": 0,
+                  "rate_3y_rolling": 0.0,
+                  "has_cash_div_3y_calendar": 0,
+                  "rate_3y_calendar": 0.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "rebalance_date": "2018-12-28",
+          "holding_year": 2019,
+          "by_threshold": {
+            "1b": {
+              "universe": 165,
+              "has_cash_div_1y": 90,
+              "rate_1y": 0.545455,
+              "has_cash_div_3y_rolling": 50,
+              "rate_3y_rolling": 0.30303,
+              "has_cash_div_3y_calendar": 50,
+              "rate_3y_calendar": 0.30303,
+              "by_exchange": {
+                "HOSE": {
+                  "universe": 126,
+                  "has_cash_div_1y": 75,
+                  "rate_1y": 0.595238,
+                  "has_cash_div_3y_rolling": 41,
+                  "rate_3y_rolling": 0.325397,
+                  "has_cash_div_3y_calendar": 41,
+                  "rate_3y_calendar": 0.325397
+                },
+                "HNX": {
+                  "universe": 18,
+                  "has_cash_div_1y": 8,
+                  "rate_1y": 0.444444,
+                  "has_cash_div_3y_rolling": 7,
+                  "rate_3y_rolling": 0.388889,
+                  "has_cash_div_3y_calendar": 7,
+                  "rate_3y_calendar": 0.388889
+                },
+                "UPCOM": {
+                  "universe": 21,
+                  "has_cash_div_1y": 7,
+                  "rate_1y": 0.333333,
+                  "has_cash_div_3y_rolling": 2,
+                  "rate_3y_rolling": 0.095238,
+                  "has_cash_div_3y_calendar": 2,
+                  "rate_3y_calendar": 0.095238
+                }
+              }
+            },
+            "5b": {
+              "universe": 77,
+              "has_cash_div_1y": 42,
+              "rate_1y": 0.545455,
+              "has_cash_div_3y_rolling": 25,
+              "rate_3y_rolling": 0.324675,
+              "has_cash_div_3y_calendar": 25,
+              "rate_3y_calendar": 0.324675,
+              "by_exchange": {
+                "HOSE": {
+                  "universe": 61,
+                  "has_cash_div_1y": 34,
+                  "rate_1y": 0.557377,
+                  "has_cash_div_3y_rolling": 20,
+                  "rate_3y_rolling": 0.327869,
+                  "has_cash_div_3y_calendar": 20,
+                  "rate_3y_calendar": 0.327869
+                },
+                "HNX": {
+                  "universe": 6,
+                  "has_cash_div_1y": 4,
+                  "rate_1y": 0.666667,
+                  "has_cash_div_3y_rolling": 4,
+                  "rate_3y_rolling": 0.666667,
+                  "has_cash_div_3y_calendar": 4,
+                  "rate_3y_calendar": 0.666667
+                },
+                "UPCOM": {
+                  "universe": 10,
+                  "has_cash_div_1y": 4,
+                  "rate_1y": 0.4,
+                  "has_cash_div_3y_rolling": 1,
+                  "rate_3y_rolling": 0.1,
+                  "has_cash_div_3y_calendar": 1,
+                  "rate_3y_calendar": 0.1
+                }
+              }
+            }
+          }
+        },
+        {
+          "rebalance_date": "2019-12-31",
+          "holding_year": 2020,
+          "by_threshold": {
+            "1b": {
+              "universe": 173,
+              "has_cash_div_1y": 94,
+              "rate_1y": 0.543353,
+              "has_cash_div_3y_rolling": 62,
+              "rate_3y_rolling": 0.358382,
+              "has_cash_div_3y_calendar": 62,
+              "rate_3y_calendar": 0.358382,
+              "by_exchange": {
+                "HOSE": {
+                  "universe": 123,
+                  "has_cash_div_1y": 74,
+                  "rate_1y": 0.601626,
+                  "has_cash_div_3y_rolling": 49,
+                  "rate_3y_rolling": 0.398374,
+                  "has_cash_div_3y_calendar": 49,
+                  "rate_3y_calendar": 0.398374
+                },
+                "HNX": {
+                  "universe": 26,
+                  "has_cash_div_1y": 15,
+                  "rate_1y": 0.576923,
+                  "has_cash_div_3y_rolling": 11,
+                  "rate_3y_rolling": 0.423077,
+                  "has_cash_div_3y_calendar": 11,
+                  "rate_3y_calendar": 0.423077
+                },
+                "UPCOM": {
+                  "universe": 24,
+                  "has_cash_div_1y": 5,
+                  "rate_1y": 0.208333,
+                  "has_cash_div_3y_rolling": 2,
+                  "rate_3y_rolling": 0.083333,
+                  "has_cash_div_3y_calendar": 2,
+                  "rate_3y_calendar": 0.083333
+                }
+              }
+            },
+            "5b": {
+              "universe": 68,
+              "has_cash_div_1y": 31,
+              "rate_1y": 0.455882,
+              "has_cash_div_3y_rolling": 19,
+              "rate_3y_rolling": 0.279412,
+              "has_cash_div_3y_calendar": 19,
+              "rate_3y_calendar": 0.279412,
+              "by_exchange": {
+                "HOSE": {
+                  "universe": 55,
+                  "has_cash_div_1y": 26,
+                  "rate_1y": 0.472727,
+                  "has_cash_div_3y_rolling": 16,
+                  "rate_3y_rolling": 0.290909,
+                  "has_cash_div_3y_calendar": 16,
+                  "rate_3y_calendar": 0.290909
+                },
+                "HNX": {
+                  "universe": 7,
+                  "has_cash_div_1y": 4,
+                  "rate_1y": 0.571429,
+                  "has_cash_div_3y_rolling": 3,
+                  "rate_3y_rolling": 0.428571,
+                  "has_cash_div_3y_calendar": 3,
+                  "rate_3y_calendar": 0.428571
+                },
+                "UPCOM": {
+                  "universe": 6,
+                  "has_cash_div_1y": 1,
+                  "rate_1y": 0.166667,
+                  "has_cash_div_3y_rolling": 0,
+                  "rate_3y_rolling": 0.0,
+                  "has_cash_div_3y_calendar": 0,
+                  "rate_3y_calendar": 0.0
+                }
+              }
+            }
+          }
+        },
+        {
+          "rebalance_date": "2020-12-31",
+          "holding_year": 2021,
+          "by_threshold": {
+            "1b": {
+              "universe": 322,
+              "has_cash_div_1y": 164,
+              "rate_1y": 0.509317,
+              "has_cash_div_3y_rolling": 113,
+              "rate_3y_rolling": 0.350932,
+              "has_cash_div_3y_calendar": 113,
+              "rate_3y_calendar": 0.350932,
+              "by_exchange": {
+                "HOSE": {
+                  "universe": 217,
+                  "has_cash_div_1y": 119,
+                  "rate_1y": 0.548387,
+                  "has_cash_div_3y_rolling": 87,
+                  "rate_3y_rolling": 0.400922,
+                  "has_cash_div_3y_calendar": 87,
+                  "rate_3y_calendar": 0.400922
+                },
+                "HNX": {
+                  "universe": 47,
+                  "has_cash_div_1y": 26,
+                  "rate_1y": 0.553191,
+                  "has_cash_div_3y_rolling": 14,
+                  "rate_3y_rolling": 0.297872,
+                  "has_cash_div_3y_calendar": 14,
+                  "rate_3y_calendar": 0.297872
+                },
+                "UPCOM": {
+                  "universe": 58,
+                  "has_cash_div_1y": 19,
+                  "rate_1y": 0.327586,
+                  "has_cash_div_3y_rolling": 12,
+                  "rate_3y_rolling": 0.206897,
+                  "has_cash_div_3y_calendar": 12,
+                  "rate_3y_calendar": 0.206897
+                }
+              }
+            },
+            "5b": {
+              "universe": 186,
+              "has_cash_div_1y": 87,
+              "rate_1y": 0.467742,
+              "has_cash_div_3y_rolling": 62,
+              "rate_3y_rolling": 0.333333,
+              "has_cash_div_3y_calendar": 62,
+              "rate_3y_calendar": 0.333333,
+              "by_exchange": {
+                "HOSE": {
+                  "universe": 141,
+                  "has_cash_div_1y": 72,
+                  "rate_1y": 0.510638,
+                  "has_cash_div_3y_rolling": 54,
+                  "rate_3y_rolling": 0.382979,
+                  "has_cash_div_3y_calendar": 54,
+                  "rate_3y_calendar": 0.382979
+                },
+                "HNX": {
+                  "universe": 22,
+                  "has_cash_div_1y": 9,
+                  "rate_1y": 0.409091,
+                  "has_cash_div_3y_rolling": 5,
+                  "rate_3y_rolling": 0.227273,
+                  "has_cash_div_3y_calendar": 5,
+                  "rate_3y_calendar": 0.227273
+                },
+                "UPCOM": {
+                  "universe": 23,
+                  "has_cash_div_1y": 6,
+                  "rate_1y": 0.26087,
+                  "has_cash_div_3y_rolling": 3,
+                  "rate_3y_rolling": 0.130435,
+                  "has_cash_div_3y_calendar": 3,
+                  "rate_3y_calendar": 0.130435
+                }
+              }
+            }
+          }
+        },
+        {
+          "rebalance_date": "2021-12-31",
+          "holding_year": 2022,
+          "by_threshold": {
+            "1b": {
+              "universe": 479,
+              "has_cash_div_1y": 199,
+              "rate_1y": 0.415449,
+              "has_cash_div_3y_rolling": 134,
+              "rate_3y_rolling": 0.279749,
+              "has_cash_div_3y_calendar": 134,
+              "rate_3y_calendar": 0.279749,
+              "by_exchange": {
+                "HOSE": {
+                  "universe": 258,
+                  "has_cash_div_1y": 131,
+                  "rate_1y": 0.507752,
+                  "has_cash_div_3y_rolling": 92,
+                  "rate_3y_rolling": 0.356589,
+                  "has_cash_div_3y_calendar": 92,
+                  "rate_3y_calendar": 0.356589
+                },
+                "HNX": {
+                  "universe": 94,
+                  "has_cash_div_1y": 39,
+                  "rate_1y": 0.414894,
+                  "has_cash_div_3y_rolling": 24,
+                  "rate_3y_rolling": 0.255319,
+                  "has_cash_div_3y_calendar": 24,
+                  "rate_3y_calendar": 0.255319
+                },
+                "UPCOM": {
+                  "universe": 127,
+                  "has_cash_div_1y": 29,
+                  "rate_1y": 0.228346,
+                  "has_cash_div_3y_rolling": 18,
+                  "rate_3y_rolling": 0.141732,
+                  "has_cash_div_3y_calendar": 18,
+                  "rate_3y_calendar": 0.141732
+                }
+              }
+            },
+            "5b": {
+              "universe": 320,
+              "has_cash_div_1y": 129,
+              "rate_1y": 0.403125,
+              "has_cash_div_3y_rolling": 78,
+              "rate_3y_rolling": 0.24375,
+              "has_cash_div_3y_calendar": 78,
+              "rate_3y_calendar": 0.24375,
+              "by_exchange": {
+                "HOSE": {
+                  "universe": 199,
+                  "has_cash_div_1y": 92,
+                  "rate_1y": 0.462312,
+                  "has_cash_div_3y_rolling": 62,
+                  "rate_3y_rolling": 0.311558,
+                  "has_cash_div_3y_calendar": 62,
+                  "rate_3y_calendar": 0.311558
+                },
+                "HNX": {
+                  "universe": 57,
+                  "has_cash_div_1y": 23,
+                  "rate_1y": 0.403509,
+                  "has_cash_div_3y_rolling": 10,
+                  "rate_3y_rolling": 0.175439,
+                  "has_cash_div_3y_calendar": 10,
+                  "rate_3y_calendar": 0.175439
+                },
+                "UPCOM": {
+                  "universe": 64,
+                  "has_cash_div_1y": 14,
+                  "rate_1y": 0.21875,
+                  "has_cash_div_3y_rolling": 6,
+                  "rate_3y_rolling": 0.09375,
+                  "has_cash_div_3y_calendar": 6,
+                  "rate_3y_calendar": 0.09375
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "V": {
+      "dataset": "V",
+      "by_rebalance_date": [
+        {
+          "rebalance_date": "2022-12-30",
+          "holding_year": 2023,
+          "by_threshold": {
+            "1b": {
+              "universe": 298,
+              "has_cash_div_1y": 119,
+              "rate_1y": 0.399329,
+              "has_cash_div_3y_rolling": 85,
+              "rate_3y_rolling": 0.285235,
+              "has_cash_div_3y_calendar": 85,
+              "rate_3y_calendar": 0.285235,
+              "by_exchange": {
+                "HOSE": {
+                  "universe": 193,
+                  "has_cash_div_1y": 85,
+                  "rate_1y": 0.440415,
+                  "has_cash_div_3y_rolling": 61,
+                  "rate_3y_rolling": 0.316062,
+                  "has_cash_div_3y_calendar": 61,
+                  "rate_3y_calendar": 0.316062
+                },
+                "HNX": {
+                  "universe": 51,
+                  "has_cash_div_1y": 17,
+                  "rate_1y": 0.333333,
+                  "has_cash_div_3y_rolling": 14,
+                  "rate_3y_rolling": 0.27451,
+                  "has_cash_div_3y_calendar": 14,
+                  "rate_3y_calendar": 0.27451
+                },
+                "UPCOM": {
+                  "universe": 54,
+                  "has_cash_div_1y": 17,
+                  "rate_1y": 0.314815,
+                  "has_cash_div_3y_rolling": 10,
+                  "rate_3y_rolling": 0.185185,
+                  "has_cash_div_3y_calendar": 10,
+                  "rate_3y_calendar": 0.185185
+                }
+              }
+            },
+            "5b": {
+              "universe": 169,
+              "has_cash_div_1y": 65,
+              "rate_1y": 0.384615,
+              "has_cash_div_3y_rolling": 48,
+              "rate_3y_rolling": 0.284024,
+              "has_cash_div_3y_calendar": 48,
+              "rate_3y_calendar": 0.284024,
+              "by_exchange": {
+                "HOSE": {
+                  "universe": 132,
+                  "has_cash_div_1y": 54,
+                  "rate_1y": 0.409091,
+                  "has_cash_div_3y_rolling": 39,
+                  "rate_3y_rolling": 0.295455,
+                  "has_cash_div_3y_calendar": 39,
+                  "rate_3y_calendar": 0.295455
+                },
+                "HNX": {
+                  "universe": 22,
+                  "has_cash_div_1y": 7,
+                  "rate_1y": 0.318182,
+                  "has_cash_div_3y_rolling": 7,
+                  "rate_3y_rolling": 0.318182,
+                  "has_cash_div_3y_calendar": 7,
+                  "rate_3y_calendar": 0.318182
+                },
+                "UPCOM": {
+                  "universe": 15,
+                  "has_cash_div_1y": 4,
+                  "rate_1y": 0.266667,
+                  "has_cash_div_3y_rolling": 2,
+                  "rate_3y_rolling": 0.133333,
+                  "has_cash_div_3y_calendar": 2,
+                  "rate_3y_calendar": 0.133333
+                }
+              }
+            }
+          }
+        },
+        {
+          "rebalance_date": "2023-12-29",
+          "holding_year": 2024,
+          "by_threshold": {
+            "1b": {
+              "universe": 315,
+              "has_cash_div_1y": 122,
+              "rate_1y": 0.387302,
+              "has_cash_div_3y_rolling": 78,
+              "rate_3y_rolling": 0.247619,
+              "has_cash_div_3y_calendar": 77,
+              "rate_3y_calendar": 0.244444,
+              "by_exchange": {
+                "HOSE": {
+                  "universe": 211,
+                  "has_cash_div_1y": 92,
+                  "rate_1y": 0.436019,
+                  "has_cash_div_3y_rolling": 60,
+                  "rate_3y_rolling": 0.28436,
+                  "has_cash_div_3y_calendar": 59,
+                  "rate_3y_calendar": 0.279621
+                },
+                "HNX": {
+                  "universe": 53,
+                  "has_cash_div_1y": 15,
+                  "rate_1y": 0.283019,
+                  "has_cash_div_3y_rolling": 12,
+                  "rate_3y_rolling": 0.226415,
+                  "has_cash_div_3y_calendar": 12,
+                  "rate_3y_calendar": 0.226415
+                },
+                "UPCOM": {
+                  "universe": 51,
+                  "has_cash_div_1y": 15,
+                  "rate_1y": 0.294118,
+                  "has_cash_div_3y_rolling": 6,
+                  "rate_3y_rolling": 0.117647,
+                  "has_cash_div_3y_calendar": 6,
+                  "rate_3y_calendar": 0.117647
+                }
+              }
+            },
+            "5b": {
+              "universe": 182,
+              "has_cash_div_1y": 69,
+              "rate_1y": 0.379121,
+              "has_cash_div_3y_rolling": 45,
+              "rate_3y_rolling": 0.247253,
+              "has_cash_div_3y_calendar": 45,
+              "rate_3y_calendar": 0.247253,
+              "by_exchange": {
+                "HOSE": {
+                  "universe": 142,
+                  "has_cash_div_1y": 59,
+                  "rate_1y": 0.415493,
+                  "has_cash_div_3y_rolling": 37,
+                  "rate_3y_rolling": 0.260563,
+                  "has_cash_div_3y_calendar": 37,
+                  "rate_3y_calendar": 0.260563
+                },
+                "HNX": {
+                  "universe": 21,
+                  "has_cash_div_1y": 7,
+                  "rate_1y": 0.333333,
+                  "has_cash_div_3y_rolling": 6,
+                  "rate_3y_rolling": 0.285714,
+                  "has_cash_div_3y_calendar": 6,
+                  "rate_3y_calendar": 0.285714
+                },
+                "UPCOM": {
+                  "universe": 19,
+                  "has_cash_div_1y": 3,
+                  "rate_1y": 0.157895,
+                  "has_cash_div_3y_rolling": 2,
+                  "rate_3y_rolling": 0.105263,
+                  "has_cash_div_3y_calendar": 2,
+                  "rate_3y_calendar": 0.105263
+                }
+              }
+            }
+          }
+        },
+        {
+          "rebalance_date": "2024-12-31",
+          "holding_year": 2025,
+          "by_threshold": {
+            "1b": {
+              "universe": 329,
+              "has_cash_div_1y": 148,
+              "rate_1y": 0.449848,
+              "has_cash_div_3y_rolling": 102,
+              "rate_3y_rolling": 0.31003,
+              "has_cash_div_3y_calendar": 102,
+              "rate_3y_calendar": 0.31003,
+              "by_exchange": {
+                "HOSE": {
+                  "universe": 219,
+                  "has_cash_div_1y": 103,
+                  "rate_1y": 0.47032,
+                  "has_cash_div_3y_rolling": 70,
+                  "rate_3y_rolling": 0.319635,
+                  "has_cash_div_3y_calendar": 70,
+                  "rate_3y_calendar": 0.319635
+                },
+                "HNX": {
+                  "universe": 60,
+                  "has_cash_div_1y": 22,
+                  "rate_1y": 0.366667,
+                  "has_cash_div_3y_rolling": 15,
+                  "rate_3y_rolling": 0.25,
+                  "has_cash_div_3y_calendar": 15,
+                  "rate_3y_calendar": 0.25
+                },
+                "UPCOM": {
+                  "universe": 50,
+                  "has_cash_div_1y": 23,
+                  "rate_1y": 0.46,
+                  "has_cash_div_3y_rolling": 17,
+                  "rate_3y_rolling": 0.34,
+                  "has_cash_div_3y_calendar": 17,
+                  "rate_3y_calendar": 0.34
+                }
+              }
+            },
+            "5b": {
+              "universe": 206,
+              "has_cash_div_1y": 100,
+              "rate_1y": 0.485437,
+              "has_cash_div_3y_rolling": 67,
+              "rate_3y_rolling": 0.325243,
+              "has_cash_div_3y_calendar": 67,
+              "rate_3y_calendar": 0.325243,
+              "by_exchange": {
+                "HOSE": {
+                  "universe": 155,
+                  "has_cash_div_1y": 77,
+                  "rate_1y": 0.496774,
+                  "has_cash_div_3y_rolling": 48,
+                  "rate_3y_rolling": 0.309677,
+                  "has_cash_div_3y_calendar": 48,
+                  "rate_3y_calendar": 0.309677
+                },
+                "HNX": {
+                  "universe": 28,
+                  "has_cash_div_1y": 12,
+                  "rate_1y": 0.428571,
+                  "has_cash_div_3y_rolling": 9,
+                  "rate_3y_rolling": 0.321429,
+                  "has_cash_div_3y_calendar": 9,
+                  "rate_3y_calendar": 0.321429
+                },
+                "UPCOM": {
+                  "universe": 23,
+                  "has_cash_div_1y": 11,
+                  "rate_1y": 0.478261,
+                  "has_cash_div_3y_rolling": 10,
+                  "rate_3y_rolling": 0.434783,
+                  "has_cash_div_3y_calendar": 10,
+                  "rate_3y_calendar": 0.434783
+                }
+              }
+            }
+          }
+        },
+        {
+          "rebalance_date": "2025-12-31",
+          "holding_year": 2026,
+          "by_threshold": {
+            "1b": {
+              "universe": 322,
+              "has_cash_div_1y": 140,
+              "rate_1y": 0.434783,
+              "has_cash_div_3y_rolling": 95,
+              "rate_3y_rolling": 0.295031,
+              "has_cash_div_3y_calendar": 95,
+              "rate_3y_calendar": 0.295031,
+              "by_exchange": {
+                "HOSE": {
+                  "universe": 216,
+                  "has_cash_div_1y": 100,
+                  "rate_1y": 0.462963,
+                  "has_cash_div_3y_rolling": 70,
+                  "rate_3y_rolling": 0.324074,
+                  "has_cash_div_3y_calendar": 70,
+                  "rate_3y_calendar": 0.324074
+                },
+                "HNX": {
+                  "universe": 53,
+                  "has_cash_div_1y": 17,
+                  "rate_1y": 0.320755,
+                  "has_cash_div_3y_rolling": 10,
+                  "rate_3y_rolling": 0.188679,
+                  "has_cash_div_3y_calendar": 10,
+                  "rate_3y_calendar": 0.188679
+                },
+                "UPCOM": {
+                  "universe": 53,
+                  "has_cash_div_1y": 23,
+                  "rate_1y": 0.433962,
+                  "has_cash_div_3y_rolling": 15,
+                  "rate_3y_rolling": 0.283019,
+                  "has_cash_div_3y_calendar": 15,
+                  "rate_3y_calendar": 0.283019
+                }
+              }
+            },
+            "5b": {
+              "universe": 186,
+              "has_cash_div_1y": 91,
+              "rate_1y": 0.489247,
+              "has_cash_div_3y_rolling": 58,
+              "rate_3y_rolling": 0.311828,
+              "has_cash_div_3y_calendar": 58,
+              "rate_3y_calendar": 0.311828,
+              "by_exchange": {
+                "HOSE": {
+                  "universe": 152,
+                  "has_cash_div_1y": 76,
+                  "rate_1y": 0.5,
+                  "has_cash_div_3y_rolling": 48,
+                  "rate_3y_rolling": 0.315789,
+                  "has_cash_div_3y_calendar": 48,
+                  "rate_3y_calendar": 0.315789
+                },
+                "HNX": {
+                  "universe": 17,
+                  "has_cash_div_1y": 6,
+                  "rate_1y": 0.352941,
+                  "has_cash_div_3y_rolling": 4,
+                  "rate_3y_rolling": 0.235294,
+                  "has_cash_div_3y_calendar": 4,
+                  "rate_3y_calendar": 0.235294
+                },
+                "UPCOM": {
+                  "universe": 17,
+                  "has_cash_div_1y": 9,
+                  "rate_1y": 0.529412,
+                  "has_cash_div_3y_rolling": 6,
+                  "rate_3y_rolling": 0.352941,
+                  "has_cash_div_3y_calendar": 6,
+                  "rate_3y_calendar": 0.352941
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "no_cash_dividend_in_1b_union": {
+    "lookup_1b_total": 612,
+    "no_dividend_count": 147,
+    "no_dividend_rate": 0.240196,
+    "by_exchange": {
+      "HOSE": 56,
+      "HNX": 28,
+      "UPCOM": 63
+    },
+    "top30_by_max_gtgd20_symbols": [
+      "VIC",
+      "STB",
+      "NVL",
+      "HAG",
+      "ITA",
+      "LDG",
+      "SCR",
+      "HNG",
+      "HQC",
+      "APH",
+      "FIT",
+      "APS",
+      "HPX",
+      "TTF",
+      "DLG",
+      "MSB",
+      "BAF",
+      "THD",
+      "ORS",
+      "YEG",
+      "EVF",
+      "ART",
+      "PC1",
+      "TSC",
+      "SBS",
+      "SAM",
+      "KHG",
+      "ABB",
+      "VHG",
+      "DRH"
+    ]
+  },
+  "vnd_per_share_by_year": {
+    "2016": {
+      "count": 789,
+      "min": 50.0,
+      "p50": 1000.0,
+      "p99": 4500.0,
+      "max": 7000.0,
+      "symbols_with_gt4_payouts": 0
+    },
+    "2017": {
+      "count": 918,
+      "min": 35.0,
+      "p50": 1000.0,
+      "p99": 5000.0,
+      "max": 19500.0,
+      "symbols_with_gt4_payouts": 0
+    },
+    "2018": {
+      "count": 1108,
+      "min": 9.37,
+      "p50": 1000.0,
+      "p99": 6465.000000000032,
+      "max": 66000.0,
+      "symbols_with_gt4_payouts": 0
+    },
+    "2019": {
+      "count": 1072,
+      "min": 38.0,
+      "p50": 1000.0,
+      "p99": 7685.469999999984,
+      "max": 24000.0,
+      "symbols_with_gt4_payouts": 1
+    },
+    "2020": {
+      "count": 1035,
+      "min": 35.0,
+      "p50": 1000.0,
+      "p99": 5000.0,
+      "max": 34760.0,
+      "symbols_with_gt4_payouts": 2
+    },
+    "2021": {
+      "count": 1003,
+      "min": 34.0,
+      "p50": 1000.0,
+      "p99": 6000.0,
+      "max": 27326.0,
+      "symbols_with_gt4_payouts": 2
+    },
+    "2022": {
+      "count": 997,
+      "min": 3.96,
+      "p50": 1000.0,
+      "p99": 7615.999999999985,
+      "max": 12844.0,
+      "symbols_with_gt4_payouts": 2
+    },
+    "2023": {
+      "count": 1014,
+      "min": 27.0,
+      "p50": 1000.0,
+      "p99": 5935.000000000002,
+      "max": 35000.0,
+      "symbols_with_gt4_payouts": 6
+    },
+    "2024": {
+      "count": 992,
+      "min": 39.0,
+      "p50": 1000.0,
+      "p99": 8818.000000000007,
+      "max": 35000.0,
+      "symbols_with_gt4_payouts": 1
+    },
+    "2025": {
+      "count": 926,
+      "min": 14.0,
+      "p50": 1000.0,
+      "p99": 10000.0,
+      "max": 48000.0,
+      "symbols_with_gt4_payouts": 2
+    },
+    "2026": {
+      "count": 904,
+      "min": 30.0,
+      "p50": 1000.0,
+      "p99": 8349.68000000001,
+      "max": 13000.0,
+      "symbols_with_gt4_payouts": 0
+    }
+  },
+  "payouts_gt4_summary": {
+    "symbol_year_cases_gt4": 16,
+    "distinct_symbols_ever_gt4_in_year": 13,
+    "by_year": {
+      "2016": 0,
+      "2017": 0,
+      "2018": 0,
+      "2019": 1,
+      "2020": 2,
+      "2021": 2,
+      "2022": 2,
+      "2023": 6,
+      "2024": 1,
+      "2025": 2,
+      "2026": 0
+    }
+  },
+  "price_adjustment_note": "Giá trong data/research244 là giá ĐÃ ĐIỀU CHỈNH ngược; lợi suất cổ tức = tiền mặt thô / giá thô. Chia cổ tức tiền mặt thô cho giá đã điều chỉnh là lỗi nhìn-trước-tương-lai (hệ số điều chỉnh phụ thuộc vào các sự kiện quyền xảy ra sau ngày xoay r). Bước này KHÔNG tính lợi suất; không có nguồn giá thô nội bộ không dùng DB/API để đo độ lệch trực tiếp nên ghi nhận: cần nguồn giá thô.",
+  "raw_price_deviation_status": "cần nguồn giá thô"
+}
