@@ -108,8 +108,8 @@ def drift_report(
             messages.append(
                 f"[deploy-drift] {service}: image CŨ hơn commit gần nhất chạm "
                 f"{watch_desc} ({_human_drift(target_commit - int(val))}) — "
-                "dựng lại container (docker compose build collector engine scheduler && "
-                "docker compose up -d --no-deps collector engine scheduler)"
+                "dựng lại container (docker compose build collector scheduler && "
+                "docker compose up -d --no-deps collector scheduler)"
             )
     return messages
 

@@ -86,7 +86,7 @@ def run_timeframe_comparison(
     start_dt: datetime | None = None,
     end_dt: datetime | None = None,
 ) -> dict[str, Any]:
-    """Chạy so sánh tín hiệu giữa bars_daily và bars 5m theo đúng cấu hình _default_strategy()."""
+    """Chạy so sánh tín hiệu giữa bars_daily và bars 5m theo tham số mặc định OctopusPullbackStrategy."""
     if symbols is None:
         symbols = ["HPG", "IJC", "AAA"]
     if start_dt is None:
@@ -121,7 +121,7 @@ def run_timeframe_comparison(
             rows = cur.fetchall()
             daily_bars = [Bar(*r) for r in rows]
 
-            # Khởi tạo chiến lược đúng y hệt _default_strategy()
+            # Khởi tạo chiến lược với tham số mặc định OctopusPullbackStrategy
             strat_daily = OctopusPullbackStrategy()
             eval_daily_cnt = 0
             daily_bull = 0
@@ -260,7 +260,7 @@ def print_report(res: dict[str, Any]) -> None:
     print("=" * 88)
     print("BÁO CÁO ĐO LỆCH KHUNG NẾN GIỮA BACKTEST (DAILY) VÀ PRODUCTION (5M)")
     print(f"Khoảng đo: {start_dt.strftime('%Y-%m-%d')} -> {end_dt.strftime('%Y-%m-%d')} (Giờ VN)")
-    print("Chiến lược: OctopusPullbackStrategy (tham số mặc định theo _default_strategy())")
+    print("Chiến lược: OctopusPullbackStrategy (tham số mặc định)")
     print("=" * 88)
 
     print("\n--- BẢNG 1: TÍN HIỆU NẾN NGÀY SO VỚI NẾN 5 PHÚT & LỆNH GIẤY THẬT (§2.2) ---")

@@ -8,13 +8,13 @@ code but is gated off by default — see `config/config.yaml`'s
 
 ## Architecture
 
-SSI stream → Collector → PostgreSQL/TimescaleDB + NATS → Engine → PaperBroker
+SSI stream → Collector → PostgreSQL/TimescaleDB + NATS; Daily paper trading: `scheduler` (`trading/daily_engine/`)
 
 - `trading/collector/` — SSI feed (real-time stream), REST backfill, parser, 5m bar aggregator
-- `trading/engine/` — main loop, strategy (SMA cross), risk management, real order placement
+- `trading/daily_engine/` & `trading/scheduler/` — daily paper trading loop (`daily-engine`) and scheduled jobs
 - `trading/broker` — PaperBroker (simulated fills with VN fees + slippage)
 - `trading/storage/` — PostgreSQL + TimescaleDB (bars, orders, positions, PnL)
-- `trading/bus/` — NATS JetStream publisher (bars → engine subscription)
+- `trading/bus/` — NATS JetStream publisher
 - `trading/alerts/` — structured logging + Telegram alerts (WARN/CRITICAL)
 - `grafana/` — dashboards (price, PnL, positions, heartbeat)
 
@@ -40,7 +40,7 @@ See `CLAUDE.md` for full project conventions.
 4. Check logs:
    ```bash
    docker compose logs -f collector
-   docker compose logs -f engine
+   docker compose logs -f scheduler
    ```
 5. Grafana dashboards: http://localhost:3000 (default admin/admin — change this
    before exposing the port beyond localhost; see `DEPLOYMENT.md`).

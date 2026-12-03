@@ -60,7 +60,7 @@ def test_build_morning_summary_contains_four_items(tmp_path: Path):
     )
 
     # 4. Tạo outbox có tin đang chờ
-    outbox_file = logs_dir / "alert_outbox_engine-cam.jsonl"
+    outbox_file = logs_dir / "alert_outbox_deploy-drift.jsonl"
     outbox = AlertOutbox(outbox_file, send_fn=lambda _: False)
     outbox.send_or_queue("Cảnh báo 1")
     outbox.send_or_queue("Cảnh báo 2")
@@ -85,7 +85,7 @@ def test_build_morning_summary_contains_four_items(tmp_path: Path):
     assert any("3. Diễn tập phục hồi:" in line and "OK lúc" in line for line in lines)
     # Mục 4: Outbox và tên từng file có tin chờ (Lead Điều chỉnh 3)
     assert any("4. Hàng đợi cảnh báo:" in line for line in lines)
-    assert any("alert_outbox_engine-cam.jsonl: 2" in line for line in lines)
+    assert any("alert_outbox_deploy-drift.jsonl: 2" in line for line in lines)
 
 
 def test_morning_summary_monday_sends_and_exits_0(tmp_path: Path, monkeypatch):

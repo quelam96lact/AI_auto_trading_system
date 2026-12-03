@@ -37,26 +37,24 @@ uv run pytest -q
 # Lint with ruff
 uv run ruff check trading tests
 
-# Start collector service
+# Start collector / scheduler services
 docker compose up -d --build collector
-
-# Start engine (paper trading)
-docker compose up -d --build engine
+docker compose up -d --build scheduler
 
 # View logs
 docker compose logs -f collector
-docker compose logs -f engine
+docker compose logs -f scheduler
 ```
 
 ## High-level architecture
 
-**Data flow: SSI stream → Collector → DB/NATS → Engine → PaperBroker**
+**Data flow: SSI stream → Collector → DB/NATS; Daily paper trading: `scheduler` (`trading/daily_engine/`) → PaperBroker → `paper_daily_*`**
 
 - `trading/collector/`: SSI feed (real-time stream), parser (B/MI messages), backfill (REST API), aggregator (1m→5m bars)
-- `trading/engine/`: Main loop, bar processing, strategy (octopus_pullback từ 04/09, trước đó SMA cross — xem `_default_strategy()`; ngưỡng thanh khoản từng bị tính sai theo N bar thay vì N ngày khiến engine gần như câm trên bar 5 phút — **gói K (06/09) đã sửa phần lớn: IJC/AAA hết câm, HII vẫn câm vì lý do khác (điều kiện tín hiệu), không phải lỗi đơn vị nữa**, xem `2026-09-06-master-audit-report-dot-6.md`), risk management
+- `trading/daily_engine/` & `trading/scheduler/`: Paper trading theo nến ngày chạy định kỳ trong service `scheduler` (thay cho engine 5m cũ đã gỡ ở đợt 252c)
 - `trading/broker`: PaperBroker (simulates order fills with VN fees + slippage)
-- `trading/storage/`: PostgreSQL + TimescaleDB (bars, orders, positions, PnL)
-- `trading/bus/`: NATS JetStream publisher (bars → engine subscription)
+- `trading/storage/`: PostgreSQL + TimescaleDB (bars, orders, positions, PnL, `paper_daily_*`)
+- `trading/bus/`: NATS JetStream publisher
 - `trading/alerts/`: Structured logging + Telegram daemon threads (WARN/CRITICAL)
 - `grafana/`: Dashboard (price, PnL, positions, heartbeat) with PostgreSQL datasource
 
@@ -64,7 +62,7 @@ docker compose logs -f engine
 - postgres:5432 — TimescaleDB (hypertable for bars/orders/positions)
 - nats:4222 — JetStream stream=BARS, subject=bars.ssi.{symbol}
 - collector — Backfills + streams real-time ticks → bars → DB + NATS
-- engine — Subscribes bars, runs strategy, executes orders → positions/PnL
+- scheduler — Chạy backfill, catchup và `daily-engine` (paper trading nến ngày)
 - grafana:3000 — Live dashboards (admin/admin)
 
 ## Nguyên tắc lập kế hoạch khi giao việc coding cho agent AI khác

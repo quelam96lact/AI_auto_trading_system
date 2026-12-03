@@ -18,8 +18,6 @@ SCRIPTS = [
     ("heartbeat", "scripts.heartbeat_check", "scripts/heartbeat_check.py"),
     ("daily-check", "scripts.daily_data_check", "scripts/daily_data_check.py"),
     ("deploy-drift", "scripts.deploy_drift_check", "scripts/deploy_drift_check.py"),
-    ("engine-cam", "scripts.check_silent_engine", "scripts/check_silent_engine.py"),
-    ("engine-consumer", "scripts.engine_consumer_check", "scripts/engine_consumer_check.py"),
     ("backup-check", "scripts.backup_check", "scripts/backup_check.py"),
     ("disk-check", "scripts.disk_check", "scripts/disk_check.py"),
     ("restore-drill", "scripts.restore_drill", "scripts/restore_drill.py"),
@@ -29,7 +27,7 @@ SCRIPTS = [
 
 
 def test_exit_policies_exclude_exit_code_3():
-    """Mã 3 không nằm trong normal_exit_codes của bất kỳ job nào trong 10 script."""
+    """Mã 3 không nằm trong normal_exit_codes của bất kỳ job nào trong 8 script."""
     for branch, _, _ in SCRIPTS:
         policy = SCHEDULE_EXIT_POLICIES.get(branch)
         assert policy is not None, f"Không tìm thấy policy cho nhánh {branch}"

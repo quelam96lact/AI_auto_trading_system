@@ -17,11 +17,11 @@ def _load_compose() -> dict:
 
 
 def test_core_services_have_init_true():
-    """Ba service engine, collector, scheduler phải có init: True."""
+    """Hai service collector, scheduler phải có init: True (engine đã gỡ ở đợt 252c)."""
     data = _load_compose()
     services = data.get("services", {})
 
-    for name in ("engine", "collector", "scheduler"):
+    for name in ("collector", "scheduler"):
         assert name in services, f"Service {name} không có trong docker-compose.yml"
         assert (
             services[name].get("init") is True

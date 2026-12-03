@@ -63,7 +63,7 @@ def extract_sched_branches(sched_sh_path: Path) -> set[str]:
 def test_sched_branches_covered_in_watch_or_khong_canh():
     """Mọi nhánh trong sched.sh phải nằm trong SCHEDULE_WATCH_JOBS hoặc KHONG_CANH (không sót, không trùng)."""
     sched_branches = extract_sched_branches(SCHED_SH)
-    assert len(sched_branches) == 22, f"Kỳ vọng 22 nhánh trong sched.sh, thực tế có {len(sched_branches)}: {sched_branches}"
+    assert len(sched_branches) == 20, f"Kỳ vọng 20 nhánh trong sched.sh, thực tế có {len(sched_branches)}: {sched_branches}"
 
     watch_branches = set(SCHEDULE_WATCH_JOBS.keys())
     skip_branches = set(KHONG_CANH.keys())
@@ -284,7 +284,7 @@ def test_heartbeat_check_build_parser_has_dry_run():
 def test_sched_branches_covered_in_exit_policies():
     """Việc 2 (Brief 156): Mọi nhánh trong sched.sh phải có chính sách mã thoát rõ ràng."""
     sched_branches = extract_sched_branches(SCHED_SH)
-    assert len(sched_branches) == 22
+    assert len(sched_branches) == 20
 
     # universe-refresh va daily-engine chay qua scheduler daemon trong container, khong qua sched.sh
     policy_branches = set(SCHEDULE_EXIT_POLICIES.keys()) - {"universe-refresh", "daily-engine"}
@@ -1177,10 +1177,10 @@ def test_dot225_two_branches_self_healed_emits_two_warns_single_telegram(tmp_pat
         encoding="utf-8",
     )
 
-    (tmp_path / "engine-cam.log").write_text(
-        "2026-11-13 13:30:00 engine-cam start\n"
+    (tmp_path / "deploy-drift.log").write_text(
+        "2026-11-13 13:30:00 deploy-drift start\n"
         "EXIT=2\n"
-        "2026-11-13 13:45:00 engine-cam start\n"
+        "2026-11-13 13:45:00 deploy-drift start\n"
         "EXIT=0\n",
         encoding="utf-8",
     )
@@ -1194,7 +1194,7 @@ def test_dot225_two_branches_self_healed_emits_two_warns_single_telegram(tmp_pat
                 "exit_status": "ok",
                 "exit_seen_until": "2026-11-13 13:07:00",
             },
-            "engine-cam": {
+            "deploy-drift": {
                 "status": "ok",
                 "exit_status": "ok",
                 "exit_seen_until": "2026-11-13 13:07:00",
@@ -1209,7 +1209,7 @@ def test_dot225_two_branches_self_healed_emits_two_warns_single_telegram(tmp_pat
     assert rc == 1
     assert len(sent_alerts) == 1, "Kỳ vọng đúng 1 tin Telegram được gửi"
     assert "container-health" in sent_alerts[0]
-    assert "engine-cam" in sent_alerts[0]
+    assert "deploy-drift" in sent_alerts[0]
     assert sent_alerts[0].count("[WARN]") == 2
 
 

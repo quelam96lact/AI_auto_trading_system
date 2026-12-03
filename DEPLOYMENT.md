@@ -1,6 +1,6 @@
 # Deployment Guide — Ubuntu VPS
 
-This covers deploying the collector/engine/postgres/nats/grafana stack to a
+This covers deploying the collector/scheduler/postgres/nats/grafana stack to a
 production Ubuntu server via Docker Compose. See `GO_LIVE_AUDIT.md` for what is
 still blocking go-live — read it before enabling real trading.
 
@@ -49,11 +49,11 @@ uv sync --frozen --python 3.12
 uv run python -c "import sys, trading; print('trading module OK', sys.version)"
 
 # Tạo thư mục logs trên host và phân quyền cho appuser (uid 10001 trong Dockerfile)
-# BẮT BUỘC: docker-compose.yml gắn mount ./logs:/app/logs cho collector và engine.
-# Collector ghi logs/bars_closed.log, engine ghi logs/engine_alerts.log. Nếu không
+# BẮT BUỘC: docker-compose.yml gắn mount ./logs:/app/logs cho collector và scheduler.
+# Collector ghi logs/bars_closed.log, scheduler ghi log/outbox vào logs/. Nếu không
 # tạo trước, Docker daemon sẽ tự tạo thư mục thuộc root:root, tiến trình (chạy uid 10001)
 # sẽ bị PermissionError khi ghi log, nuốt lỗi và chạy tiếp im lặng
-# làm mất toàn bộ bằng chứng chốt nến luồng và cảnh báo engine!
+# làm mất toàn bộ bằng chứng chốt nến luồng và cảnh báo!
 mkdir -p logs && sudo chown 10001:10001 logs
 
 # Tạo thư mục data/orderbook/ cho máy ghi sổ lệnh thời gian thực (orderbook-recorder)
@@ -284,7 +284,7 @@ docker compose exec -T postgres psql -U trading -d trading -Atc \
 ## 7. Resource limits
 
 Each service in `docker-compose.yml` has `mem_limit`/`cpus` set (postgres 1g/1
-cpu, collector/engine 512m/1 cpu each, grafana 512m/0.5 cpu, nats 256m/0.5
+cpu, collector 512m/1 cpu, scheduler 512m/0.5 cpu, grafana 512m/0.5 cpu, nats 256m/0.5
 cpu) as a starting point against runaway memory/CPU use. Adjust based on
 observed usage (`docker stats`) once running for a few days.
 
@@ -346,7 +346,7 @@ docker builder prune -f --filter until=168h    # build cache cũ hơn 7 ngày
 > [!CAUTION]
 > **CẤM `docker image prune -a`** (và `docker system prune -a`): nó xoá **mọi** image không có
 > container đang dùng — kể cả `:previous`, tức là xoá mất đường lui rollback của §10.
-> Đã kiểm 29/09: `ai_auto_trading_system-collector:previous` và `-engine:previous` **không** nằm
+> Đã kiểm 29/09: `ai_auto_trading_system-collector:previous` và `-scheduler:previous` **không** nằm
 > trong danh sách dangling, nên `image prune -f` (không `-a`) giữ nguyên. `docker image prune`
 > bản 29.8.0 không có `--dry-run`, nên phép kiểm trước khi chạy là `docker image ls --filter dangling=true`.
 
@@ -444,11 +444,11 @@ KHÔNG tự động hoá OTP — SSI yêu cầu OTP thủ công.
 
 ## 8.6 Hàng đợi cảnh báo gửi lại khi mất mạng (`alert_outbox`)
 
-Từ đợt 143–144, hệ thống bổ sung cơ chế hàng đợi gửi lại cho hàm `alert()` của hai tiến trình dài hạn `collector` và `engine`. Khi gửi Telegram thất bại (mất kết nối mạng, lỗi phân giải DNS như 12 lần đo được trong 72 giờ log collector), cảnh báo không bị mất vĩnh viễn mà được lưu tạm xuống đĩa và gửi lại tự động khi mạng phục hồi.
+Từ đợt 143–144, hệ thống bổ sung cơ chế hàng đợi gửi lại cho hàm `alert()` của tiến trình dài hạn `collector`. Khi gửi Telegram thất bại (mất kết nối mạng, lỗi phân giải DNS như 12 lần đo được trong 72 giờ log collector), cảnh báo không bị mất vĩnh viễn mà được lưu tạm xuống đĩa và gửi lại tự động khi mạng phục hồi.
 
 ### Vị trí và định dạng file
 
-- **Đường dẫn:** Trong container là `/app/logs/alert_outbox_<service>.jsonl` (tương ứng `./logs/alert_outbox_collector.jsonl` và `./logs/alert_outbox_engine.jsonl` trên host). Job `heartbeat` có file riêng `./logs/alert_outbox_heartbeat.jsonl` — xem mục cuối §8.6.
+- **Đường dẫn:** Trong container là `/app/logs/alert_outbox_<service>.jsonl` (tương ứng `./logs/alert_outbox_collector.jsonl` trên host). Job `heartbeat` có file riêng `./logs/alert_outbox_heartbeat.jsonl` — xem mục cuối §8.6.
 - **Định dạng:** JSON Lines (`.jsonl`), mỗi dòng là một JSON độc lập:
   ```json
   {"emitted_at": "2026-10-02T06:46:33.213927+00:00", "text": "[CRITICAL] phát hiện máy chủ ngủ/gián đoạn 953s"}
@@ -474,11 +474,11 @@ Từ đợt 143–144, hệ thống bổ sung cơ chế hàng đợi gửi lại
 ### Quản trị và can thiệp thủ công
 
 - **Kiểm tra trạng thái:** Đọc file hàng đợi bằng lệnh `cat logs/alert_outbox_*.jsonl` hoặc kiểm tra số dòng `wc -l logs/alert_outbox_*.jsonl`.
-- **Xoá file thủ công:** Người vận hành có thể xoá file này bất cứ lúc nào (cả khi dịch vụ đang chạy hoặc đang dừng). Hệ quả duy nhất là các tin cảnh báo đang chờ gửi trong file sẽ bị mất; hoàn toàn không gây lỗi hay ảnh hưởng đến tiến trình `collector`/`engine`.
-- **Phạm vi áp dụng:** hai tiến trình nền dài hạn (`collector`, `engine`), cộng **năm job theo lịch**: `heartbeat` (đợt 155), rồi `daily-check`, `backup-check`, `disk-check`, `restore-drill` (đợt 157). Mã thoát khi gửi Telegram hỏng theo **hai họ** ghi trong docstring `scripts/_alert_common.py`: họ "theo gửi được hay không" trả 2, họ "theo phát hiện" (vd `deploy-drift`, `engine-cam`, và `heartbeat`) luôn trả 1.
+- **Xoá file thủ công:** Người vận hành có thể xoá file này bất cứ lúc nào (cả khi dịch vụ đang chạy hoặc đang dừng). Hệ quả duy nhất là các tin cảnh báo đang chờ gửi trong file sẽ bị mất; hoàn toàn không gây lỗi hay ảnh hưởng đến tiến trình `collector`.
+- **Phạm vi áp dụng:** tiến trình nền dài hạn `collector`, cộng **năm job theo lịch**: `heartbeat` (đợt 155), rồi `daily-check`, `backup-check`, `disk-check`, `restore-drill` (đợt 157). Mã thoát khi gửi Telegram hỏng theo **hai họ** ghi trong docstring `scripts/_alert_common.py`: họ "theo gửi được hay không" trả 2, họ "theo phát hiện" (vd `deploy-drift`, và `heartbeat`) luôn trả 1.
 - **Các job theo lịch còn lại vẫn CHƯA có hàng đợi.** Năm job đã nối ở trên không còn trong danh sách này. Lý do trước đây ghi ở đây — "job ngắn hạn, lần chạy sau sẽ đánh giá lại tình trạng" — **không đúng với job có file trạng thái**: đợt 155 đo được rằng `heartbeat` từng ghi trạng thái "đã báo" ngay cả khi gửi hỏng, nên một job theo lịch chết sẽ im lặng vĩnh viễn.
-  - Job **có gửi Telegram** (đo 03/10): `daily-check`, `deploy-drift`, `engine-cam`, `engine-consumer`, `orderbook-recorder`, `orderbook-daily-check`, `backup-check`, `disk-check`, `container-health`, `restore-drill`.
-  - Còn thiếu hàng đợi, xếp theo mức thiệt hại: `orderbook-daily-check` và `orderbook-recorder` (mỗi ngày, mất tin là mất 24 giờ; gửi qua `trading.alerts.alert()` nên cách nối khác bốn job của đợt 157), rồi `deploy-drift`, `engine-cam`, `engine-consumer`, `container-health` (chạy dày, cron thử lại trong vài phút).
+  - Job **có gửi Telegram** (đo 03/10): `daily-check`, `deploy-drift`, `orderbook-recorder`, `orderbook-daily-check`, `backup-check`, `disk-check`, `container-health`, `restore-drill`.
+  - Còn thiếu hàng đợi, xếp theo mức thiệt hại: `orderbook-daily-check` và `orderbook-recorder` (mỗi ngày, mất tin là mất 24 giờ; gửi qua `trading.alerts.alert()` nên cách nối khác bốn job của đợt 157), rồi `deploy-drift`, `container-health` (chạy dày, cron thử lại trong vài phút).
   - **Cái giá của thiết kế file riêng từng job** (đợt 157 cân nhắc rồi chọn): một tin hỏng của job hằng ngày phải chờ tới lần chạy hôm sau, của `restore-drill` là tới Chủ nhật sau. File hàng đợi **chung** sẽ gửi lại nhanh hơn nhưng cần khoá file thật, vì `AlertOutbox` chỉ có khoá trong một tiến trình và các job chạy chồng giờ nhau.
   - `host-preflight` và `stream-health` **không gửi Telegram dòng nào** — chúng chỉ in ra log và trả mã thoát, nên không có tin để mất. Ai đọc mã thoát của hai job này là câu hỏi riêng, chưa giải.
 
@@ -486,13 +486,13 @@ Từ đợt 143–144, hệ thống bổ sung cơ chế hàng đợi gửi lại
 
 - **Đường dẫn:** `logs/alert_outbox_heartbeat.jsonl`, lấy theo cờ `--logs-dir`. Job chạy **trên host**, không trong container, nên **không** dùng `/app/logs`.
 - **Không có luồng nền 60 giây.** Job là tiến trình ngắn, thoát ngay sau khi chạy. Chính **cron là cơ chế gửi lại**: mỗi lần chạy (5 phút một lần trong giờ giao dịch) nó gửi lại hàng tồn trước, rồi mới gửi tin mới.
-- **Không phụ thuộc việc build lại image**, khác hàng đợi của `collector`/`engine`: job theo lịch chạy thẳng từ cây làm việc.
+- **Không phụ thuộc việc build lại image**, khác hàng đợi của `collector`: job theo lịch chạy thẳng từ cây làm việc.
 - Khi tin bị xếp hàng, `heartbeat` **không** ghi trạng thái canh lịch. Hệ quả có chủ ý: lần chạy sau người nhận có thể thấy **hai tin trùng nội dung** (một tin gửi trễ từ hàng đợi, một tin phát hiện lại). Trùng tin tốt hơn im lặng.
-- **Lưu ý triển khai:** Hàng đợi chỉ có hiệu lực **sau khi image collector và engine được build lại** từ commit chứa thay đổi của đợt 143–144 (xem [§10](#10-sau-khi-sửa-code-trong-trading--bắt-buộc-dựng-lại-container)).
+- **Lưu ý triển khai:** Hàng đợi chỉ có hiệu lực **sau khi image collector được build lại** từ commit chứa thay đổi của đợt 143–144 (xem [§10](#10-sau-khi-sửa-code-trong-trading--bắt-buộc-dựng-lại-container)).
 
 ## 9. Dead-man's switch (heartbeat)
 
-`collector` và `engine` ghi vào bảng `heartbeat` mỗi ~30-60 giây. Nếu một
+`collector` ghi vào bảng `heartbeat` (engine 5m cũ đã gỡ ở đợt 252c; `scheduler` không ghi bảng này). Nếu một
 service chết, Docker `restart: unless-stopped` sẽ thử khởi động lại — nhưng nếu
 nó chết lặp (crash loop) hoặc treo mà không thoát, container vẫn "đang chạy" và
 không ai biết. `scripts/heartbeat_check.py` đọc bảng đó và bắn Telegram khi một
@@ -537,16 +537,8 @@ CRON_TZ=Asia/Ho_Chi_Minh
 # Script tự dừng lúc 14:46 (--until 14:46). Ghi dữ liệu vào data/orderbook/
 40 8 * * 1-5 cd /opt/trading && scripts/sched.sh orderbook-recorder
 
-# 4. Giám sát NATS consumer của engine trong giờ giao dịch (mỗi 5 phút, 09:00–15:55, T2–T6)
-# (Lựa chọn giờ: Windows Task Scheduler lặp 6h10m đến 15:10; trên VPS giữ khung 9-15 tức đến 15:55 theo
-# cấu hình chuẩn cũ để giám sát thông suốt cho đến khi các khâu xử lý sau phiên hoàn tất).
-*/5 9-15 * * 1-5 cd /opt/trading && scripts/sched.sh engine-consumer
-
 # 5. Kiểm tra độ phủ nến luồng thời gian thực sau khi chốt phiên chiều (15:10, T2–T6)
 10 15 * * 1-5 cd /opt/trading && scripts/sched.sh stream-health
-
-# 6. Phát hiện engine câm không sinh tín hiệu sau phiên giao dịch (15:15, T2–T6)
-15 15 * * 1-5 cd /opt/trading && scripts/sched.sh engine-cam
 
 # 7. Kiểm tra tính toàn vẹn của file sổ lệnh phái sinh sau phiên (15:30, T2–T6)
 30 15 * * 1-5 cd /opt/trading && scripts/sched.sh orderbook-daily-check
@@ -636,9 +628,7 @@ sớm muộn lệch). Khác biệt duy nhất là lớp bọc để ẩn cửa s
 | `trading-deploy-drift` | 08:00 T2–T6 | cùng vbs, tham số `deploy-drift` |
 | `trading-container-health` | 10 phút/lần, 24/7 | cùng vbs, tham số `container-health` |
 | `trading-orderbook-recorder` | 08:40 T2–T6 (tự dừng 14:46) | cùng vbs, tham số `orderbook-recorder` |
-| `trading-engine-consumer` | 5 phút/lần, 09:00–15:10, T2–T6 (lặp 6h10m) | cùng vbs, tham số `engine-consumer` |
 | `trading-stream-health` | 15:10 T2–T6 | cùng vbs, tham số `stream-health` |
-| `trading-engine-cam` | 15:15 T2–T6 | cùng vbs, tham số `engine-cam` |
 | `trading-orderbook-daily-check` | 15:30 T2–T6 | cùng vbs, tham số `orderbook-daily-check` |
 | ~~`trading-backfill-universe`~~ | **Disabled 01/11/2026** — thay bằng service `scheduler` (đợt 201) | cùng vbs, tham số `backfill` |
 | ~~`trading-foreign-flow`~~ | chưa từng được tạo trên máy dev; nay `scheduler` nạp khối ngoại | cùng vbs, tham số `foreign-flow` |
@@ -724,8 +714,8 @@ trị mặc định trong `docker-compose.yml`.
 
 Ngưỡng mặc định 300 giây, đổi bằng `HEARTBEAT_MAX_AGE_SECONDS`.
 
-Kiểm chứng một lần sau khi cài: `docker compose stop engine`, đợi >5 phút trong
-giờ giao dịch, xác nhận có tin Telegram, rồi `docker compose start engine`.
+Kiểm chứng một lần sau khi cài: `docker compose stop collector`, đợi >5 phút trong
+giờ giao dịch, xác nhận có tin Telegram, rồi `docker compose start collector`.
 
 Kiểm chứng nhánh tiền-phiên (8:00-8:59) — KHÔNG giả mạo thời gian hệ thống:
 chạy tay đúng lệnh cron trên trong khung 8:00-8:59 một lần. Kỳ vọng: script
@@ -815,8 +805,6 @@ Khi máy chủ bị tắt nguồn, khởi động lại, hoặc Docker daemon ng
 | `morning-summary` | **Không cần** | `scripts/sched.sh morning-summary --dry-run` | Tóm tắt buổi sáng 08:00 ngày giao dịch (tuổi job, dump, restore-drill, outbox). Chạy tay với `--dry-run` để kiểm tra an toàn. |
 | `deploy-drift` | **Không cần** | `scripts/sched.sh deploy-drift` | So sánh commit git và container đang chạy. Chạy tay bất cứ lúc nào. |
 | `container-health` | **Không cần** | `scripts/sched.sh container-health` | Giám sát trạng thái sống và OOM của container tại thời điểm hiện tại, đồng thời canh heartbeat chéo trong khung giờ giao dịch 08:15–15:00 (ngưỡng 15 phút). |
-| `engine-cam` | **Không cần** | `scripts/sched.sh engine-cam` | Kiểm tra chốt chặn engine trên toàn bộ dữ liệu bar 5m trong DB. |
-| `engine-consumer` | **Không cần** | `scripts/sched.sh engine-consumer` | Giám sát hàng đợi tiêu thụ NATS JetStream trong phiên. Không có ý nghĩa bù quá khứ. |
 | `disk-check` | **Không cần** | `scripts/sched.sh disk-check` | Kiểm tra dung lượng đĩa hiện tại của host. |
 | `host-preflight` | **Không cần** | `scripts/sched.sh host-preflight` | Kiểm tra các cấu hình tĩnh trên host. |
 | `restore-drill` | **Có** (an toàn) | `scripts/sched.sh restore-drill --dry-run` | Diễn tập phục hồi bản dump DB mới nhất vào DB tạm và tự xoá. |
@@ -831,7 +819,7 @@ Khi máy chủ bị tắt nguồn, khởi động lại, hoặc Docker daemon ng
 
 ## 10. Sau khi sửa code trong `trading/` — BẮT BUỘC dựng lại container
 
-Sửa file trên host **không có tác dụng gì** với stack đang chạy: collector/engine
+Sửa file trên host **không có tác dụng gì** với stack đang chạy: `collector` và `scheduler`
 chạy code **trong image**, không phải từ repo. Toàn bộ thay đổi trong `trading/`
 từ 15/08/2026 tới 01/09/2026 chưa từng chạy vì không ai dựng lại (sự cố đợt 5:
 kiểm "sửa đã hoạt động" trên container vẫn chạy image cũ → kết luận sai).
@@ -849,7 +837,7 @@ postgres/nats/grafana, không xoá volume).
 PROJECT_NAME="$(docker compose config | sed -n 's/^name: //p')"
 SAVE_OK=1
 [ -n "$PROJECT_NAME" ] || { echo "LỖI: không đọc được tên project từ docker compose config." >&2; SAVE_OK=0; }
-for svc in collector engine; do
+for svc in collector scheduler; do
   img="${PROJECT_NAME}-${svc}"
   if docker image inspect "${img}:latest" >/dev/null 2>&1; then
     if docker tag "${img}:latest" "${img}:previous"; then
@@ -870,7 +858,7 @@ done
 # 2. Build và khởi động lại chỉ 2 service (không đụng nats/postgres) — CHỈ khi bước 1 ổn,
 # kể cả khi dán nguyên khối này vào terminal.
 if [ "$SAVE_OK" = 1 ]; then
-  docker compose build collector engine && docker compose up -d --no-deps collector engine
+  docker compose build collector scheduler && docker compose up -d --no-deps collector scheduler
 else
   echo "DỪNG: chưa lưu được :previous, KHÔNG build. Sửa lỗi ở trên rồi chạy lại." >&2
 fi
@@ -883,11 +871,11 @@ Nếu bản triển khai mới gặp sự cố (crash loop, lỗi logic, báo đ
 ```bash
 # Hoàn nguyên tag :previous thành :latest và restart (tên project lấy như bước lưu ở trên)
 PROJECT_NAME="$(docker compose config | sed -n 's/^name: //p')"
-for svc in collector engine; do
+for svc in collector scheduler; do
   img="${PROJECT_NAME}-${svc}"
   docker tag "${img}:previous" "${img}:latest"
 done
-docker compose up -d --no-deps collector engine
+docker compose up -d --no-deps collector scheduler
 ```
 
 *Lưu ý quan trọng về Rollback:*
@@ -960,33 +948,6 @@ tuý — không cần Docker). Kiểm chứng task đã cài: `schtasks /run /tn
 trading-deploy-drift` rồi xem `logs/deploy-drift.log` có dòng mới — "đã tạo
 task" không tính (bài học 31/08: chuông có sẵn nhưng chưa từng được cài lịch).
 
-### Job tự kêu: `scripts/check_silent_engine.py` (gói X, 05/09)
-
-Chuông cho một dạng hỏng mà mọi chuông cũ đều bỏ lọt: **engine chạy đủ, log
-sạch, heartbeat tươi — và không thể sinh lệnh nào**. Xảy ra thật 04/09 khi engine
-đổi sang `octopus_pullback`: ngưỡng `min_avg_value_20 = 2 tỷ` là ngưỡng cho bar
-NGÀY, còn engine ăn bar 5 PHÚT, nên cổng thanh khoản đóng ở gần như mọi bar.
-Heartbeat vẫn tươi vì engine vẫn nhận bar và vẫn ghi nhịp — nó chỉ không bao giờ
-quyết định mua.
-
-Script chạy chiến lược `_default_strategy()` trên chính bảng `bars` mà engine
-warm-up từ đó, cho từng mã trong `config.symbols`, rồi kêu nếu:
-
-- cổng thanh khoản đóng 100% (`CRITICAL_SILENT`), hoặc
-- không có tín hiệu `bull` nào trong toàn bộ lịch sử (`WARN_NO_BULL`).
-
-- Windows (máy dev): scheduled task `trading-engine-cam`, **15:15 T2–T6**, qua
-  `scripts/run_hidden.vbs` (sau khi đóng phiên 15:00, kiểm tra xem cả phiên engine có bị câm không).
-- Ubuntu: `15 15 * * 1-5 /opt/trading/scripts/sched.sh engine-cam`
-  (job `engine-cam` trong `scripts/sched.sh`, log ra `logs/engine-cam.log`).
-
-Có mã câm ⇒ in bảng ra log, gửi Telegram, exit 1; ổn ⇒ in `[OK]` và exit 0.
-Test: `tests/test_silent_engine_guard.py` (dùng MockStorage — không cần DB).
-
-**Kiểm chứng task đã cài** (không phải "đã tạo task"): `schtasks /run /tn
-trading-engine-cam` rồi xem `logs/engine-cam.log` có dòng mới. Hôm nay job này
-**phải kêu** — HII và AAA đang câm 100%, đó là đối chứng dương sẵn có.
-
 ## 11. Chuyển từ máy Windows sang VPS Ubuntu (Migration Runbook)
 
 Mục này hướng dẫn quy trình chuyển toàn bộ dữ liệu và vận hành hệ thống từ máy Windows hiện tại sang VPS Ubuntu.
@@ -994,7 +955,7 @@ Mục này hướng dẫn quy trình chuyển toàn bộ dữ liệu và vận h
 > [!CAUTION]
 > **QUY TẮC BẮT BUỘC ĐỂ TRÁNH XUNG ĐỘT VÀ MẤT DỮ LIỆU:**
 > 1. **Thời điểm thực hiện:** BẮT BUỘC thực hiện vào **ngày không có phiên giao dịch** (tối thứ Sáu sau 21:30 khi các job cuối ngày hoàn tất, hoặc vào ngày cuối tuần Thứ Bảy / Chủ Nhật). Tuyệt đối KHÔNG chuyển đổi trong phiên giao dịch vì sẽ làm đứt quãng dòng nến luồng thời gian thực và ghi sổ lệnh.
-> 2. **Không chạy song song:** VPS chạy **thay thế** máy Windows, KHÔNG chạy song song. Tuyệt đối không để cả 2 máy cùng chạy collector/engine vì sẽ xung đột luồng stream của SSI FastConnect và consumer NATS.
+> 2. **Không chạy song song:** VPS chạy **thay thế** máy Windows, KHÔNG chạy song song. Tuyệt đối không để cả 2 máy cùng chạy collector/scheduler vì sẽ xung đột luồng stream của SSI FastConnect và dữ liệu DB.
 > 3. **Trạng thái an toàn (`real_trading_enabled: false`):** Trên VPS, luôn giữ cấu hình `real_trading_enabled: false` trong `config/config.yaml`. Việc kích hoạt đặt lệnh thật là quyết định riêng của chủ dự án sau khi hoàn thành các bước diễn tập và đối soát lệnh thật (Phase 4).
 > 4. **Chưa xác minh kết nối SSI từ IP nước ngoài:** Chưa có tài liệu xác minh chính thức liệu SSI FastConnect có áp dụng IP whitelist hay giới hạn truy cập từ các dải IP VPS ngoài Việt Nam hay không. Vì vậy, **bắt buộc phải chạy bước kiểm tra kết nối SSI chỉ đọc (Bước 7)** từ VPS trước khi tiến hành cắt chuyển chính thức.
 
@@ -1010,11 +971,11 @@ Get-ScheduledTask -TaskName "trading-*" | Disable-ScheduledTask
 Get-ScheduledTask -TaskName "trading-*" | Select-Object TaskName, State
 ```
 
-#### Bước 2: Dừng engine và collector trên máy Windows
+#### Bước 2: Dừng collector và scheduler trên máy Windows
 Chỉ dừng 2 service nghiệp vụ, giữ postgres chạy để trích xuất dữ liệu:
 ```powershell
 cd D:\My_Vault_Obsidian\Project\AI_auto_trading_system
-docker compose stop engine collector
+docker compose stop collector scheduler
 ```
 
 #### Bước 3: Đếm số dòng mốc và sao lưu dữ liệu trên Windows
@@ -1087,7 +1048,7 @@ services:
     image: timescale/timescaledb:<ĐIỀN: extversion ở Bước 3, vd 2.27.2>-pg16
 EOF
 
-# (b) CHỈ khởi động postgres (KHÔNG engine/collector — chúng sẽ tạo bảng và ghi dữ liệu vào DB
+# (b) CHỈ khởi động postgres (KHÔNG collector/scheduler — chúng sẽ ghi dữ liệu vào DB
 #     trước khi restore). DB phải còn RỖNG:
 docker compose up -d postgres
 docker compose exec postgres pg_isready -U trading

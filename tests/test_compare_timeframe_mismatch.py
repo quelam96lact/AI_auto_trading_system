@@ -1,7 +1,7 @@
 """Tests cho scripts/compare_timeframe_mismatch.py (Brief đợt 45 Task 2).
 
 Kiểm chứng:
-1. Đối chiếu _default_strategy(): Tham số khởi tạo trong công cụ đo khớp 100% engine thật.
+1. Tham số khởi tạo OctopusPullbackStrategy mặc định khớp với cấu hình công cụ đo.
 2. Kiểm tra logic đếm tín hiệu và bóc tách từng vế điều kiện trên bộ dữ liệu kiểm thử.
 3. Tính tất định (deterministic reproducibility): Chạy 2 lần cho kết quả giống hệt 100%.
 4. Kiểm tra truy vấn trực tiếp DB khớp với các count trong comparison.
@@ -18,29 +18,27 @@ from scripts.compare_timeframe_mismatch import (
     run_timeframe_comparison,
 )
 from trading.calendar_vn import TZ
-from trading.engine.main import _default_strategy
 from trading.models import Bar
 from trading.strategies.octopus_pullback import OctopusPullbackStrategy
 
 
 def test_1_strategy_parameters_match_default_strategy():
-    """1. Đối chiếu: Chiến lược đo đạc được khởi tạo y hệt _default_strategy() của engine."""
-    engine_strat = _default_strategy()
+    """1. Đối chiếu: Chiến lược đo đạc sử dụng đúng tham số mặc định của OctopusPullbackStrategy."""
     measure_strat = OctopusPullbackStrategy()
 
-    assert type(engine_strat) is type(measure_strat)
-    assert engine_strat.qty == measure_strat.qty == 100
-    assert engine_strat.ema_fast == measure_strat.ema_fast == 9
-    assert engine_strat.ema_slow == measure_strat.ema_slow == 21
-    assert engine_strat.ema_trend == measure_strat.ema_trend == 200
-    assert engine_strat.macd_slow == measure_strat.macd_slow == 26
-    assert engine_strat.macd_signal == measure_strat.macd_signal == 9
-    assert engine_strat.pullback_red == measure_strat.pullback_red == 2
-    assert engine_strat.pullback_window == measure_strat.pullback_window == 5
-    assert engine_strat.tp_atr_mult == measure_strat.tp_atr_mult == 2.0
-    assert engine_strat.min_avg_value_20 == measure_strat.min_avg_value_20 == 2_000_000_000.0
-    assert engine_strat.liquidity_window == measure_strat.liquidity_window == 20
-    assert engine_strat.warmup_bars == measure_strat.warmup_bars == 201
+    assert isinstance(measure_strat, OctopusPullbackStrategy)
+    assert measure_strat.qty == 100
+    assert measure_strat.ema_fast == 9
+    assert measure_strat.ema_slow == 21
+    assert measure_strat.ema_trend == 200
+    assert measure_strat.macd_slow == 26
+    assert measure_strat.macd_signal == 9
+    assert measure_strat.pullback_red == 2
+    assert measure_strat.pullback_window == 5
+    assert measure_strat.tp_atr_mult == 2.0
+    assert measure_strat.min_avg_value_20 == 2_000_000_000.0
+    assert measure_strat.liquidity_window == 20
+    assert measure_strat.warmup_bars == 201
 
 
 def test_2_condition_diagnosis_logic_on_synthetic_data():

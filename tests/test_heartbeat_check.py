@@ -1414,18 +1414,6 @@ def test_main_empty_symbols_skips_bar_stale_without_sql_error(
     assert "dữ liệu ngừng chảy" not in out
 
 
-def test_dot236_heartbeat_check_imports_without_trading_engine_main(monkeypatch):
-    """Đợt 236 §2.1 (phép phá a): scripts/heartbeat_check.py phải import được khi trading.engine.main bị chặn."""
-    import importlib
-
-    from trading.config import PAPER_ENGINE_CAPITAL
-
-    monkeypatch.delitem(sys.modules, "scripts.heartbeat_check", raising=False)
-    monkeypatch.setitem(sys.modules, "trading.engine.main", None)
-    imported = importlib.import_module("scripts.heartbeat_check")
-    assert imported.PAPER_ENGINE_CAPITAL == PAPER_ENGINE_CAPITAL == 100_000_000.0
-
-
 # ============ Đợt 236 Việc 3 & 4: Giám sát daily-engine (tuổi sổ + bất biến sổ mới) ============
 
 

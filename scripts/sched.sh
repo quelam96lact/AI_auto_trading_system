@@ -10,8 +10,6 @@
 #   scripts/sched.sh foreign-flow
 #   scripts/sched.sh deploy-drift
 #   scripts/sched.sh container-health
-#   scripts/sched.sh engine-cam
-#   scripts/sched.sh engine-consumer
 #   scripts/sched.sh stream-health
 #   scripts/sched.sh orderbook-recorder
 #   scripts/sched.sh orderbook-daily-check
@@ -102,16 +100,6 @@ case "${1:-}" in
     shift || true
     exec "$RUN" container-health.log container-health \
       uv run python -m scripts.container_health_check "$@"
-    ;;
-  engine-cam)
-    shift || true
-    exec "$RUN" engine-cam.log engine-cam \
-      uv run python scripts/check_silent_engine.py "$@"
-    ;;
-  engine-consumer)
-    shift || true
-    exec "$RUN" engine-consumer.log engine-consumer \
-      uv run python scripts/engine_consumer_check.py "$@"
     ;;
   stream-health)
     shift || true
@@ -209,7 +197,7 @@ case "${1:-}" in
       uv run python scripts/heartbeat_check.py --morning-summary "$@"
     ;;
   *)
-    echo "dung: $0 {heartbeat|daily-check|backfill|backfill-5m|foreign-flow|deploy-drift|container-health|engine-cam|engine-consumer|stream-health|orderbook-recorder|orderbook-daily-check|backup|backup-makeup|backup-check|orderbook-backup|disk-check|host-preflight|restore-drill|catchup|schedule-watch|morning-summary}" >&2
+    echo "dung: $0 {heartbeat|daily-check|backfill|backfill-5m|foreign-flow|deploy-drift|container-health|stream-health|orderbook-recorder|orderbook-daily-check|backup|backup-makeup|backup-check|orderbook-backup|disk-check|host-preflight|restore-drill|catchup|schedule-watch|morning-summary}" >&2
     exit 2
     ;;
 esac
