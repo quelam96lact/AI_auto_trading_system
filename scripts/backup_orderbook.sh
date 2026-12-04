@@ -17,7 +17,7 @@
 # No retention pruning (dot 253): each tar holds only its own new session(s), so
 # deleting old tars permanently loses backups of those sessions (~8.5 MB/session).
 #
-# Env: ORDERBOOK_DIR (default <repo>/data/orderbook).
+# Env: ORDERBOOK_DIR (default <repo>/data/orderbook), BACKUP_PREFIX (default orderbook).
 set -euo pipefail
 
 if [ $# -gt 1 ]; then
@@ -34,6 +34,7 @@ fi
 BACKUP_DIR="${1:-${TRADING_BACKUP_DIR:-/var/backups/trading-db}}"
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SRC="${ORDERBOOK_DIR:-$REPO/data/orderbook}"
+PREFIX="${BACKUP_PREFIX:-orderbook}"
 # Archive members are data/orderbook/... (relative to the repo root), so the restore
 # runbook (DEPLOYMENT.md §11: tar -xzvf ... -C /opt/trading/) works unchanged.
 ROOT="$(dirname "$(dirname "$SRC")")"
@@ -46,7 +47,7 @@ fi
 mkdir -p "$BACKUP_DIR"
 
 # Newest existing archive = the marker of what was already backed up.
-LATEST_TAR="$(ls -1t "$BACKUP_DIR"/orderbook_*.tar.gz 2>/dev/null | head -n 1 || true)"
+LATEST_TAR="$(ls -1t "$BACKUP_DIR/${PREFIX}_"*.tar.gz 2>/dev/null | head -n 1 || true)"
 
 LIST="$(mktemp)"
 trap 'rm -f "$LIST"' EXIT
@@ -62,10 +63,10 @@ if [ ! -s "$LIST" ]; then
   exit 0
 fi
 
-OUT_FILE="${BACKUP_DIR}/orderbook_$(date +%Y%m%d).tar.gz"
+OUT_FILE="${BACKUP_DIR}/${PREFIX}_$(date +%Y%m%d).tar.gz"
 # Second run the same day with genuinely new files: never overwrite the earlier archive.
 if [ -e "$OUT_FILE" ]; then
-  OUT_FILE="${BACKUP_DIR}/orderbook_$(date +%Y%m%d_%H%M%S).tar.gz"
+  OUT_FILE="${BACKUP_DIR}/${PREFIX}_$(date +%Y%m%d_%H%M%S).tar.gz"
 fi
 
 tar --force-local -czf "$OUT_FILE" -C "$ROOT" -T "$LIST"

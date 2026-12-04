@@ -199,6 +199,8 @@ KHONG_CANH: dict[str, str] = {
     "backup-makeup": "Chạy bù mỗi giờ 24/7 khi thiếu dump; tự thoát 0 khi dump còn mới nên không canh theo lịch cố định.",
     "schedule-watch": "Chạy định kỳ mỗi giờ 24/7 để canh tuổi các job theo lịch ngoài giờ giao dịch; tự canh các job khác nên không canh đệ quy.",
     "morning-summary": "Chỉ chạy buổi sáng trước phiên các ngày giao dịch, tuổi phụ thuộc ngày nghỉ và cuối tuần nên không dùng ngưỡng cố định 24/7 được; kết quả được canh bằng mã thoát.",
+    "dnse-trades": "Job lưu trữ khớp lệnh VN30F DNSE chạy định kỳ sau phiên các ngày giao dịch (xem DEPLOYMENT.md §9); ngày nghỉ và giai đoạn chờ đăng ký Task Scheduler không có bản ghi mới nên không canh ngưỡng cố định.",
+    "dnse-trades-backup": "Job sao lưu tăng dần data/dnse_trades/ chạy định kỳ hằng đêm (xem DEPLOYMENT.md §9); phụ thuộc ngày giao dịch phát sinh file mới và giai đoạn chờ đăng ký Task Scheduler nên không canh ngưỡng cố định.",
 }
 
 
@@ -365,6 +367,20 @@ SCHEDULE_EXIT_POLICIES: dict[str, JobExitPolicy] = {
         label="morning-summary",
         normal_exit_codes=frozenset({0}),
         reason="heartbeat_check.py: tóm tắt sáng lúc 08:00 ngày giao dịch. Thoát 0 khi gửi thành công hoặc ngày nghỉ; thoát 1 khi gửi hỏng vào outbox để schedule-watch bắt (Lead điều chỉnh 4 đợt 218).",
+    ),
+    "dnse-trades": JobExitPolicy(
+        branch="dnse-trades",
+        log_file="dnse-trades.log",
+        label="dnse-trades",
+        normal_exit_codes=frozenset({0}),
+        reason="fetch_dnse_vn30f_trades.py --archive --days 7: mã 0 khi lưu trữ xong hoặc bỏ qua file đã có; mã 2 nếu sai tham số/ngày >= hôm nay (đợt 255).",
+    ),
+    "dnse-trades-backup": JobExitPolicy(
+        branch="dnse-trades-backup",
+        log_file="dnse-trades-backup.log",
+        label="dnse-trades-backup",
+        normal_exit_codes=frozenset({0}),
+        reason="backup_orderbook.sh với BACKUP_PREFIX=dnse_trades: mã 0 khi nén thành công hoặc không có file mới hơn mốc tar trước (đợt 255).",
     ),
 }
 

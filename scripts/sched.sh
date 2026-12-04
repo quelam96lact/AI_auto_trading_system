@@ -17,6 +17,8 @@
 #   scripts/sched.sh backup-makeup
 #   scripts/sched.sh backup-check
 #   scripts/sched.sh orderbook-backup
+#   scripts/sched.sh dnse-trades
+#   scripts/sched.sh dnse-trades-backup
 #   scripts/sched.sh disk-check
 #   scripts/sched.sh host-preflight
 #   scripts/sched.sh restore-drill
@@ -196,8 +198,19 @@ case "${1:-}" in
     exec "$RUN" morning-summary.log morning-summary \
       uv run python scripts/heartbeat_check.py --morning-summary "$@"
     ;;
+  dnse-trades)
+    shift || true
+    exec "$RUN" dnse-trades.log dnse-trades \
+      uv run python scripts/fetch_dnse_vn30f_trades.py --archive --days 7 "$@"
+    ;;
+  dnse-trades-backup)
+    shift || true
+    ORDERBOOK_DIR="$REPO/data/dnse_trades" BACKUP_PREFIX=dnse_trades \
+      exec "$RUN" dnse-trades-backup.log dnse-trades-backup \
+      bash scripts/backup_orderbook.sh "$@"
+    ;;
   *)
-    echo "dung: $0 {heartbeat|daily-check|backfill|backfill-5m|foreign-flow|deploy-drift|container-health|stream-health|orderbook-recorder|orderbook-daily-check|backup|backup-makeup|backup-check|orderbook-backup|disk-check|host-preflight|restore-drill|catchup|schedule-watch|morning-summary}" >&2
+    echo "dung: $0 {heartbeat|daily-check|backfill|backfill-5m|foreign-flow|deploy-drift|container-health|stream-health|orderbook-recorder|orderbook-daily-check|backup|backup-makeup|backup-check|orderbook-backup|disk-check|host-preflight|restore-drill|catchup|schedule-watch|morning-summary|dnse-trades|dnse-trades-backup}" >&2
     exit 2
     ;;
 esac

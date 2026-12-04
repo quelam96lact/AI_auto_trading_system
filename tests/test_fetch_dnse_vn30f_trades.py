@@ -277,3 +277,116 @@ def test_7_no_secret_leak(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsy
     captured = capsys.readouterr()
     assert secret not in captured.out
     assert secret not in captured.err
+
+
+# --- Tests Dot 255: Che do --archive va --days ---
+def test_8_archive_allows_post_is_date_and_prints_warning(
+    tmp_path: Path, capsys: pytest.CaptureFixture
+):
+    """(b) Co --archive voi ngay >= 2026-09-25 va <= hom qua -> goi client gia, in canh bao cam phan tich."""
+    mock_client = MockClient(
+        [
+            {
+                "time": "2026-11-30 09:30:00.000",
+                "total_volume_traded": 10,
+                "match_qtty": 10,
+            }
+        ]
+    )
+    ret = main(
+        [
+            "--archive",
+            "--from",
+            "2026-11-30",
+            "--to",
+            "2026-11-30",
+            "--out",
+            str(tmp_path),
+        ],
+        client_factory=lambda k, s: mock_client,
+        sleep_fn=MagicMock(),
+        today_fn=lambda: date(2026, 12, 4),
+    )
+    assert ret == 0
+    assert mock_client.market.call_count >= 1
+    captured = capsys.readouterr()
+    assert "luu tru, cam phan tich truoc khi 162/182 do xong" in captured.out
+    created = [p.name for p in tmp_path.rglob("*.jsonl.gz")]
+    assert created == ["2026-11-30.jsonl.gz"]
+
+
+def test_9_archive_rejects_today_and_future(tmp_path: Path):
+    """(c) Co --archive nhung --to >= hom nay (gio VN) -> tu choi ma 2, khong goi client."""
+    fake_today = date(2026, 12, 4)
+
+    mock_factory_today = MagicMock()
+    ret_today = main(
+        [
+            "--archive",
+            "--from",
+            "2026-12-03",
+            "--to",
+            "2026-12-04",
+            "--out",
+            str(tmp_path),
+        ],
+        client_factory=mock_factory_today,
+        today_fn=lambda: fake_today,
+    )
+    assert ret_today == 2
+    mock_factory_today.assert_not_called()
+
+    mock_factory_future = MagicMock()
+    ret_future = main(
+        [
+            "--archive",
+            "--from",
+            "2026-12-05",
+            "--to",
+            "2026-12-05",
+            "--out",
+            str(tmp_path),
+        ],
+        client_factory=mock_factory_future,
+        today_fn=lambda: fake_today,
+    )
+    assert ret_future == 2
+    mock_factory_future.assert_not_called()
+
+
+def test_10_archive_days_computes_last_n_calendar_days_ending_yesterday(tmp_path: Path):
+    """(d) --archive --days 7 voi dong ho gia 2026-12-04 tai dung cac ngay giao dich trong 2026-11-27..2026-12-03."""
+    expected_dates = [
+        "2026-11-27",
+        "2026-11-30",
+        "2026-12-01",
+        "2026-12-02",
+        "2026-12-03",
+    ]
+    sample_trades = [
+        {"time": f"{d} 09:30:00.000", "total_volume_traded": 10, "match_qtty": 10}
+        for d in expected_dates
+    ]
+    mock_client = MockClient(sample_trades)
+    ret = main(
+        ["--archive", "--days", "7", "--out", str(tmp_path)],
+        client_factory=lambda k, s: mock_client,
+        sleep_fn=MagicMock(),
+        today_fn=lambda: date(2026, 12, 4),
+    )
+    assert ret == 0
+    fetched_dates = sorted(p.name.removesuffix(".jsonl.gz") for p in tmp_path.rglob("*.jsonl.gz"))
+    assert fetched_dates == expected_dates
+
+
+def test_11_days_without_archive_rejected(tmp_path: Path):
+    """(e) --days khong di kem --archive -> tu choi ma 2, khong goi client."""
+    mock_factory = MagicMock()
+    ret = main(
+        ["--days", "7", "--out", str(tmp_path)],
+        client_factory=mock_factory,
+        today_fn=lambda: date(2026, 12, 4),
+    )
+    assert ret == 2
+    mock_factory.assert_not_called()
+

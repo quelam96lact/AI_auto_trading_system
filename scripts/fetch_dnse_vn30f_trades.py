@@ -46,6 +46,7 @@ from trading.calendar_vn import TZ
 
 __all__ = [
     "MAX_MISSING_CONTINUOUS_RATIO",
+    "build_parser",
     "fetch_session_trades",
     "front_month_symbol",
     "main",
@@ -348,34 +349,76 @@ def create_dnse_client(api_key: str, api_secret: str) -> Any:
     return DnseClient(api_key=api_key, api_secret=api_secret)
 
 
-def main(
-    args: Sequence[str] | None = None,
-    client_factory: Callable[[str, str], Any] | None = None,
-    sleep_fn: Callable[[float], Any] = time.sleep,
-) -> int:
+def build_parser() -> argparse.ArgumentParser:
+    """Xây dựng parser tham số CLI cho script tải khớp lệnh DNSE VN30F."""
     parser = argparse.ArgumentParser(
         description="Script tải và chuẩn hoá dữ liệu khớp lệnh DNSE phái sinh VN30F (Brief 186)"
     )
     parser.add_argument("--from", dest="from_date", help="Ngày bắt đầu (YYYY-MM-DD)")
     parser.add_argument("--to", dest="to_date", help="Ngày kết thúc (YYYY-MM-DD)")
-    parser.add_argument("--out", default="data/dnse_trades", help="Thư mục lưu dữ liệu (mặc định: data/dnse_trades)")
-    parser.add_argument("--verify", action="store_true", help="Kiểm tra lại dữ liệu đã tải trong --out mà không gọi mạng")
+    parser.add_argument(
+        "--out", default="data/dnse_trades", help="Thư mục lưu dữ liệu (mặc định: data/dnse_trades)"
+    )
+    parser.add_argument(
+        "--verify", action="store_true", help="Kiểm tra lại dữ liệu đã tải trong --out mà không gọi mạng"
+    )
+    parser.add_argument(
+        "--archive",
+        action="store_true",
+        help="Chế độ lưu trữ hàng ngày (đến hôm qua giờ VN; cấm phân tích trước khi 162/182 đo xong)",
+    )
+    parser.add_argument(
+        "--days",
+        type=int,
+        default=None,
+        help="Chỉ dùng cùng --archive: tải N ngày lịch gần nhất kết thúc ở hôm qua (giờ VN)",
+    )
+    return parser
 
-    effective_args = sys.argv[1:] if args is None else list(args)
-    parsed_args = parser.parse_args(effective_args)
 
-    if parsed_args.verify:
-        return verify_data_dir(parsed_args.out)
-
-    if not parsed_args.from_date or not parsed_args.to_date:
-        parser.error("Cần chỉ định cả --from và --to khi không dùng --verify")
-
-    d_start = date.fromisoformat(parsed_args.from_date)
-    d_end = date.fromisoformat(parsed_args.to_date)
-
-    if d_start > d_end:
-        print(f"Lỗi: --from ({d_start}) lớn hơn --to ({d_end})", file=sys.stderr)
+def _resolve_date_range(
+    parsed_args: argparse.Namespace,
+    today_fn: Callable[[], date] | None,
+) -> tuple[date, date] | int:
+    """Kiểm tra tham số ngày và áp dụng chốt an toàn trước IS hoặc hôm nay."""
+    if parsed_args.days is not None and not parsed_args.archive:
+        print("Lỗi: --days chỉ được phép dùng cùng --archive.", file=sys.stderr)
         return 2
+
+    today = today_fn() if today_fn is not None else datetime.now(TZ).date()
+
+    if parsed_args.days is not None:
+        if parsed_args.days <= 0:
+            print(f"Lỗi: --days phải >= 1 (nhận {parsed_args.days}).", file=sys.stderr)
+            return 2
+        if parsed_args.from_date or parsed_args.to_date:
+            print("Lỗi: không kết hợp --days với --from/--to.", file=sys.stderr)
+            return 2
+        d_end = today - timedelta(days=1)
+        d_start = d_end - timedelta(days=parsed_args.days - 1)
+    else:
+        if not parsed_args.from_date or not parsed_args.to_date:
+            print(
+                "Lỗi: cần chỉ định cả --from và --to khi không dùng --verify hoặc --days.",
+                file=sys.stderr,
+            )
+            return 2
+        d_start = date.fromisoformat(parsed_args.from_date)
+        d_end = date.fromisoformat(parsed_args.to_date)
+        if d_start > d_end:
+            print(f"Lỗi: --from ({d_start}) lớn hơn --to ({d_end})", file=sys.stderr)
+            return 2
+
+    if parsed_args.archive:
+        if d_end >= today:
+            print(
+                f"[BẢO VỆ LƯU TRỮ] Từ chối: --to ({d_end}) >= hôm nay ({today}, giờ VN). "
+                f"Chỉ được lưu trữ tối đa đến ngày hôm qua.",
+                file=sys.stderr,
+            )
+            return 2
+        print("CANH BAO: luu tru, cam phan tich truoc khi 162/182 do xong")
+        return d_start, d_end
 
     # Ràng buộc bất biến: Từ chối nếu --to >= IS_START_DATE (2026-09-25)
     if d_end >= IS_START_DATE:
@@ -385,6 +428,27 @@ def main(
             file=sys.stderr,
         )
         return 2
+
+    return d_start, d_end
+
+
+def main(
+    argv: Sequence[str] | None = None,
+    *,
+    client_factory: Callable[[str, str], Any] | None = None,
+    sleep_fn: Callable[[float], Any] = time.sleep,
+    today_fn: Callable[[], date] | None = None,
+) -> int:
+    """Điểm vào CLI tải và lưu trữ dữ liệu khớp lệnh DNSE VN30F."""
+    parsed_args = build_parser().parse_args(argv)
+
+    if parsed_args.verify:
+        return verify_data_dir(parsed_args.out)
+
+    resolved = _resolve_date_range(parsed_args, today_fn)
+    if isinstance(resolved, int):
+        return resolved
+    d_start, d_end = resolved
 
     load_dotenv()
     api_key = os.environ.get("PRODUCT_DNSE_API_Key", "")

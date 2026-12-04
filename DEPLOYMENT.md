@@ -609,6 +609,16 @@ CRON_TZ=Asia/Ho_Chi_Minh
 # So với bản kê `.counts` chụp lúc dump (đợt 137), KHÔNG so với nguồn sống, nên giờ chạy không ảnh hưởng kết quả.
 # Job TẠO rồi XOÁ database nháp `trading_restore_drill` (không bao giờ đụng `trading`), cần trống >= 3x dump.
 0 4 * * 0 cd /opt/trading && scripts/sched.sh restore-drill
+
+# 16. Lưu trữ hàng ngày lệnh khớp VN30F DNSE vào data/dnse_trades/ (16:30 T2–T6 — đợt 255)
+# Chạy `--archive --days 7`: quét 7 ngày lịch gần nhất đến hết hôm qua (giờ VN); phiên đã có file tự bỏ qua.
+# QUY TẮC CHỐNG NHÌN TRƯỚC: dữ liệu từ IS_START_DATE (2026-09-25) trở đi CHỈ LƯU TRỮ THÔ,
+# CẤM MỌI PHÂN TÍCH / BACKTEST / ĐO ĐẠC trên phần >= 2026-09-25 trước khi 162/182 đo xong.
+30 16 * * 1-5 cd /opt/trading && scripts/sched.sh dnse-trades
+
+# 17. Sao lưu tăng dần data/dnse_trades/ thành dnse_trades_YYYYMMDD.tar.gz (02:45 hàng ngày, 24/7 — đợt 255)
+# Dùng chung backup_orderbook.sh với BACKUP_PREFIX=dnse_trades để tách riêng mốc tar khỏi orderbook_*.
+45 2 * * * cd /opt/trading && scripts/sched.sh dnse-trades-backup
 ```
 
 ### Windows (máy dev / máy chạy thật nếu dùng Windows)
@@ -645,6 +655,10 @@ sớm muộn lệch). Khác biệt duy nhất là lớp bọc để ẩn cửa s
 | `trading-disk-check` | 6 giờ/lần, 24/7 | cùng vbs, tham số `disk-check` |
 | `trading-host-preflight` | Chủ nhật 07:00 (hàng tuần) | cùng vbs, tham số `host-preflight` |
 | `trading-restore-drill` | Chủ nhật 04:00 (hàng tuần) | cùng vbs, tham số `restore-drill` |
+| `trading-dnse-trades` | 16:30 T2–T6 (chờ đăng ký Task Scheduler) | cùng vbs, tham số `dnse-trades` |
+| `trading-dnse-trades-backup` | 02:45 hàng ngày (24/7, chờ đăng ký Task Scheduler) | cùng vbs, tham số `dnse-trades-backup` |
+
+> **Quy tắc lưu trữ khớp lệnh DNSE (Đợt 255):** Job `dnse-trades` chỉ dùng để tích lũy dữ liệu thô hàng ngày vào `data/dnse_trades/` (sau khi chạy `backup_orderbook.sh` với `BACKUP_PREFIX=dnse_trades` đóng gói tăng dần thành `dnse_trades_YYYYMMDD.tar.gz`). **Cấm phân tích dữ liệu từ ngày `2026-09-25` (`IS_START_DATE`) trở đi trước khi đợt 162/182 đo xong**; chế độ mặc định (không `--archive`) của `fetch_dnse_vn30f_trades.py` vẫn giữ chốt từ chối `--to >= 2026-09-25`.
 
 #### Vì sao qua `wscript.exe` chứ không gọi thẳng `bash.exe`
 
