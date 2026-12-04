@@ -219,10 +219,11 @@ sudo mkdir -p /var/backups/trading-db
 **toàn bộ** thư mục mỗi đêm mà không có gì xoá file cũ, nên bản ngày N chứa lại ngày 1..N —
 tổng dung lượng tăng theo **bình phương** số phiên (~217 GB sau một năm cho ~2,9 GB dữ liệu).
 `scripts/backup_orderbook.sh` chỉ đóng gói các file **chưa từng được sao lưu** (mới hơn bản
-`orderbook_*.tar.gz` mới nhất) nên tổng tăng **tuyến tính**, kèm hạn xoá `BACKUP_RETENTION_DAYS`
-(mặc định 14). Ngày nghỉ không có file mới thì không tạo gì và thoát 0. Bản lưu có đường dẫn
+`orderbook_*.tar.gz` mới nhất) nên tổng tăng **tuyến tính**, không xoá bản cũ vì mỗi bản tar
+tăng dần chỉ chứa các phiên mới của chính nó (xoá = mất bản sao các phiên đó, ~8,5 MB/phiên).
+Ngày nghỉ không có file mới thì không tạo gì và thoát 0. Bản lưu có đường dẫn
 `data/orderbook/...`, khôi phục bằng đúng lệnh ở §11 Bước 5 (`tar -xzvf ... -C /opt/trading/`).
-Lưu ý: hạn xoá 14 ngày nghĩa là kho sao lưu chỉ giữ ~14 ngày gần nhất; bản gốc là `data/orderbook/`.
+Kho sao lưu sổ lệnh giữ **mọi** phiên (đợt 253); bản gốc vẫn là `data/orderbook/`.
 
 ### Quy chuẩn sao lưu & khôi phục TimescaleDB (Tài liệu chính thức)
 
@@ -315,9 +316,9 @@ Tổng dung lượng các file tar theo cách **cũ** (nén cả thư mục mỗ
 | 125 (~6 tháng) | 1,5 GB | **54 GB** |
 | 250 (~1 năm) | 2,9 GB | **217 GB** |
 
-Với `backup_orderbook.sh` (tăng tuyến tính, giữ 14 ngày) kho sao lưu sổ lệnh chỉ còn ~0,2 GB.
+Với `backup_orderbook.sh` (tăng tuyến tính, ~8,5 MB/phiên, không xoá bản tăng dần cũ để không mất dữ liệu các phiên trước), sau 250 phiên (~1 năm) kho sao lưu sổ lệnh chỉ ~2,1 GB.
 
-**VPS cần tối thiểu bao nhiêu GB** (trạng thái ổn định sau 1 năm, hạn xoá 14 ngày):
+**VPS cần tối thiểu bao nhiêu GB** (trạng thái ổn định sau 1 năm; sao lưu DB giữ 14 ngày, sao lưu sổ lệnh giữ hết):
 
 | Khoản | GB |
 |---|---|
@@ -326,8 +327,8 @@ Với `backup_orderbook.sh` (tăng tuyến tính, giữ 14 ngày) kho sao lưu s
 | Volume DB (1,8 hiện tại, tăng dần) | ~3 |
 | `data/orderbook` sau 1 năm | ~3 |
 | Sao lưu DB: 100 MB × 14 ngày | ~1,4 |
-| Sao lưu sổ lệnh (14 ngày) + log | ~1 |
-| **Cộng** | **~22** |
+| Sao lưu sổ lệnh (giữ hết, ~2,1 GB/năm) + log | ~3 |
+| **Cộng** | **~24** |
 | Chỗ trống tối thiểu để `disk-check` không kêu | +10 |
 
 => **Tối thiểu ~40 GB; khuyến nghị 60–80 GB** cho năm đầu. Gói 20–25 GB sẽ đầy trong vài tháng.

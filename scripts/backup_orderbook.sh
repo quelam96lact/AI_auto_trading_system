@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Nightly backup of data/orderbook/ — INCREMENTAL, so total size grows LINEARLY.
+# Nightly backup of data/orderbook/ — INCREMENTAL, NO RETENTION PRUNING.
 # Usage: ./scripts/backup_orderbook.sh [backup_dir]
 # Intended to run via sched.sh on host (Windows Task Scheduler or Ubuntu cron).
 #
@@ -14,7 +14,10 @@
 # (first run) that is everything, once. Running twice in a row packs nothing the
 # second time; a non-trading day packs nothing and is NOT an error.
 #
-# Env: BACKUP_RETENTION_DAYS (default 14), ORDERBOOK_DIR (default <repo>/data/orderbook).
+# No retention pruning (dot 253): each tar holds only its own new session(s), so
+# deleting old tars permanently loses backups of those sessions (~8.5 MB/session).
+#
+# Env: ORDERBOOK_DIR (default <repo>/data/orderbook).
 set -euo pipefail
 
 if [ $# -gt 1 ]; then
@@ -29,7 +32,6 @@ fi
 # TRADING_BACKUP_DIR (.env) truoc, roi moi den mac dinh Ubuntu. Tren Windows
 # "/var/backups/trading-db" khong ton tai va se chet o mkdir (do that 29/09).
 BACKUP_DIR="${1:-${TRADING_BACKUP_DIR:-/var/backups/trading-db}}"
-RETENTION_DAYS="${BACKUP_RETENTION_DAYS:-14}"
 REPO="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 SRC="${ORDERBOOK_DIR:-$REPO/data/orderbook}"
 # Archive members are data/orderbook/... (relative to the repo root), so the restore
@@ -76,7 +78,3 @@ if ! COUNT="$(tar --force-local -tzf "$OUT_FILE" | wc -l)" || [ "$COUNT" -le 0 ]
 fi
 
 echo "Orderbook backup written to ${OUT_FILE} (${COUNT} files, $(du -h "$OUT_FILE" | cut -f1))"
-
-find "$BACKUP_DIR" -name 'orderbook_*.tar.gz' -mtime "+${RETENTION_DAYS}" -delete
-
-echo "Pruned orderbook backups older than ${RETENTION_DAYS} days"
