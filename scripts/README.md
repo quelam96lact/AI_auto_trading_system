@@ -80,6 +80,7 @@ kiểm file được dẫn **còn chứa tên script**.
 | `probe_ssi_5m_0607` | Điều tra nguyên nhân mất nến 5 phút ngày 06 và 07/07/2026 tại SSI (đợt 14). | ĐÃ GHI SỐ ĐO | `docs/superpowers/research/2026-09-07-dot-14-vps-pipe-and-missing-bars-report.md:106`. |
 | `probe_timestamp_semantics` | Đo hướng ngữ nghĩa timestamp (đợt 72, lớp vỏ cho công cụ đợt 42). | CÒN CẦN | Code đang chạy trỏ vào: `scripts/leakage_audit.py:4`. |
 | `record_fixtures` | Ghi raw message SSI thành fixtures cho test. | CÒN CẦN | Fixtures được ghi bằng nó: `tests/fixtures/README.md:3`. |
+| `research256_count_buyback` | Đếm mẫu sự kiện đăng ký mua cổ phiếu quỹ trong `all_events.csv` (đợt 256-0, không đọc giá). | ĐÃ GHI SỐ ĐO | Spec mục H dòng 05/12/2026: `docs/superpowers/specs/2026-10-04-muc-tieu-va-nguong-danh-gia-chien-luoc.md:123`. |
 | `scan_mojibake` | Quét file văn bản trong repo tìm dấu vết mojibake. | CÒN CẦN | `scripts/README.md:14`. |
 | `spike_securities_summary_raw` | Kiểm khả thi endpoint tóm tắt chứng khoán (bước 0 của prompt 15/08). | CÒN CẦN | Chỉ nhắc trong kế hoạch/prompt cũ và một báo cáo dọn rác ghi "giữ có chủ ý" (quyết định giữ, không phải bằng chứng còn cần): `docs/superpowers/research/2026-09-18-dot-53-don-rac-va-kiem-dinh-image.md:215`. |
 | `spike_ssi_history_depth` | Đo độ sâu lịch sử SSI và liệt kê mã 3 sàn. | ĐÃ GHI SỐ ĐO | `docs/superpowers/research/2026-08-09-ssi-history-depth.md:4`. |
