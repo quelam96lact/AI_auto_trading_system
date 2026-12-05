@@ -1,0 +1,53 @@
+{
+  "dot": 257,
+  "period": {
+    "main_start": "2026-03-25",
+    "main_end": "2026-06-30",
+    "repeat_start": "2026-07-01",
+    "repeat_end": "2026-09-24"
+  },
+  "n_total_sessions": 126,
+  "n_valid_sessions": 123,
+  "n_invalid_sessions": 3,
+  "n_valid_main_sessions": 67,
+  "n_valid_repeat_sessions": 56,
+  "min_eligible_trades": 100,
+  "configs": [
+    {
+      "config_id": "n20_k1.5",
+      "n_sma": 20,
+      "k_atr": 1.5,
+      "total_trades": 1,
+      "main_trades": 0,
+      "repeat_trades": 1,
+      "eligible": false
+    },
+    {
+      "config_id": "n20_k2.5",
+      "n_sma": 20,
+      "k_atr": 2.5,
+      "total_trades": 1,
+      "main_trades": 0,
+      "repeat_trades": 1,
+      "eligible": false
+    },
+    {
+      "config_id": "n50_k1.5",
+      "n_sma": 50,
+      "k_atr": 1.5,
+      "total_trades": 8,
+      "main_trades": 3,
+      "repeat_trades": 5,
+      "eligible": false
+    },
+    {
+      "config_id": "n50_k2.5",
+      "n_sma": 50,
+      "k_atr": 2.5,
+      "total_trades": 8,
+      "main_trades": 3,
+      "repeat_trades": 5,
+      "eligible": false
+    }
+  ]
+}
